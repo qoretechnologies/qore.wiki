@@ -20,12 +20,12 @@
 
 Use regular expression operators instead of regular expression functions when the regular expression arguments are known at development time.  This allows the regular expressions to be parsed once at parse time (`O(1)`) instead of every time at runtime (`O(n)`).
 
-**correct**:
+**faster**:
 ````
 $item.description =~ s/[^[:ascii:]]/ /g;
 ````
 
-**incorrect**:
+**slower**:
 ````
 $item.description = regex_subst($item.description, '[^[:ascii:]]', ' ', Qore::RE_Global);
 ````
@@ -38,7 +38,7 @@ Additionally the first variant above can be executed in-place, whereas the secon
 
 By using [&lt;hash&gt;::keyIterator()](http://qore.org/manual/current/lang/html/class_qore_1_1zzz8hashzzz9.html#a4dde09aa84522bbd942d9339c0315ed5) instead of [&lt;hash&gt;::keys()](http://qore.org/manual/current/lang/html/class_qore_1_1zzz8hashzzz9.html#a4490151663b186b98f31cd99d45f5f8a) or [the keys operator](http://qore.org/manual/current/lang/html/operators.html#keys) to iterate hash keys, a single object that iterates the hash is created, rather than a dynamic list consisting of string values corresponding to each hash key. 
 
-**correct**:
+**more efficient**:
 ````
 # creates a single object that iterates through the hash's keys in place
 foreach string key in (hash.keyIterator())
@@ -48,7 +48,7 @@ foreach string key in (hash.keyIterator())
 map check($1), hash.keyIterator();
 ````
 
-**incorrect**:
+**less efficient**:
 ````
 # dynamically creates a list of strings of the hash's keys at runtime and iterates the resulting list
 foreach string key in (hash.keys())
@@ -64,7 +64,7 @@ map check($1), hash.keys();
 
 It's better to create a large hash in one statement instead of in *n* statements since it executes much faster (ie requires less CPU time), as in the following examples:
 
-**correct:**:
+**faster:**:
 ````
 $hxml.ExpectedDelivery = (
     "XMLSchemaVersion"     : 1,
@@ -82,7 +82,7 @@ $hxml.ExpectedDelivery = (
 );
 ````
 
-**incorrect:**:
+**slower:**:
 ````
 $hxml.ExpectedDelivery.XMLSchemaVersion  = 1;
 $hxml.ExpectedDelivery.ID                = %order_id;
@@ -122,13 +122,13 @@ if (inlist(key, hash.keys()))
 
 Use [&lt;any&gt;::typeCode()](http://qore.org/manual/current/lang/html/class_qore_1_1zzz8valuezzz9.html#a5e7d381ab49abebd0d0f045708482512) instead of [&lt;any&gt;::type()](http://qore.org/manual/current/lang/html/class_qore_1_1zzz8valuezzz9.html#a333453fca3889bfa8d4159b921b1ab87) to make type comparisons because integer operations are much faster and more efficient than string operations.
 
-**correct**:
+**faster**:
 ````
 if (value.typeCode() == NT_BOOLEAN)
      doSomething();
 ````
 
-**incorrect**:
+**slower**:
 ````
 if (value.type() == Type::Boolean)
     doSomething();
