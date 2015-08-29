@@ -80,4 +80,4 @@ Do not forget to update the release notes as well for the version containing the
 
 > **Motivation**: Documentation Usability
 
-Also include the `@since` doxygen tag if adding a new API to an existing module or API set.
+Also include the `@since` doxygen tag if adding a new API to an existing (already released) module or API set.  It is very valuable to existing users to know when new APIs were implemented.
