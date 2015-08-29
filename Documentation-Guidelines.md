@@ -4,6 +4,14 @@
 
 Qore uses doxygen for documentation (include reference to doxygen overview here).
 
+# General Documentation Standards
+
+## Use Cross-References
+
+> **Motivation**: Documentation Usability
+
+Include links to related topics to enable users to find as much relevant information as possible from the current context.
+
 # API Documentation Standards
 
 ## Function and Method Documentation
