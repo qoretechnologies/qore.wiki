@@ -162,6 +162,22 @@ Mutex m();
 
 Both of the above are clear and implement exception-safe resource management of the Mutex lock.  The first example may be slightly more efficient than the second due to the overhead of the **`AutoLock`** object creation.
 
+# Miscellaneous
+
+## Make Scripts Executable
+
+> **Motivation**: Convenience
+
+Always start your scripts with an appropriate hash-bang and set the executable bits as in the following examples:
+```
+#!/usrbin/env qr
+```
+```
+#!/usrbin/env qore
+```
+
+This saves the user from having to type in the name of the executable before the script name every time the script is executed.
+
 # Coding Style
 
 ## Concise Object Construction
