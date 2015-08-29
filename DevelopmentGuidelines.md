@@ -87,18 +87,8 @@ The FixedLengthUtil module contains classes for parsing and creating files based
 
 Refer to this page and [[ProTips]]
 
-## Always Document the APIs Completely
+## Follow all Documentation Guidelines
 
 > **Motivation**: Code Reusability
 
-This means the following must be documented in every case:
-* parameters
-* return value
-* exceptions
-* side effects
-
-Ideally include a useful example if the API is of moderate complexity or higher.  Do not forget to update the release notes as well for the new version.
-
-If updating an existing module for the first time after a public release, do not forget to update the module's version.
-
-Also include the `since` doxygen tag if adding a new API to an existing module or API set.
+follow all [[Documentation Guidelines]] to ensure that APIs are reusable by others and all behavior is known and documented.
