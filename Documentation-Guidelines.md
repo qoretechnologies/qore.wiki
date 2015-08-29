@@ -16,7 +16,17 @@ Keep your language as simple and clear as possible even when documenting complex
 
 > **Motivation**: Documentation Usability
 
-Include links to related topics to enable users to find as much relevant information as possible from the current context.
+In doxygen docs, include links to related topics to enable users to find as much relevant information as possible from the current context.  Always link to APIs directly instead of referencing them by name only.
+
+**correct**:
+```
+By calling @ref Util::normalize_dir(), the path can be normalized to a format suitable for display to the user.
+```
+
+**incorrect**:
+```
+By calling \c normalize_dir(), the path can be normalized to a format suitable for display to the user.
+```
 
 # API Documentation Standards
 
