@@ -6,6 +6,12 @@ Qore uses doxygen for documentation (include reference to doxygen overview here)
 
 # General Documentation Standards
 
+## Use Clear, Simple Language
+
+> **Motivation**: Documentation Usability
+
+Keep your language as simple and clear as possible even when documenting complex topics.  When documenting code, examples are invaluable.
+
 ## Use Cross-References
 
 > **Motivation**: Documentation Usability
