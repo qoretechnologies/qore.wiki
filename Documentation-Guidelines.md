@@ -28,6 +28,8 @@ By calling @ref Util::normalize_dir(), the path can be normalized to a format su
 By calling \c normalize_dir(), the path can be normalized to a format suitable for display to the user.
 ```
 
+> Adding cross-references to otherwise well-written documentation dramatically increases the usability of the documentation.
+
 # API Documentation Standards
 
 ## Function and Method Documentation
