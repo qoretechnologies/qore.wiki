@@ -53,10 +53,10 @@ sub scan_file(string f, *string e) {
 > **Motivation**: Documentation Usability
 
 The following must be documented in every case:
-* parameters: if a parameter is complex (ex: a hash taking a set of options), list all possible options in the function or method documentation text or include a link to the documentation - keep in mind that a developer will often search for a function or method name and expect to find all relevant information about the function or method in the function or method docs
-* return values
-* exceptions (at least the `err` strings)
-* side effects: including notes about exception safety or resources used
+* **parameters**: if a parameter is complex (ex: a hash taking a set of options), list all possible options in the function or method documentation text or include a link to the documentation - keep in mind that a developer will often search for a function or method name and expect to find all relevant information about the function or method in the function or method docs
+* **return values**: all possible return values (or return value possibilities) should be documented along with the conditions required to return them
+* **exceptions**: at least the `err` strings must be documented with a brief description of the exception
+* **side effects**: including notes about exception safety or resources used
 
 ### Increment Module Version Strings for New Releases
 
