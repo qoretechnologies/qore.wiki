@@ -39,12 +39,16 @@ sub scan_file(string f, *string e) {
 > **Motivation**: Documentation Usability
 
 The following must be documented in every case:
-* parameters
-* return value
+* parameters: if a parameter is complex (ex: a hash taking a set of options), list all possible options in the function or method documentation text or include a link to the documentation - keep in mind that a developer will often search for a function or method name and expect to find all relevant information about the function or method in the function or method docs
+* return values
 * exceptions (at least the `err` strings)
-* side effects
+* side effects: including notes about exception safety or resources used
 
-If updating an existing module for the first time after a public release, do not forget to update the module's version.
+### Increment Module Version Strings for New Releases
+
+> **Motivation**: Documentation Usability
+
+If updating an existing module for the first time after a public release, do not forget to increment the module's version for the upcoming release.
 
 ### Include Examples for Non-Trivial APIs
 
@@ -56,7 +60,7 @@ Ideally include a useful example if the API is of moderate complexity or higher.
 
 > **Motivation**: Documentation Usability
 
-Do not forget to update the release notes as well for the version containing the new API.
+Do not forget to update the release notes as well for the version containing the new API.  For example, if a new function is implemented, include a note about the new function in the release notes.
 
 ### Include the `@since` Tag
 
