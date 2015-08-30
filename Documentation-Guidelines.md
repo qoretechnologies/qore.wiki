@@ -30,6 +30,12 @@ By calling \c normalize_dir(), the path can be normalized to a format suitable f
 
 > Adding cross-references to otherwise well-written documentation dramatically increases the usability of the documentation.
 
+## Build and Check Output
+
+> **Motivation**: Documentation Usability
+
+Make sure that there are no warnings in the doxygen output.  Read and review the documentation produced to check for errors.
+
 # API Documentation Standards
 
 ## Function and Method Documentation
