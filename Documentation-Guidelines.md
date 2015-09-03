@@ -10,7 +10,7 @@ Qore uses doxygen for documentation (include reference to doxygen overview here)
 
 > **Motivation**: Documentation Usability
 
-Keep your language as simple and clear as possible even when documenting complex topics.  When documenting code, examples are invaluable.
+Keep your language as simple and clear as possible even when documenting complex topics.  When documenting code, examples with outputs are invaluable.
 
 ## Use Cross-References
 
