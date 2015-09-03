@@ -6,7 +6,7 @@ Qore uses doxygen for documentation (include reference to doxygen overview here)
 
 # General Documentation Standards
 
-## Use Clear, Simple Language
+## Use Clear, Simple  English Language
 
 > **Motivation**: Documentation Usability
 
