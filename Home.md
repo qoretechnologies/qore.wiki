@@ -6,6 +6,3 @@ Welcome to the Qore wiki!
   * [[Documentation Guidelines]]
 * [[ProTips]]
 * [[QA]]
-
-# C++ Development
-* [[Git Information]]
