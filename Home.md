@@ -5,4 +5,7 @@ Welcome to the Qore wiki!
   * [[Oracle Bind By Value Howto]]
   * [[Documentation Guidelines]]
 * [[ProTips]]
+
+# C++ Development
 * [[QA]]
+* [[Code style]]
