@@ -4,6 +4,7 @@
 
 ## Issue tracking
 * all issues for qore and its modules are [tracked in the qore repository](https://github.com/qorelanguage/qore/issues)
+* prefix the title of the issue with the name of the module followed by a colon and a space (e.g. "module-xml: name of the issue")
 * use `qorelanguage/qore#id` when referring to an issue in a comment or a pull request in another repository
 * for bugs, state in the issue description the version (git hash) of qore used to reproduce the bug (`qore --version`)
 * when closing an issue, always add a resolution label such as fixed, wontfix, cannotreproduce, etc.
