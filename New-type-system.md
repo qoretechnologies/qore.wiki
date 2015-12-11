@@ -1,0 +1,135 @@
+# Types
+
+This page describes the design of a future version of qore with emphasis on _static typing_. In statically-typed languages, the type of every variable and every expression is known at compile time. The main motivation for static typing is to discover more errors at compile type and also generation of efficient code.
+
+Some of the properties described here are in contrast with current design of qore. They will have to be dealt with in some way &ndash; for now, they are just marked with :bangbang:.
+
+
+This is work in progress.
+
+## Primitive types
+
+### `int`
+A signed integer value in the range -2<sup>63</sup> &ndash; 2<sup>63</sup>-1.
+```
+int i = 4;
+```
+
+:bangbang: [Cannot be `Nothing`][], default value is `0`.
+
+Has [value semantics][].
+
+Implementation detail: is not heap-allocated and can be passed in 64-bit registers.
+
+
+### `float`
+A 64-bit [Double-precision floating-point](https://en.wikipedia.org/wiki/Double-precision_floating-point_format).
+```
+float f = 3.14;
+```
+
+:bangbang: [Cannot be `Nothing`][], default value is `0.0`.
+
+Has [value semantics][].
+
+Implementation detail: is not heap-allocated and can be passed in 64-bit registers.
+
+
+### `bool`
+A boolean value: `True` or `False`.
+```
+bool b = True;
+```
+
+:bangbang: [Cannot be `Nothing`][], default value is `False`.
+
+Has [value semantics][].
+
+Implementation detail: is not heap-allocated and can be passed in 64-bit registers.
+
+## Built-in types
+
+### `string`
+A (possibly empty) sequence of characters with encoding. **TODO clarify multibyte characters**
+```
+string s = "Hello, world!";
+```
+
+:bangbang: [Cannot be `Nothing`][], default value is an empty string `""`.
+
+Has [value semantics][].
+
+Implementation detail: variables hold a pointer to a heap-allocated object.
+
+**TODO `number` `date` `binary`**
+
+## Complex types
+
+### Arrays (lists)
+Arrays allow access using an index in O(1) and other operations in O(n). Array indices are zero based.
+```
+int[] intArray = (4, 5, 6);
+```
+
+:bangbang: [Cannot be `Nothing`][], default value is an empty array `()`.
+
+Has [value semantics][].
+
+Implementation detail: variables hold a pointer to a heap-allocated object.
+
+#### Operations
+
+Using square brackets for accessing the array has the semantics as follows:
+
+For an array variable named `V` with elements of type `E` and size `n`, the expression `V[i]` means the following:
+
+ . |i &lt; 0|0 &le; i &lt; n|i &ge; n
+---|--------|---------------|--------
+`x=V[i];`|runtime&nbsp;exception|the value of the i<sup>th</sup> element of `V` is assigned to `x`|runtime exception :bangbang: (current qore sets `x` to `Nothing`)
+`V[i]=x;`|runtime&nbsp;exception|the i<sup>th</sup> element of `V` is set to the value of `x`|the i<sup>th</sup> element of `V` is set to the value of `x`, other new elements are set to the default value of type `E`
+
+#### Multidimensional arrays
+```
+string[][] x = 
+  (
+    ("a", "b"), 
+    ("c",),
+    ("d", "e", "f", "g")
+  );
+```
+Implementation detail: N-dimensional array is implemented as an array of references to (N-1)-dimensional arrays.
+
+
+## Glossary
+This section explains some of the terms used in the description of types.
+
+### Cannot be `Nothing`
+Variables of these types are never evaluated to `Nothing`. They are initialized to their default values, also the `delete` and `remove` operators set their value back to the default. This is in contrast to current version of qore.
+```
+int x;
+printf("%N\n", x);
+x = 8;
+delete x;
+printf("%N\n", x);
+```
+In this design, both outputs will be `0`, whereas in current qore both will print `Nothing`.
+
+### Value semantics
+Variables of these types are treated as values, meaning that assignment behaves as if a copy was made (the actual implementation may use e.g. copy-on-write optimization) and are passed in fuction calls by value.
+```
+sub f(int a) {
+  --a;
+  printf("%N\n", a);
+}
+
+int x = 5;
+int y = x;
+--y;
+printf("%N\n", x);		# prints 5
+printf("%N\n", y);		# prints 4
+f(x);                   # prints 4
+printf("%N\n", x);		# prints 5
+```
+
+[value semantics]: #value-semantics
+[Cannot be `Nothing`]: #cannot-be-nothing
