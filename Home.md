@@ -9,3 +9,6 @@ Welcome to the Qore wiki!
 # C++ Development
 * [[QA]]
 * [[Code style]]
+
+# qore-llvm design
+* [[New type system]]
