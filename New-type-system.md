@@ -4,6 +4,7 @@ Some of the properties described here are in contrast with current design of qor
 
 This is work in progress.
 
+
 ## Primitive types
 
 ### `int`
@@ -67,7 +68,7 @@ Implementation detail: variables hold a pointer to a heap-allocated object.
 ### Arrays (lists)
 Arrays allow access using an index in O(1) and other operations in O(n). Array indices are zero based.
 ```
-int[] intArray = (4, 5, 6);
+list<int> intArray = (4, 5, 6);
 ```
 
 :bangbang: [Cannot be `Nothing`][], default value is an empty array `()`.
@@ -80,16 +81,16 @@ Implementation detail: variables hold a pointer to a heap-allocated object.
 
 Using square brackets for accessing the array has the semantics as follows:
 
-For an array variable named `V` with elements of type `E` and size `n`, the expression `V[i]` means the following:
+For an array variable named `V` with size `n`, the expression `V[i]` means the following:
 
- . |i &lt; 0|0 &le; i &lt; n|i &ge; n
----|--------|---------------|--------
+.        |      i &lt; 0        |0 &le; i &lt; n                                                  |i &ge; n
+---------|----------------------|-----------------------------------------------------------------|-----------------------------------
 `x=V[i];`|runtime&nbsp;exception|the value of the i<sup>th</sup> element of `V` is assigned to `x`|runtime exception :bangbang: (current qore sets `x` to `Nothing`)
-`V[i]=x;`|runtime&nbsp;exception|the i<sup>th</sup> element of `V` is set to the value of `x`|the i<sup>th</sup> element of `V` is set to the value of `x`, other new elements are set to the default value of type `E`
+`V[i]=x;`|runtime&nbsp;exception|the i<sup>th</sup> element of `V` is set to the value of `x`     |runtime exception :bangbang: (current qore sets the i<sup>th</sup> element of `V` to the value of `x`, other new elements are set `Nothing`)
 
 #### Multidimensional arrays
 ```
-string[][] x = 
+list<list<string>> x = 
   (
     ("a", "b"), 
     ("c",),
@@ -97,6 +98,25 @@ string[][] x =
   );
 ```
 Implementation detail: N-dimensional array is implemented as an array of references to (N-1)-dimensional arrays.
+
+### Hashes
+Hashes allow access using a key. **TODO time and space complexity, iteration order, key type requirements - for now only strings can be used for keys**
+```
+hash<string, int> stringToIntMap = {"a": 1, "x": 123};
+```
+
+:bangbang: [Cannot be `Nothing`][], default value is an empty hash `{}`.
+
+Has [value semantics][].
+
+#### Operations
+
+For a hash variable named `V` and a key `k`, the expression `V{k}` means the following:
+
+.        |V.hasKey(k) is True                                                                                             |V.hasKey(k) is False
+---------|----------------------------------------------------------------------------------------------------------------|--------------------
+`x=V{k};`|the value of the element of `V` with key `k` is assigned to `x`                                                 |runtime exception :bangbang: (current qore sets `x` to `Nothing`)
+`V{k}=x;`|the value of the element of `V` with key `k` is replaced with the value of `x`, the iteration order is unchanged|the value of the element of `V` with key `k` is set to the value of `x`, `k` will be the last key when the hash is iterated
 
 
 ## Glossary
@@ -132,3 +152,22 @@ printf("%N\n", x);		# prints 5
 
 [value semantics]: #value-semantics
 [Cannot be `Nothing`]: #cannot-be-nothing
+
+
+## Ignore this
+non-terimanls: `Type NullablePrefix RefType NoRefType ArgsOpt Args`
+
+tokens: `int float bool string list hash code < > ( ) * , ...`
+```
+Type := NullablePrefix NoRefType | NullablePrefix RefType
+
+NullablePrefix := λ | *
+
+RefType := reference | reference<NullablePrefix NoRefType>
+
+NoRefType := int | float | bool | string | list | list<Type> | hash | hash<Type, Type> | code | code<Type(ArgsOpt)>
+
+ArgsOpt := λ | Args | ... | Args, ...
+
+Args := Type | Type, Args
+```
