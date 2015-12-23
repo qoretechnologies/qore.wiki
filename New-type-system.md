@@ -135,7 +135,7 @@ l1 = (3, 4);           # ok
 l1 = (3, Nothing);     # compile-time error, l1 does not accept Nothing
 l1 += x;               # compile-time error, x might be Nothing which is not allowed in l1
 # ^^^ Fanda: IMO this should not be a compile-time error...
-# Instead there should be a run-time check which would do the assignment
+# Instead, there should be a run-time check which would do the assignment
 # if x was an integer or throw an exception if it was NOTHING.
 
 l2 = (3, 4);           # ok
