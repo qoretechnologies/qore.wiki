@@ -170,9 +170,6 @@ Both of the above are clear and implement exception-safe resource management of 
 
 Always start your scripts with an appropriate hash-bang and set the executable bits as in the following examples:
 ```
-#!/usr/bin/env qr
-```
-```
 #!/usr/bin/env qore
 ```
 
