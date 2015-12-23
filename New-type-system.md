@@ -63,7 +63,7 @@ Implementation detail: variables hold a pointer to a heap-allocated object.
 **TODO `number` `date` `binary`**
 
 
-## Complex types
+## Derived types
 
 ### Arrays (lists)
 Arrays allow access using an index in O(1) and other operations in O(n). Array indices are zero based.
@@ -119,6 +119,33 @@ For a hash variable named `V` and a key `k`, the expression `V{k}` means the fol
 `V{k}=x;`|the value of the element of `V` with key `k` is replaced with the value of `x`, the iteration order is unchanged|the value of the element of `V` with key `k` is set to the value of `x`, `k` will be the last key when the hash is iterated
 
 
+### Optional types
+Prefixing a type with an asterisk makes the values optional by allowing such variables to contain Nothing, which also becomes the default value.
+```
+*int x;           # optional integer, initialized to Nothing
+list<int> l1;     # list of integers, initialized to an empty list
+list<*int> l2;    # list of optional integers, initialized to an empty list
+*list<int> l3;    # optional list of integers, initialized to Nothing
+
+if (x == Nothing) {}   # True
+x = 5;                 # ok, 5 is assigned to x
+delete x;              # x becomes Nothing
+
+l1 = (3, 4);           # ok
+l1 = (3, Nothing);     # compile-time error, l1 does not accept Nothing
+l1 += x;               # compile-time error, x might be Nothing which is not allowed in l1
+
+l2 = (3, 4);           # ok
+l2 = (3, Nothing);     # ok, l2.size() == 2
+l2 += x;               # ok, l2 == (3, Nothing, Nothing)
+delete l2;             # l2 becomes an empty list
+
+l3 = (3, 4);           # ok
+delete l3;             # l3 becomes Nothing
+```
+:bangbang: what should this do? `*list<int> x; x += 4;`
+
+
 ## Glossary
 This section explains some of the terms used in the description of types.
 
@@ -134,7 +161,7 @@ printf("%N\n", x);
 In this design, both outputs will be `0`, whereas in current qore both will print `Nothing`.
 
 ### Value semantics
-Variables of these types are treated as values, meaning that assignment behaves as if a copy was made (the actual implementation may use e.g. copy-on-write optimization) and are passed in fuction calls by value.
+Variables of these types are treated as values, meaning that assignment behaves as if a copy was made (the actual implementation may use e.g. copy-on-write optimization) and are passed in function calls by value.
 ```
 sub f(int a) {
   --a;
@@ -155,7 +182,7 @@ printf("%N\n", x);		# prints 5
 
 
 ## Ignore this
-non-terimanls: `Type NullablePrefix RefType NoRefType ArgsOpt Args`
+non-terminals: `Type NullablePrefix RefType NoRefType ArgsOpt Args`
 
 tokens: `int float bool string list hash code < > ( ) * , ...`
 ```
