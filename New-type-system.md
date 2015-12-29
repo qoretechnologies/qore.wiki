@@ -145,9 +145,58 @@ delete l2;             # l2 becomes an empty list
 
 l3 = (3, 4);           # ok
 delete l3;             # l3 becomes Nothing
+l3 += 4;               # throws an exception since l3 is Nothing
 ```
-:bangbang: what should this do? `*list<int> x; x += 4;`
 
+### References
+For any non-reference type `T`, `reference<T>` is a reference to `T`.
+```
+int i = 8;
+reference<int> r \= \i;
+print(r);			   # 8
+r = 4;
+print(i);			   # 4
+```
+
+:bangbang: [Cannot be `Nothing`][]
+
+:bangbang: [Has no default][].
+
+**TODO: taking a reference converts locals to mutex-protected objects (similar to closures):**
+```
+reference<int> r;
+if (...) {
+	int i;
+	r \= \i;
+} else {
+	int j;
+	r \= \i;
+}}
+printf("%N\n", r);
+```
+
+**TODO new operator `\=`**
+
+**TODO should references be subtypes of `any`?**
+
+**TODO `reference<int>` and `reference<*int>` are unrelated types**
+
+### Callable types
+Syntax example:
+```
+code<*int(string, hash<string, int>)>
+```
+is the type of a function that takes a string and a hash of strings to ints and returns an optional *int.
+
+:bangbang: [Cannot be `Nothing`][]
+
+:bangbang: [Has no default][].
+
+**TODO varargs**
+
+**TODO should functions be subtypes of `any`?**
+
+**TODO covariance and contravariance - is `code<int(*int)>` a subtype of `code<*int(int)>`?**
 
 ## Glossary
 This section explains some of the terms used in the description of types.
@@ -162,6 +211,32 @@ delete x;
 printf("%N\n", x);
 ```
 In this design, both outputs will be `0`, whereas in current qore both will print `Nothing`.
+
+### Has no default
+Variables of these types are never evaluated to `Nothing` and there is no default value. It is a compile error to use such variable if the compiler cannot prove it has been initialized. **TODO `delete` and `remove` operators**
+```
+reference<int> r;
+printf("%N\n", r);	# compiler error
+```
+```
+reference<int> r;
+... any code that does not use r
+int i;
+r \= \i;
+printf("%N\n", r);	# OK
+```
+```
+int i;
+reference<int> r;
+... any code that does not use r
+if (exp-that-is-always-true-but-compiler-cannot-prove-it) {
+	r \= \i;
+}
+printf("%N\n", r);	# compiler error
+```
+
+In this design, both outputs will be `0`, whereas in current qore both will print `Nothing`.
+
 
 ### Value semantics
 Variables of these types are treated as values, meaning that assignment behaves as if a copy was made (the actual implementation may use e.g. copy-on-write optimization) and are passed in function calls by value.
@@ -182,6 +257,7 @@ printf("%N\n", x);		# prints 5
 
 [value semantics]: #value-semantics
 [Cannot be `Nothing`]: #cannot-be-nothing
+[Has no default]: #has-no-default
 
 
 ## Ignore this
