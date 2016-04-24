@@ -1,5 +1,8 @@
 Welcome to the Qore wiki!
 
+# Status and Direction
+* [[Status and Direction]]
+
 # Qore Development
 * [[Development Guidelines|DevelopmentGuidelines]]
   * [[Oracle Bind By Value Howto]]
