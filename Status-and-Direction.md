@@ -1,0 +1,20 @@
+# Status and Direction
+
+Qore is currently in a transition phase.  Originally Qore was a purely weakly-typed interpreted language with a simplified Perl5-like syntax.
+
+Currently Qore is evolving in the direction of being a strongly-typed language with ["new-style"](https://qore.org/manual/current/lang/html/parse_directives.html#new-style) syntax mostly without `$` characters.
+
+In the beginning, Qore's syntax was not well thought-through or well defined, now there is an active [compiler project](https://github.com/qorelanguage/qore-llvm), and a more rigorous definition of the parser and overall language semantics is being driven by this project.
+
+The future compiler will support a subset of current Qore's syntactical range; the current subset is defined as:
+* [%new-style](https://qore.org/manual/current/lang/html/parse_directives.html#new-style)
+* [%strict-args](https://qore.org/manual/current/lang/html/parse_directives.html#strict-args)
+* [%require-types](https://qore.org/manual/current/lang/html/parse_directives.html#require-types)
+* `%strict-types` (not yet implemented)
+
+Internally the original Qore is called "Soft Qore", while the target feature set with the not-yet-developed `%strict-types` directive is called "Hard Qore".
+
+Version 0.8.12 (to be released "Real Soon Now" (TM)) takes a major step in this direction; at least one more Soft Qore release will most likely happen before all elements of Hard Qore are in place.
+
+
+
