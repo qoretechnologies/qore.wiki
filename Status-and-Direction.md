@@ -2,9 +2,9 @@
 
 Qore is currently in a transition phase.  Originally Qore was a purely weakly-typed interpreted language with a simplified Perl5-like syntax.
 
-Currently Qore is evolving in the direction of being a strongly-typed language with ["new-style"](https://qore.org/manual/current/lang/html/parse_directives.html#new-style) syntax mostly without `$` characters.
+Currently Qore is evolving in the direction of being a strongly-typed language with ["new-style"](https://qore.org/manual/current/lang/html/parse_directives.html#new-style) syntax without `$` characters for variables, object members, and method calls.
 
-In the beginning, Qore's syntax was not well thought-through or well defined, now there is an active [compiler project](https://github.com/qorelanguage/qore-llvm), and a more rigorous definition of the parser and overall language semantics is being driven by this project.
+In the beginning, Qore's syntax was not very well thought through or well defined, now there is an active [compiler project](https://github.com/qorelanguage/qore-llvm), and a more rigorous definition of the parser and overall language semantics is being driven by this project.
 
 The future compiler will support a subset of current Qore's syntactical range; the current subset is defined as:
 * [%new-style](https://qore.org/manual/current/lang/html/parse_directives.html#new-style)
