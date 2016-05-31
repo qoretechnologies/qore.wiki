@@ -32,7 +32,7 @@ Oracle databases in particular have an SQL statement cache, and by using dynamic
 
 > **Motivation**: Performance / Maintainability / Security
 
-Using the "SqlUtil":http://qore.org/manual/current/modules/SqlUtil/html/index.html module has the following advantages:
+Using the [SqlUtil](http://qore.org/manual/current/modules/SqlUtil/html/index.html) module has the following advantages:
 * the SQL generated is database-independent
 * database-specific optimizations can be automatically employed by SqlUtil without requiring programming expertise for the specific database being used
 * eliminate dynamic SQL and therefore use the database server's SQL statement cache more efficiently (if applicable)
@@ -60,7 +60,7 @@ See the following sections for specific examples.
 
 > **Motivation**: Performance, Operability
 
-Use FileSaxIterator and SaxIterator for XML parsing instead of DOM-style parseXML(); for example:
+Use FileSaxIterator and SaxIterator for XML parsing instead of DOM-style parse_xml(); for example:
 <pre>
 FileSaxIterator recs(sd.filename, "stockinfo");
 # perform mapping and submit row for bulk DML insertion
