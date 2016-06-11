@@ -1,5 +1,10 @@
 Welcome to the Qore wiki!
 
+# News
+* **2016-06-04**  
+  Qore 0.8.12 released with major new features including Prompt Collection / Deterministic Garbage Collection; see the [Release Notes](https://qore.org/manual/qore-0.8.12/lang/html/release_notes.html) for details
+* [[All News]]
+
 # Status and Direction
 * [[Status and Direction]]
 
