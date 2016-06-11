@@ -1,10 +1,8 @@
 # Status and Direction
 
-Qore is currently in a transition phase.  Originally Qore was a purely weakly-typed interpreted language with a simplified Perl5-like syntax.
+Qore is currently in a transition phase.  Originally Qore was a purely weakly-typed interpreted language with a simplified Perl5-like syntax.  Currently Qore is evolving in the direction of being a strongly-typed language with ["new-style"](https://qore.org/manual/current/lang/html/parse_directives.html#new-style) syntax without `$` characters for variables, object members, and method calls.
 
-Currently Qore is evolving in the direction of being a strongly-typed language with ["new-style"](https://qore.org/manual/current/lang/html/parse_directives.html#new-style) syntax without `$` characters for variables, object members, and method calls.
-
-In the beginning, Qore's syntax was not very well thought through or well defined, now there is an active [compiler project](https://github.com/qorelanguage/qore-llvm), and a more rigorous definition of the parser and overall language semantics is being driven by this project.
+In the beginning, Qore's syntax and "standard library" design was not very well thought through or well defined, now there is an active [compiler project](https://github.com/qorelanguage/qore-llvm), and a more rigorous definition of the parser and overall language semantics is being driven by this project, as well as a more consistent "standard library" of functions, classes, and supporting functionality in modules. 
 
 The future compiler will support a subset of current Qore's syntactical range; the current subset is defined as:
 * [%new-style](https://qore.org/manual/current/lang/html/parse_directives.html#new-style)
@@ -16,7 +14,7 @@ Additionally potential compatibility issues with the compiler are being tracked 
 
 Informally the original (current) interpreted and dynamically-typed version "soft qore", while the target feature set with the not-yet-developed `%strict-types` directive is "hard qore" :).
 
-Version 0.8.12 (to be released "Real Soon Now" (TM)) takes a major step in this direction; at least one more Soft Qore release will most likely happen before all elements of Hard Qore are in place.
+[Version 0.8.12](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12) takes a major step in this direction; at least one more Soft Qore release will most likely happen before all elements of Hard Qore are in place.
 
 
 
