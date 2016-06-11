@@ -1,13 +1,16 @@
-# Status and Direction
+# Goals for the Next Release
+The post-Qore-0.8.12 release (possibly 0.8.13, will be decided shortly) will be 
 
-Qore is currently in a transition phase.  Originally Qore was a purely weakly-typed interpreted language with a simplified Perl5-like syntax.  Currently Qore is evolving in the direction of being a strongly-typed language with ["new-style"](https://qore.org/manual/current/lang/html/parse_directives.html#new-style) syntax without `$` characters for variables, object members, and method calls.
+# Long-Term Status and Direction
+
+Qore is currently in a transition phase.  Originally Qore was a purely weakly-typed interpreted language with a simplified Perl5-like syntax.  Currently Qore is evolving in the direction of being a strongly-typed language with ["new-style"](https://docs.qore.org/current/lang/html/parse_directives.html#new-style) syntax without `$` characters for variables, object members, and method calls.
 
 In the beginning, Qore's syntax and "standard library" design was not very well thought through or well defined, now there is an active [compiler project](https://github.com/qorelanguage/qore-llvm), and a more rigorous definition of the parser and overall language semantics is being driven by this project, as well as a more consistent "standard library" of functions, classes, and supporting functionality in modules. 
 
 The future compiler will support a subset of current Qore's syntactical range; the current subset is defined as:
-* [%new-style](https://qore.org/manual/current/lang/html/parse_directives.html#new-style)
-* [%strict-args](https://qore.org/manual/current/lang/html/parse_directives.html#strict-args)
-* [%require-types](https://qore.org/manual/current/lang/html/parse_directives.html#require-types)
+* [%new-style](https://docs.qore.org/current/lang/html/parse_directives.html#new-style)
+* [%strict-args](https://docs.qore.org/current/lang/html/parse_directives.html#strict-args)
+* [%require-types](https://docs.qore.org/current/lang/html/parse_directives.html#require-types)
 * `%strict-types` (not yet implemented)
 
 Additionally potential compatibility issues with the compiler are being tracked with the `llvm-compat` label: https://github.com/qorelanguage/qore/issues?q=is%3Aissue+is%3Aopen+label%3Allvm-compat
