@@ -1,5 +1,5 @@
 # Goals for the Next Release
-*As of 2016-06-11*: The post-Qore-0.8.12 release (version TBD, probably 0.8.13) is already in progress; currently there is some really great work going on to add support for input and output streams in Qore (see [feature/869_streams](https://github.com/qorelanguage/qore/tree/feature/869_streams and [issue 869](https://github.com/qorelanguage/qore/issues/869)).  Otherwise the development focus for the next release is to be defined, but will likely be low- or medium-level infrastructure supporting high-level load sharing and failover functionality in applications written in Qore. 
+*As of 2016-06-11*: The post-Qore-0.8.12 release (version TBD, probably 0.8.13) is already in progress; currently there is some really great work going on to add support for input and output streams in Qore (see [feature/869_streams](https://github.com/qorelanguage/qore/tree/feature/869_streams) and [issue 869](https://github.com/qorelanguage/qore/issues/869)).  Otherwise the development focus for the next release is to be defined, but will likely be low- or medium-level infrastructure supporting high-level load sharing and failover functionality in applications written in Qore. 
 
 # Long-Term Status and Direction
 
