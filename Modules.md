@@ -8,6 +8,7 @@ The following binary modules are current and regularly maintained:
 Module|Docs|Description
 ---|---|---
 [json](https://github.com/qorelanguage/module-json)|[HTML](http://www.qore.org/manual/modules/json/current/json/html/index.html)|provides APIs for parsing and generating JSON as well as JSON-RPC server and client services
+[linenoise](https://github.com/qorelanguage/module-linenoise)|[HTML](http://www.qore.org/manual/modules/linenoise/current/index.html)|provides a readline-like API for command-line processing, line completion, and history
 [mysql](https://github.com/qorelanguage/module-mysql)|[HTML](http://www.qore.org/manual/modules/mysql/current/index.html)|provides the `mysql` DBI driver
 [openldap](https://github.com/qorelanguage/module-openldap)|[HTML](http://www.qore.org/manual/modules/openldap/current/index.html)|provides an LDAP client API
 [oracle](https://github.com/qorelanguage/module-oracle)|[HTML](http://www.qore.org/manual/modules/oracle/current/oracle/html/index.html)|provides the `oracle` DBI driver
