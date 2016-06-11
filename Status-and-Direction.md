@@ -12,7 +12,7 @@ The future compiler will support a subset of current Qore's syntactical range; t
 
 Additionally potential compatibility issues with the compiler are being tracked with the `llvm-compat` label: https://github.com/qorelanguage/qore/issues?q=is%3Aissue+is%3Aopen+label%3Allvm-compat
 
-Informally the original (current) interpreted and dynamically-typed version "soft qore", while the target feature set with the not-yet-developed `%strict-types` directive is "hard qore" :).
+Informally the original (current) interpreted and dynamically-typed version "soft qore", while the target feature set with the not-yet-developed `%strict-types` directive is "hard qore".
 
 [Version 0.8.12](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12) takes a major step in this direction; at least one more Soft Qore release will most likely happen before all elements of Hard Qore are in place.
 
