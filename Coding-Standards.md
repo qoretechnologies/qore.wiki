@@ -1,6 +1,6 @@
 **Coding Standards**
 
-WIP: to be discussed
+*WIP*: to be discussed
 
 # Indentation
 
