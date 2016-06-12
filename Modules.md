@@ -3,7 +3,7 @@ Qore supports two kinds of modules:
 * [Binary Modules](https://docs.qore.org/current/lang/html/qore_modules.html#binary_modules): modules written in C++ using Qore's C++ API; there are many available from the [qorelanguage github project](https://github.com/qorelanguage); also from the Qore documentation, [Module Overview](https://docs.qore.org/current/lang/html/qore_modules.html#mod_overview) has a list of binary modules, additionally see below for an overview of modules currently under active development
 
 **User Modules**  
-The following gives a high-level overview of user modules in Qore:
+The following gives a high-level overview of a subset of user modules in Qore:
 
 Area|Modules|Description
 ---|---|---
