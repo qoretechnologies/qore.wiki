@@ -1,5 +1,18 @@
 **Qore Development Guidelines and Best Practices**
 
+# Parse Options
+
+> **Motivation**: Code Maintainability, Performance, Forward-Compatibility
+
+The following parse options are recommended for use in all Qore code.
+
+Directive|Description
+---|---
+[%new-style](https://docs.qore.org/current/lang/html/parse_directives.html#new-style)|allows for more a compact syntax and therefore less typing; note that the [old2new](https://sourceforge.net/p/qore/code/HEAD/tree/qore/trunk/examples/old2new) script in the Qore source repository ["examples/" directory](https://github.com/qorelanguage/qore/tree/develop/examples) can be used to convert code from old-style to new-style
+[%require-types](http://www.qore.org/manual/current/lang/html/parse_directives.html#require-types)|serves for more maintainable code; old-style typeless code is much harder to understand and maintain, additionally, code with type declarations executes faster and more efficiently due to optimizations that can be made by the runtime engine when types are restricted in advance.  Furthermore more programming errors can be caught at parse time which allows for faster and higher-quality development.
+[%strict-args](http://www.qore.org/manual/current/lang/html/parse_directives.html#strict-args)|eliminates [NOOP and RUNTIME_NOOP](https://docs.qore.org/current/lang/html/code_flags.html) code variants from being used and also causes errors with argument passing to be raised instead of being silently ignored (which can hide errors).
+[%enable-all-warnings](http://www.qore.org/manual/current/lang/html/parse_directives.html#enable-all-warnings)|allows for more errors to be caught at parse time, allowing for faster development at a higher quality.
+
 # Use of Modules
 
 > **Motivation**: Code Maintainability
