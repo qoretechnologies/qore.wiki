@@ -11,7 +11,7 @@ The future compiler will support a subset of current Qore's syntactical range; t
 * [%new-style](https://docs.qore.org/current/lang/html/parse_directives.html#new-style)
 * [%strict-args](https://docs.qore.org/current/lang/html/parse_directives.html#strict-args)
 * [%require-types](https://docs.qore.org/current/lang/html/parse_directives.html#require-types)
-* `%strict-types` (not yet implemented)
+* `%strict-types` (not yet implemented; see [[New type system]] for info)
 
 Additionally potential compatibility issues with the compiler are being tracked with the `llvm-compat` label: https://github.com/qorelanguage/qore/issues?q=is%3Aissue+is%3Aopen+label%3Allvm-compat
 
