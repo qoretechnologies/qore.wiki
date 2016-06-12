@@ -25,6 +25,7 @@ Qore 0.8.12 released with major new features including [[Prompt Collection]]; se
   * [[Oracle Bind By Value Howto]]
   * [[Documentation Guidelines]]
 * [[ProTips]]
+* [[Naming Conventions]]
 
 # C++ Development
 * [[QA]]
