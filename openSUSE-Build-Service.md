@@ -1,0 +1,7 @@
+**openSuSE Build Service RPMs**
+
+The OpenSuse Build Service has RPMs for qore and many modules for many versions of Linux.
+
+For binaries, see [home:/davidnichols](http://download.opensuse.org/repositories/home:/davidnichols)
+
+Note that binaries are also available from [devel:lang:misc](http://download.opensuse.org/repositories/devel:lang:misc) and Qore is an official part of the openSUSE distribution, but those sources can generally lag a bit behind [home:/davidnichols](http://download.opensuse.org/repositories/home:/davidnichols).
