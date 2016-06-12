@@ -25,7 +25,9 @@ Appropriate comments should be used to make the code clear, particularly regardi
 Qore uses doxygen for documentation, so technical documentation can be placed with the code being documented.
 
 * Each function, class, method, or public attribute should include comments about its meaning and usage
-* Return and parameter types should be declared for all code that is used by others as well
+* Return and parameter types must be declared and documented
+* Side effects must be documented
+* Exceptions must be documented
 
 For example:
 
@@ -40,13 +42,19 @@ For example:
 
     @return an integer code giving the relevance and potential future societal impact of the string (0 = irrelevant, will not influence society, 99 = the most relevant, highly influential to the future)
 
+    @throw RELEVANCE-OVERLOAD an error occurred evaluating the relevance of the given string
+
     The algorithm behind this function is highly sophisticated and subject to change.  It may use quantum calculations (even on classical computers) or other approaches to calculate the return value.
 
     This function can print a message to the console with certain values.
 */
-int sub my_function(string str) {
-    if (string == "ABC")
-        return 50;
+int sub eval_string_relevance(string str) {
+    switch (string) {
+        case "ABC":
+            return 50;
+        case "Dolphin":
+            throw "RELEVANCE-OVERLOAD", sprintf("unknown error evaluating the relevance of %y", str);
+    }
 
     printf("something else: %y\n", str);
     return 20;
