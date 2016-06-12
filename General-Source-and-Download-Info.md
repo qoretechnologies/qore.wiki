@@ -23,4 +23,4 @@ For source RPM packages, see [[openSUSE Build Service]] for information and link
 For binary RPM packages, see [[openSUSE Build Service]] for information and links.
 
 For Windows binary packages, see the [github releases page for qore](https://github.com/qorelanguage/qore/releases);
-Windows binary packages include Qore and also common binary modules.</p>
+Windows binary packages include Qore and also common binary modules.
