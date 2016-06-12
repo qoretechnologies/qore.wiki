@@ -75,3 +75,6 @@ The disadvantage is mainly in implementation complexity, but the advantages of s
 Here are a couple of blog posts for more information on the implementation and the relevance of this development:
 * [Deterministic Garbage Collection](http://qoreprogramminglanguage.blogspot.cz/2014/09/deterministic-garbage-collection.html)
 * [Exception-Safe Programming, RAII, and Deterministic GC](http://qoreprogramminglanguage.blogspot.cz/2014/10/exception-safe-programming-raii-and.html)
+
+Garbage collection documentation in the Qore reference manual:
+* [Garbage Collection](https://docs.qore.org/current/lang/html/container_data_types.html#garbage_collection)
