@@ -26,6 +26,7 @@ Qore 0.8.12 released with major new features including [[Prompt Collection]]; se
   * [[Documentation Guidelines]]
 * [[ProTips]]
 * [[Naming Conventions]]
+* [[Coding Standards]]
 
 # C++ Development
 * [[QA]]
