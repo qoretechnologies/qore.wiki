@@ -14,6 +14,7 @@ Qore 0.8.12 released with major new features including Prompt Collection / Deter
 * [[FreeBSD]]
 * [[openSUSE Build Service]]
 * [[Arch Linux]]
+* [[pkgsrc]]
 
 # Qore Development
 * [[Development Guidelines|DevelopmentGuidelines]]
