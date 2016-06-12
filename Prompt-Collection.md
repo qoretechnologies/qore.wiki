@@ -43,7 +43,7 @@ The cyclic reference count defines the "high water mark" for destruction; in the
 
 In the case of cycles of more than one object, all objects in the cycle must have their reference counts equal to their cycle reference counts for the cycle to be collected as a whole.  If any one object in the cycle has a reference count greater than its cycle reference count, it means that there is a valid strong reference from outside the cycle, and therefore that all members of the cycle are still valid.
 
-Therefore to handle cycles, the internal pseudo-code for object collection and destruction looks like this:
+The internal pseudo-code for object collection and destruction looks like this:
 ```
 bool destroy = true;
 foreach object obj in (cycle) {
