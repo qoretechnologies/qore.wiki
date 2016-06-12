@@ -16,7 +16,7 @@ Qore 0.8.12 released with major new features including [[Prompt Collection]]; se
 * [[General Source and Download Info]]
  * [[MacPorts]]
  * [[FreeBSD]]
- * [[openSUSE Build Service]]
+ * [[openSUSE Build Service]] (for RPM-based Linux deistributions)
  * [[Arch Linux]]
  * [[pkgsrc]]
 
