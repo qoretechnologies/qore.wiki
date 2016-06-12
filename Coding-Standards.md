@@ -31,7 +31,7 @@ Qore uses doxygen for documentation, so technical documentation can be placed wi
 
 For example:
 
-```python
+```Perl
 %new-style
 %require-types
 %strict-args
