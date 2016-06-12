@@ -71,3 +71,7 @@ Advantages of prompt collection / deterministic garbage collection:
 * predictable and deterministic performance (no periodic delays for garbage collection activities)
 
 The disadvantage is mainly in implementation complexity, but the advantages of supporting the [RAII idiom](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) for programmers are enormous.
+
+Here are a couple of blog posts for more information on the implementation and the relevance of this development:
+* [Deterministic Garbage Collection](http://qoreprogramminglanguage.blogspot.cz/2014/09/deterministic-garbage-collection.html)
+* [Exception-Safe Programming, RAII, and Deterministic GC](http://qoreprogramminglanguage.blogspot.cz/2014/10/exception-safe-programming-raii-and.html)
