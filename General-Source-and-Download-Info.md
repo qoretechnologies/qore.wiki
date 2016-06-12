@@ -24,3 +24,11 @@ For binary RPM packages, see [[openSUSE Build Service]] for information and link
 
 For Windows binary packages, see the [github releases page for qore](https://github.com/qorelanguage/qore/releases);
 Windows binary packages include Qore and also common binary modules.
+
+# Specific Systems
+* [[MacPorts]]
+* [[FreeBSD]]
+* [[openSUSE Build Service]]
+* [[Arch Linux]]
+* [[pkgsrc]]
+
