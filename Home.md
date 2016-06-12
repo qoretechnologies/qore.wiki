@@ -28,3 +28,6 @@ Qore 0.8.12 released with major new features including Prompt Collection / Deter
 
 # qore-llvm design
 * [[New type system]]
+
+# Other Stuff
+* [[Qore Eclipse IDE Plugin]]
