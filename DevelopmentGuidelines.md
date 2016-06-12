@@ -17,7 +17,7 @@ Directive|Description
 
 > **Motivation**: Code Maintainability
 
-Use existing binary and user modules when possible for the following reasons:
+Use existing [[binary and user modules|Modules]] when possible for the following reasons:
 * save development time: instead of re-inventing the wheel, use an already-implemented solution
 * reduce maintenance: by using well-documented shared infrastructure that all Qore programmers should be familiar with, the code should be clearer and easier to maintain
 
