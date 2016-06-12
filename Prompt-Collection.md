@@ -33,7 +33,9 @@ class Cycle {
 Cycle cyc();
 ```
 
-The class creates a cycle in the constructor by assigning `c = self`.  Immediately after this assignment and during construction, object `cyc`'s reference count will be `2`.  When the local variable `cyc` goes out of scope, the object's reference count will be `1`.  Without accounting for cycles, the object will never be collected, and the `goodbye, cruel world!` message will never be output on the console (i.e. there will be a memory leak).
+The class creates a cycle in the constructor by assigning `c = self`.  Immediately after this assignment and during construction, object `cyc`'s reference count will be `2`.  When the local variable `cyc` goes out of scope, the object's reference count will be `1`.  
+
+Without accounting for cycles, the object will never be collected, and the `goodbye, cruel world!` message will never be output on the console (i.e. there will be a memory leak).
 
 To support prompt collection, Qore calculates the cyclic reference count of the object at the latest when `cyc` goes out of scope, which is calculated as `1`.  
 
