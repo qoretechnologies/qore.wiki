@@ -1,5 +1,7 @@
 **Coding Standards**
 
+WIP: to be discussed
+
 # Indentation
 
 New blocks (or offsets in a multi-line statement) should be indented by 4 spaces.
@@ -33,12 +35,20 @@ For example:
 %strict-args
 %enable-all-warnings
 
-# this function processes the string argument and returns an integer code
-int sub my_function(string string) {
+#! this function processes the string argument and returns an integer code giving the string's relevance to society and the string's ability to affect future society
+/** @param str the string argument to evaluate
+
+    @return an integer code giving the relevance and potential future societal impact of the string (0 = irrelevant, will not influence society, 99 = the most relevant, highly influential to the future)
+
+    The algorithm behind this function is highly sophisticated and subject to change.  It may use quantum calculations (even on classical computers) or other approaches to calculate the return value.
+
+    This function can print a message to the console with certain values.
+*/
+int sub my_function(string str) {
     if (string == "ABC")
         return 50;
 
-    printf("something else: %y\n", string);
+    printf("something else: %y\n", str);
     return 20;
 }
 ```
