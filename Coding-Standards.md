@@ -20,8 +20,6 @@ Appropriate comments should be used to make the code clear, particularly regardi
 
 ## Documentation
 
-**WIP - please ignore for now**
-
 Qore uses doxygen for documentation, so technical documentation can be placed with the code being documented.
 
 * Each function, class, method, or public attribute should include comments about its meaning and usage
