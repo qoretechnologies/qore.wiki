@@ -11,6 +11,7 @@ Qore 0.8.12 released with major new features including [[Prompt Collection]]; se
 * [[Modules]]
 * [[Status and Direction]]
 * [[Prompt Collection]]
+* [[Why Use Qore?]]
 
 # Source and Downloads
 * [[General Source and Download Info]]
