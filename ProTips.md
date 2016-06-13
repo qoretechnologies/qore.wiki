@@ -151,7 +151,7 @@ Mutex m();
 }
 ````
 
-and (the "RAII":http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization example): 
+and (the [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) example): 
 
 ````
 Mutex m();
