@@ -8,7 +8,7 @@ Qore is one of many programming languages to choose from.  The following is a hi
 * Qore supports logic embedding and sandboxing (like [Lua](https://www.lua.org/))
 * Qore supports multithreading and thread-safe programming (similar to [Java](https://www.java.com))
 * Qore supports object-oriented programming (similar to [C++](https://en.wikipedia.org/wiki/C%2B%2B) and [Java](https://www.java.com))
-* Qore supports functional extensions such as the [map](https://docs.qore.org/current/lang/html/operators.html#map), [foldl](https://docs.qore.org/current/lang/html/operators.html#foldl), and [foldr](https://docs.qore.org/current/lang/html/operators.html#foldr) operators (similar to [Python](https://www.python.org))
+* Qore supports functional extensions such as the [map](https://docs.qore.org/current/lang/html/operators.html#map), [foldl](https://docs.qore.org/current/lang/html/operators.html#foldl), and [foldr](https://docs.qore.org/current/lang/html/operators.html#foldr) operators (similar to [Python](https://www.python.org), inspired by [Haskell](https://www.haskell.org))
 * Qore supports multiple inheritance (similar to [C++](https://en.wikipedia.org/wiki/C%2B%2B))
 * Qore supports the definition of interfaces through the definition of classes with all [abstract methods](https://docs.qore.org/current/lang/html/qore_classes.html#abstract) (similar to [Java](https://www.java.com))
 * Qore supports destructors ([RAII](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)) for scope-based resource management (like [C++](https://en.wikipedia.org/wiki/C%2B%2B))
