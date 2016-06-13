@@ -1,0 +1,15 @@
+**Why should you use Qore?  What makes Qore special?**
+
+There are a lot of programming languages out there to choose from; Qore is one of many to choose from.
+
+Some of the aspects that make Qore unique (when taken together) are:
+* Qore is an interpreted scripting language (like [Perl](https://www.perl.org/), [Python](https://www.python.org/), [Ruby](https://www.ruby-lang.org/), etc)
+* Qore features automatic memory management; programmers don't need to perform manual memory management (like most scripting languages and enterprise languages like [Java](https://www.java.com) and [C#](https://en.wikipedia.org/wiki/C_Sharp_(programming_language))/[.NET](https://en.wikipedia.org/wiki/.NET_Framework)/[CLR](https://en.wikipedia.org/wiki/Common_Language_Runtime))
+* Qore supports logic embedding and sandboxing (like [Lua](https://www.lua.org/))
+* Qore supports multithreading and thread-safe programming (similar to [Java](https://www.java.com))
+* Qore supports object-oriented programming (similar to [C++](https://en.wikipedia.org/wiki/C%2B%2B) and [Java](https://www.java.com))
+* Qore supports multiple inheritance (similar to [C++](https://en.wikipedia.org/wiki/C%2B%2B))
+* Qore supports the definition of interfaces through the definition of classes with all abstract methods (similar to [Java](https://www.java.com))
+* Qore supports destructors ([RAII](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)) for resource management (like [C++](https://en.wikipedia.org/wiki/C%2B%2B))
+* Qore supports scope-based resource management with the [on_exit](https://docs.qore.org/current/lang/html/statements.html#on_exit), [on_success](https://docs.qore.org/current/lang/html/statements.html#on_success), and [on_error](https://docs.qore.org/current/lang/html/statements.html#on_error) statements (inspired by [D](https://en.wikipedia.org/wiki/D_(programming_language)))
+* Qore supports [[Prompt Collection]] or completely deterministic garbage collection (unique to Qore)
