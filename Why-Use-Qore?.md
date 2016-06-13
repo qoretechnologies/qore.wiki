@@ -1,8 +1,6 @@
 **Why should you use Qore?  What makes Qore special?**
 
-There are a lot of programming languages out there to choose from; Qore is one of many to choose from.
-
-Some of the aspects that make Qore unique (when taken together) are:
+Qore is one of many programming languages to choose from.  The following is a high-level overview of Qore:
 * Qore is an interpreted scripting language (like [Perl](https://www.perl.org/), [Python](https://www.python.org/), [Ruby](https://www.ruby-lang.org/), etc)
 * Qore features automatic memory management; programmers don't need to perform manual memory management (like most scripting languages and enterprise languages like [Java](https://www.java.com) and [C#](https://en.wikipedia.org/wiki/C_Sharp_(programming_language))/[.NET](https://en.wikipedia.org/wiki/.NET_Framework)/[CLR](https://en.wikipedia.org/wiki/Common_Language_Runtime))
 * Qore supports logic embedding and sandboxing (like [Lua](https://www.lua.org/))
