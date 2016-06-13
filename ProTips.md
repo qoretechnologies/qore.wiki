@@ -66,7 +66,7 @@ It's better to create a large hash in one statement instead of in *n* statements
 
 **faster:**:
 ````
-$hxml.ExpectedDelivery = (
+hxml.ExpectedDelivery = (
     "XMLSchemaVersion"     : 1,
     "ID"                   : %order_id,
     "CreationDate"         : format_date('YYYY-MM-DDTHH:mm:SSZ', %status_date),
@@ -84,21 +84,21 @@ $hxml.ExpectedDelivery = (
 
 **slower:**:
 ````
-$hxml.ExpectedDelivery.XMLSchemaVersion  = 1;
-$hxml.ExpectedDelivery.ID                = %order_id;
-$hxml.ExpectedDelivery.CreationDate      = format_date('YYYY-MM-DDTHH:mm:SSZ', %status_date);
-$hxml.ExpectedDelivery.OracleDeliveryNumber = %order_id;
-$hxml.ExpectedDelivery.OracleOrderNumber = %orig_order_id;
-$hxml.ExpectedDelivery.CustomerPONumber  = %customer_po_number;
-$hxml.ExpectedDelivery.Notes             = %delivery_text;
-$hxml.ExpectedDelivery.UserID           = 'QORUS';
-$hxml.ExpectedDelivery.Location         = 'BFP';
-$hxml.ExpectedDelivery.SourceID         = 1;
-$hxml.ExpectedDelivery.SourceType       = 5;
-$hxml.ExpectedDelivery.ExpectedDeliveryItem = ();
+hxml.ExpectedDelivery.XMLSchemaVersion  = 1;
+hxml.ExpectedDelivery.ID                = %order_id;
+hxml.ExpectedDelivery.CreationDate      = format_date('YYYY-MM-DDTHH:mm:SSZ', %status_date);
+hxml.ExpectedDelivery.OracleDeliveryNumber = %order_id;
+hxml.ExpectedDelivery.OracleOrderNumber = %orig_order_id;
+hxml.ExpectedDelivery.CustomerPONumber  = %customer_po_number;
+hxml.ExpectedDelivery.Notes             = %delivery_text;
+hxml.ExpectedDelivery.UserID           = 'QORUS';
+hxml.ExpectedDelivery.Location         = 'BFP';
+hxml.ExpectedDelivery.SourceID         = 1;
+hxml.ExpectedDelivery.SourceType       = 5;
+hxml.ExpectedDelivery.ExpectedDeliveryItem = ();
 ````
 
-## Avoid inlist() and Never Use Inlist() With Hash Keys
+## Avoid inlist() and Never Use inlist() With Hash Keys
 
 > **Motivation**: Performance and Memory
 
