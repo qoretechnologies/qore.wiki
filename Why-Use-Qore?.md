@@ -3,6 +3,8 @@
 Qore is one of many programming languages to choose from.  The following is a high-level overview of Qore:
 * Qore is an interpreted scripting language (like [Perl](https://www.perl.org/), [Python](https://www.python.org/), [Ruby](https://www.ruby-lang.org/), etc)
 * Qore features automatic memory management; programmers don't need to perform manual memory management (like most scripting languages and enterprise languages like [Java](https://www.java.com) and [C#](https://en.wikipedia.org/wiki/C_Sharp_(programming_language))/[.NET](https://en.wikipedia.org/wiki/.NET_Framework)/[CLR](https://en.wikipedia.org/wiki/Common_Language_Runtime))
+* Qore supports weakly-typed development (like most scripting languages such as [Perl](https://www.perl.org/), [Python](https://www.python.org/), [Ruby](https://www.ruby-lang.org/), etc)
+* Qore supports strong type restrictions with parse-time validation and run-time optimizations with typed code (similar to enterprise languages like [Java](https://www.java.com) and [C#](https://en.wikipedia.org/wiki/C_Sharp_(programming_language))/[.NET](https://en.wikipedia.org/wiki/.NET_Framework)/[CLR](https://en.wikipedia.org/wiki/Common_Language_Runtime)))
 * Qore supports logic embedding and sandboxing (like [Lua](https://www.lua.org/))
 * Qore supports multithreading and thread-safe programming (similar to [Java](https://www.java.com))
 * Qore supports object-oriented programming (similar to [C++](https://en.wikipedia.org/wiki/C%2B%2B) and [Java](https://www.java.com))
