@@ -1,6 +1,10 @@
 **HowTo: Embed and Sandbox Qore Code in Qore**
 
-Embedding Qore is performed with the [Program class](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html); sandboxing restrictions and control over the API present in the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object are specified with a binary or'ed combination of [parse options](https://docs.qore.org/current/lang/html/group__parse__options.html).
+# Create the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) Logic Container
+
+Embedding Qore is performed with the [Program class](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) which serves as the logic container for Qore code; sandboxing restrictions and control over the API present in the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object are specified with a binary or'ed combination of [parse options](https://docs.qore.org/current/lang/html/group__parse__options.html).
+
+## Sandboxing Restrictions
 
 For example, to allow code to be embedded with the basic Qore language API but with only the possibility to execute logic (I/O, threading, external access, etc prohibited), then you can create your [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object with the [PO_LOCKDOWN](https://docs.qore.org/current/lang/html/group__parse__options.html#ga32ca9503dd181920af97c058d9bd1164) parse restriction as in the following example:
 
@@ -8,7 +12,20 @@ For example, to allow code to be embedded with the basic Qore language API but w
 Program p(PO_LOCKDOWN);
 ```
 
-Use the [PO_NO_API](https://docs.qore.org/current/lang/html/group__parse__options.html#ga922d0591649ab5fcfa6d6ca3df24a48a), [PO_NO_SYSTEM_API](https://docs.qore.org/current/lang/html/group__parse__options.html#ga0b4be620288f71a4b591608c931082d0), or the [PO_NO_USER_API](https://docs.qore.org/current/lang/html/group__parse__options.html#ga58354296ab988435714ebba1fffd59ae) parse options to control the API that's imported into [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects.
+## Define the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html)'s API
+
+To restrict the user and system API symbols available to the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) container, use the [PO_NO_API](https://docs.qore.org/current/lang/html/group__parse__options.html#ga922d0591649ab5fcfa6d6ca3df24a48a), [PO_NO_SYSTEM_API](https://docs.qore.org/current/lang/html/group__parse__options.html#ga0b4be620288f71a4b591608c931082d0), or the [PO_NO_USER_API](https://docs.qore.org/current/lang/html/group__parse__options.html#ga58354296ab988435714ebba1fffd59ae) parse options.  These parse options control the API that's imported into the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) container; by default all system symbols are imported and all user symbols declared `public` are imported; using the preceding parse options can override this behavior.
+
+> **Note**: System symbols that are imported into a [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) container may not be accessible due to other parse restrictions; for example, if [PO_NO_FILESYSTEM](https://docs.qore.org/current/lang/html/group__parse__options.html#ga5e466ed886222f0b57b0a399b455be71) is set, then the [ReadOnlyFile](https://docs.qore.org/current/lang/html/class_qore_1_1_read_only_file.html) class cannot be used, even though the symbol is imported in the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) container.
+
+A custom API can be provided to the embedded code by calling [Program::importClass()](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html#a9bdcf3694aceba4d1add5b38a960c603), [Program::importFunction()](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html#a9a2e3da4029c50643169cbb72e57f494), and [Program::importGlobalVariable()](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html#a5db34046e2722a8519642ad98f412ed3) (among others) as in the following example:
+```Perl
+Program pgm(PO_NEW_STYLE|PO_STRICT_ARGS|PO_REQUIRE_TYPES|PO_NO_FILESYSTEM);
+pgm.importClass("SecureFile");
+pgm.importFunction("secure_hstat");
+```
+
+# Import the User Code
 
 Once the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object has been created, code can then be imported into the object with the [Program::parse()](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html#a0715fb41ec36cd5648d6ec2baeb79f43) method.
 
@@ -44,6 +61,8 @@ Program sub get_program(list source_list) {
 }
 ```
 
+# Call the Embedded User Code
+
 Once the code has been parsed and loaded into the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object, then you can run it with [Program::run()](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html#aaeaa9cf51621f9c730501ae8ec948864), or you can call functions with [Program::callFunction()](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html#aeb266ff435f75ead255ab05429967f33) or [Program::callFunctionArgs()](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html#af370f5ab80f27a2dc9e733a58c13ee4f) as in the following example:
 
 ```Perl
@@ -62,5 +81,4 @@ Program pgm = get_program(source_list);
 string msg = pgm.callFunction("get_message");
 ```
 
-> **Note**: [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects can be created and destroyed at runtime.  Be aware that any objects created from a [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object that is destroyed will become invalid when the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) is destroyed.  Object factories can be implemented in [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects that persist at least as long as the lifetime of the objects created from them, or alternatively from [user modules](https://docs.qore.org/current/lang/html/qore_modules.html#user_modules).  [User modules](https://docs.qore.org/current/lang/html/qore_modules.html#user_modules) always persist for the entire lifetime of the process; it's not possible to unload or reload a [user module](https://docs.qore.org/current/lang/html/qore_modules.html#user_modules) once loaded (except in the special case of [code injections](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html#ac8d3d043264896d3ca4fdef405936776)).
-
+> **Note**: [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects can be created and destroyed at runtime.  Be aware that any objects created from a [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object that is destroyed will become invalid when the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) is destroyed.  Object factories can be implemented in [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects that persist at least as long as the lifetime of the objects created from them, or alternatively from [user modules](https://docs.qore.org/current/lang/html/qore_modules.html#user_modules).  [User modules](https://docs.qore.org/current/lang/html/qore_modules.html#user_modules) always persist for the entire lifetime of the process; it's not possible to unload or reload a [user module](https://docs.qore.org/current/lang/html/qore_modules.html#user_modules) once loaded (except in the special case of [code injections](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html#ac8d3d043264896d3ca4fdef405936776) which is meant for dependency injections and requires the [PO_ALLOW_INJECTION](https://docs.qore.org/current/lang/html/group__parse__options.html#ga1c78ca9bda4b8f5b2ad669c48fe0368d) parse option).
