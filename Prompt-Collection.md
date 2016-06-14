@@ -66,6 +66,35 @@ The complexity involved in implementing prompt collection / deterministic garbag
 
 For example, Java and C# do not support destructors (and do not support the [RAII idiom](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)) but have the `finally` block for resource management because of the difficultly in solving this problem (see http://blogs.msdn.com/b/brada/archive/2005/02/11/371015.aspx for an interesting reference to this issue regarding .NET development).
 
+Consider the following code in C#:
+```C#
+// To run this code, substitute a valid path from your local machine
+string path = @"c:\users\public\test.txt";
+System.IO.StreamReader file = new System.IO.StreamReader(path);
+char[] buffer = new char[10];
+try {
+    file.ReadBlock(buffer, index, buffer.Length);
+}
+catch (System.IO.IOException e) {
+    Console.WriteLine("Error reading from {0}. Message = {1}", path, e.Message);
+}
+finally {
+    if (file != null) {
+        file.Close();
+    }
+}
+```
+
+Due to the lack of support for destructors in C#, the resource cleanup (closing the file) must be performed each time the resource is used in a `finally` block in exception-safe code (implementation effort: *O(n)*).  With a language that support destructors and [RAII](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization), resource cleanup can be implemented once in the destructor (in this case closing the file descriptor) instead of every time the resource is used (implementation effort: *O(1)*).
+
+For example, the Qore equivalent needs no exception handling, because the destructor closes the file descriptor automatically:
+```python
+# To run this code, substitute a valid path from your local machine
+string path = "c:\\users\\public\\test.txt";
+ReadOnlyFile file(path);
+*string buffer = file.read(10);
+```
+
 Advantages of prompt collection / deterministic garbage collection:
 * support for the [RAII idiom](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization): intuitive C++-style destructors for scope-based resource management and exception-safe programming
 * predictable and deterministic performance (no periodic delays for garbage collection activities)
