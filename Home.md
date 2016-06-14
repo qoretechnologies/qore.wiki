@@ -37,4 +37,5 @@ Welcome to the Qore wiki!
 * [[New type system]]
 
 # Other Stuff
+* [Qore Programming Language Blog](http://qoreprogramminglanguage.blogspot.com)
 * [[Qore Eclipse IDE Plugin]]
