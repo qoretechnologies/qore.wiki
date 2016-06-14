@@ -31,7 +31,7 @@ Once the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_progra
 
 Alternatively, to parse code from multiple sources into a [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object and maintain the source locations for that code, use the [Program::parsePending()](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html#a9afe5b8571dae845c49cd1f5f40c3722) and [Program::parseCommit()](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html#a789d84e0f40137ad3b38064378b50e1b) methods.
 
-Note that all of the preceding methods have variants to accept a [warning mask](https://docs.qore.org/current/lang/html/group__warning__constants.html), which allows for a [hash of warning information](https://docs.qore.org/current/lang/html/exception_handling.html#exception_hash) to be returned for potential warning logging and reporting.
+> **Note**: All of the preceding methods have variants to accept a [warning mask](https://docs.qore.org/current/lang/html/group__warning__constants.html), which allows for a [hash of warning information](https://docs.qore.org/current/lang/html/exception_handling.html#exception_hash) to be returned for potential warning logging and reporting.
 
 For example:
 ```Perl
