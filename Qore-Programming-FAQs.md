@@ -1,5 +1,29 @@
 **Qore Programming FAQs**
 
+# General FAQs
+
+## How do I generate a relative date/time value (duration) from an expression at runtime?
+
+Use one of the following functions:
+* [microseconds()](https://docs.qore.org/current/lang/html/group__date__and__time__functions.html#ga5ecb2657b5cc84fc2f16ae1a4cc3fae7)
+* [milliseconds()](https://docs.qore.org/current/lang/html/group__date__and__time__functions.html#gac8e561799a9f873502e161695670c06d)
+* [seconds()](https://docs.qore.org/current/lang/html/group__date__and__time__functions.html#ga19566ff46f3818f4554c73ba145fd8e1)
+* [minutes()](https://docs.qore.org/current/lang/html/group__date__and__time__functions.html#ga4d6d3d90deac1387573033793c668586)
+* [hours()](https://docs.qore.org/current/lang/html/group__date__and__time__functions.html#gab342176f1a1c5ac93fbf18faeda3e943)
+* [days()](https://docs.qore.org/current/lang/html/group__date__and__time__functions.html#ga0f5bfff6ce4b534b1c3a6c5357b1377a)
+* [months()](https://docs.qore.org/current/lang/html/group__date__and__time__functions.html#gacf1db8004f38d76ad6028855f36772ce)
+* [years()](https://docs.qore.org/current/lang/html/group__date__and__time__functions.html#ga71eac87de4a337ec7d6dc6456d86d8c4)
+
+For example:
+```Perl
+# returns a delta based on the argument as a number of 15 minute quantums
+date sub get_delta(int i) {
+    return minutes(i * 15);
+}
+```
+
+> **See also**: [Relative Dates](https://docs.qore.org/current/lang/html/basic_data_types.html#relative_dates)
+
 # SqlUtil FAQs
 
 ## How do I generate a query that returns immediately as soon as a single row is found using SqlUtil?
