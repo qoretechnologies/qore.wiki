@@ -14,7 +14,6 @@ Welcome to the Qore wiki!
 * [[Why Use Qore?]]
 * [[Qore Programming FAQs]]
 * [[HowTos]]
-* [[Did You Know?]]
 
 # Source and Downloads
 * [[General Source and Download Info]]
