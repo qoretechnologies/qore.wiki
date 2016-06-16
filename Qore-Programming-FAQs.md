@@ -1,6 +1,6 @@
-**Qore Programming FAQs**
+**FAQs**
 
-# General FAQs
+# General Qore Programming FAQs
 
 ## How do I generate a relative date/time value (duration) from an expression at runtime?
 
