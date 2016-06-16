@@ -16,7 +16,7 @@ Use one of the following functions:
 
 For example:
 ```Perl
-# returns a delta based on the argument as a number of 15 minute quantums
+# returns a delta based on the argument as a number of 15 minute quanta
 date sub get_delta(int i) {
     return minutes(i * 15);
 }
