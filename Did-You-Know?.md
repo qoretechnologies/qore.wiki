@@ -1,4 +1,4 @@
-**Did You Know?**: (Hopefully) Useful Information about Programming in Qore
+**Did You Know?**: (*Hopefully*) Useful Information about Programming in Qore
 
 ### You can specify a literal [relative date/time value (duration)](https://docs.qore.org/current/lang/html/basic_data_types.html#relative_dates) directly in your code with two different syntax options.
 
