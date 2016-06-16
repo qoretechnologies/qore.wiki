@@ -12,7 +12,7 @@ Welcome to the Qore wiki!
 * [[Status and Direction]]
 * [[Prompt Collection]]
 * [[Why Use Qore?]]
-* [[Qore Programming FAQs]]
+* [[FAQs|Qore Programming FAQs]]
 * [[HowTos]]
 * [[Did You Know?]]
 
