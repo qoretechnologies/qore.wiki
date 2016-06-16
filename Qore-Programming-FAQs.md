@@ -33,7 +33,7 @@ Table table(ds, "h3g_it_req_trx");
 bool has_data = exists table.selectRow(SelectHash);
 ```
 
-> **Note**: you can log the SQL generated as well as follows:
+> **Note**: you can log the SQL generated with [AbstractTable::selectRow()](https://docs.qore.org/current/modules/SqlUtil/html/class_sql_util_1_1_abstract_table.html#ae7f9a4c3819b615dee86d06d4c8c8fb4) as follows:
 > ```Perl
 > string sql;
 > bool has_data = exists table.selectRow(SelectHash, \sql);
