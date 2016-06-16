@@ -1,7 +1,7 @@
 # Goals for the Next Release
 *As of 2016-06-16*: Qore 0.8.13 is in progress:
 * [issues](https://github.com/qorelanguage/qore/issues?q=is%3Aopen+is%3Aissue+milestone%3A0.8.13)
-* current development focus: [feature/869_streams](https://github.com/qorelanguage/qore/tree/feature/869_streams): input and output stream APIs ([issue 869](https://github.com/qorelanguage/qore/issues/869))
+* current development focus: [feature/869_streams](https://github.com/qorelanguage/qore/tree/feature/869_streams): input and output stream APIs ([issue 869](https://github.com/qorelanguage/qore/issues/869)), providing a much better basis for the efficient piecewise processing of small or potentially very large amounts of data
 * Otherwise the development focus for the next release is to be defined, but will likely be low- or medium-level infrastructure supporting high-level load sharing & failover functionality, distributed processing ("cloud"-type functionality) in applications written in Qore
 * as usual, bug fixing takes the top priority
 
