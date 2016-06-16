@@ -15,3 +15,5 @@ const Delta1 = P3DT21H551u;
 # 1 year, 3 months, and 4 seconds
 const Delta2 = P0001-03-00T00:00:04;
 ```
+
+> **See also**: [HowTo: Generate a relative date/time value from an expression](https://github.com/qorelanguage/qore/wiki/Qore-Programming-FAQs#how-do-i-generate-a-relative-datetime-value-duration-from-an-expression-at-runtime)
