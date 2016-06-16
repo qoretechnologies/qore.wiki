@@ -8,7 +8,7 @@ Short Form Example:
 const Delta = 2m + 30s + 250ms;
 ```
 
-ISO-8601 Examples:
+Extended [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) Examples:
 ```Perl
 # 3 days, 21 hours, and 551 microseconds
 const Delta1 = P3DT21H551u;
