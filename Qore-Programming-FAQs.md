@@ -77,6 +77,15 @@ bool has_data = exists table.selectRow(SelectHash);
 > bool has_data = exists table.selectRow(SelectHash, \sql);
 > printf("sql: %y, has_data: %y\n", sql, has_data);
 > ```
+> with the `oracle` driver with an Oracle 12c DB, the SQL generated would look like:
+> ```SQL
+> select * from staging.h3g_it_brep_trans where message_type = %v and status = %v fetch next %v rows only
+> ```
+> with the `freetds` driver and an MS SQL Server DB, the SQL generated would look like:
+> ```SQL
+> select top 1 * from dbo.h3g_it_brep_trans where message_type = %v and status = %v
+> ```
+> (the `%v` characters in the generated SQL examples above are [bind by value placeholders](https://docs.qore.org/current/lang/html/class_qore_1_1_s_q_l_1_1_datasource.html#sql_binding))
 
 > **See also**: 
 > * [SqlUtil: find a single row](https://docs.qore.org/current/modules/SqlUtil/html/sql_operations.html#find_single_row)
