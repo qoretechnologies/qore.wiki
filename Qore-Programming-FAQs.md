@@ -24,6 +24,20 @@ date sub get_delta(int i) {
 
 > **See also**: [Relative Dates](https://docs.qore.org/current/lang/html/basic_data_types.html#relative_dates)
 
+## How do I get a date/time value with the time value all zeros?
+
+Use [&lt;date&gt;::midnight()](https://docs.qore.org/current/lang/html/class_qore_1_1zzz8datezzz9.html#a1946f38ad9528c2e80552b8e2bc39f62): `now().midnight()`
+
+For example:
+```Shell
+prompt% qore -X 'now().midnight()'
+2016-06-16 00:00:00.000000 Thu +02:00 (CEST)
+prompt% qore -X 'now_utc().midnight()'
+2016-06-16 00:00:00.000000 Thu Z (UTC)
+prompt% qore -X '(new TimeZone("America/Chicago")).date(now()).midnight()'
+2016-06-16 00:00:00.000000 Thu -05:00 (CDT)
+```
+
 # SqlUtil FAQs
 
 ## How do I generate a query that returns immediately as soon as a single row is found using SqlUtil?
