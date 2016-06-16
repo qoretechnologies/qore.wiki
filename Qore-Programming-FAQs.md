@@ -36,7 +36,7 @@ bool has_data = exists table.selectRow(SelectHash);
 > **Note**: you can log the SQL generated as well as follows:
 > ```Perl
 > string sql;
-> bool has_data = exists table.selectRow(SelectHash\ sql);
+> bool has_data = exists table.selectRow(SelectHash, \sql);
 > printf("sql: %y, has_data: %y\n", sql, has_data);
 > ```
 
