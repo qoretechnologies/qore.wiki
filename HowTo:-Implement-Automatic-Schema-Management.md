@@ -167,3 +167,5 @@ The [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) modul
 * [packages](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a9d7bc7daa3ddfbb2c88e65f12e599b49)
 * [stored procedures](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#ae8d8fb779f1f44c5ccc340f1c1854b23)
 * [types](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a2499455c335c521bb701eb344f93d50c)
+
+See the [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) mdoule docs and the [SqlUtil Schema Management](https://docs.qore.org/current/modules/SqlUtil/html/schema_management.html) docs for more information.
