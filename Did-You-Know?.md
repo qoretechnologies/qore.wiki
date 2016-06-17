@@ -24,7 +24,7 @@ const Delta2 = P0001-03-00T00:00:04;
 
 ["timeout"](https://docs.qore.org/current/lang/html/data_type_declarations.html#timeout_type) handles input values as follows depending on their type:
 * [relative date/time values (duration)](https://docs.qore.org/current/lang/html/basic_data_types.html#relative_dates): are converted to an integer value in milliseconds
-* [absolute date/time values](https://docs.qore.org/current/lang/html/basic_data_types.html#absolute_dates): an integer value in milliseconds will be calculated for future dates as the difference between the given date and the current date/time (as with [now_ms()](https://docs.qore.org/current/lang/html/group__date__and__time__functions.html#ga4916588a63c91c6632ce877ec1d6cc1b)).  If the date/time value is in the past, then `0` is returned.
+* [absolute date/time values](https://docs.qore.org/current/lang/html/basic_data_types.html#absolute_dates): (ex: `2016-07-01T15:32:22.357Z`) an integer value in milliseconds will be calculated for future dates as the difference between the given date and the current date/time (as with [now_ms()](https://docs.qore.org/current/lang/html/group__date__and__time__functions.html#ga4916588a63c91c6632ce877ec1d6cc1b)).  If the date/time value is in the past, then `0` is returned.  You may never need this, but it will still work :)
 * integers: are assumed to be literal values already in milliseconds.
 
 For example:
