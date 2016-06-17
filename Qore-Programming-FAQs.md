@@ -4,7 +4,7 @@
 
 # General Qore Programming FAQs
 
-## How can I quickly evaluate some Qore code from the command-line?
+## How can I evaluate Qore code from the command-line?
 
 Use the `-X` option (or `-nX` for `%new-style`) to evaluate and expression and then display the output as follows:
 ```Shell
