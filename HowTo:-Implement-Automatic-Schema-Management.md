@@ -71,6 +71,8 @@ Reference Data|[getReferenceDataHashImpl()](https://docs.qore.org/current/module
 Create Only Reference Data|[getCreateOnlyReferenceDataHashImpl()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a6a764d0d7b080606d53609da2519e2d4)|Describes reference data that is written to the table only when the table is created; later alignments do not affect the table's contents
 Insert Only Reference Data|[getInsertOnlyReferenceDataHashImpl()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a22eb1622e5e9fcd3857f784d9f07b545)|Describes reference data that will be inserted if it does not exist; in future alignments the data will not be changed as long as the primary key values are present
 
+The reference data hashes are given as keys giving the table names, each value then gives the row data for the given reference table.  The row data is given as a list of hashes where the first list value is a hash giving the column names, and the subsequent list values are hashes giving the row values for the given columns.
+
 Example of a versioned schema class using a reference data table:
 ```Perl
 %new-style
