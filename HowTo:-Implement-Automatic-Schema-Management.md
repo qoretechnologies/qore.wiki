@@ -58,105 +58,15 @@ const T_CustomerType = (
 );
 ```
 
-And then a more complex table with triggers with a foreign constraint on `customer_type`:
-```Perl
-# customers table
-const T_Customers = (
-    "columns": (
-        "id": c_number(True, "customer ID number; PK") + (
-            # this column is normally populated from a sequence by a trigger, but mysql
-            # enforces not null constraints before "before insert" triggers are fired, so
-            # we can't use our emulated sequences on mysql with a not null constraint on this
-            # column, also since this column is a part of the primary key for this table,
-            # we can't leave it nullable, so we use auto_increment
-            "driver": ("mysql": ("native_type": "bigint", "unsigned": True, "auto_increment": True, /*"size": NOTHING*/)),
-        ),
-        "customer_type": c_number(True, "customer type ID, FK to customer_type"),
-        "name": c_varchar(120, True, "customer name"),
-        "created": c_timestamp(True, "creation date/time") + (
-            # this column is populated by a trigger, but mysql enforces not null
-            # constraints before "before insert" triggers are fired, so for mysql only
-            # this column must be nullable
-            "driver": ("mysql": ("notnull": False)),
-        ),
-        "modified": c_timestamp("modified date/time"),
-    ),
-    "primary_key": ("name": "pk_customers", "columns": "id"),
-    "indexes": (
-        "sk_customers_name": ("columns": "name"),
-        # Oracle also needs an index to match the PK constraint
-        "driver": (
-            "oracle": (
-                "pk_customers": ("columns": ("id"), "unique": True),
-            ),
-        ),
-    ),
-    # define our constraint on the customer_type table
-    "foreign_constraints": (
-        "fk_cust_cust_type": ("columns": "customer_type", "table": "customer_type", "target_columns": "id"),
-    ),
-    # DB-specific trigger code
-    "driver": (
-        "pgsql": (
-            "functions": (
-                "trig_customers()": "returns trigger language plpgsql as $function$
-begin
-  if (tg_op = 'INSERT') then
-    if new.created is null then
-      select current_timestamp into new.created;
-    end if;
-  end if;
-  if new.modified is null  then
-    select current_timestamp into new.modified;
-  end if;
-  return new;
-end;
-$function$", #",
-            ),
-        ),
-    ),
-    "triggers": (
-        "driver": (
-            "oracle": (
-                "trig_customers": "BEFORE INSERT OR UPDATE ON customers
-REFERENCING NEW AS NEW OLD AS OLD
-FOR EACH ROW
-begin
-  if inserting then
-    if :new.id is null then
-      select seq_customers.nextval into :new.id from dual;
-    end if;
-    if :new.created is null then
-      :new.created := sysdate;
-    end if;
-  end if;
-  --
-  if :new.modified is null or :new.modified = :old.modified then
-    :new.modified := sysdate;
-  end if;
-end;",
-            ),
-            "pgsql": (
-                "trig_customers": "before insert or update on customers for each row execute procedure trig_customers()",
-            ),
-            "mysql": (
-                "trig_customers_insert": "before insert on customers for each row
-begin
-  if new.created is null then
-    set new.created = now();
-  end if;
-  if new.modified is null then
-    set new.modified = now();
-  end if;
-end",
-                "trig_customers_update": "before update on customers for each row
-begin
-  if new.modified is null or new.modified = old.modified then
-    set new.modified = now();
-  end if;
-end",
-            ),
-        ),
-    ),
-);
-```
+## Reference Data
+
+Schema reference data can also be managed with the [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module.
+
+There are different kinds of reference data as in the following table.
+
+Data Type|[AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html) method|Description
+---|---|---
+Strict Reference Data|[AbstractSchema::getStrictReferenceDataHashImpl()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a4196f24d676c77716933ab121c3e0c3a)|Describes the only data that can appear in the table; extra rows are deleted during alignment
+Reference Data|[AbstractSchema::getReferenceDataHashImpl()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#ac8d64c5e0a62875c834ffdb341137346)|Describes reference data that must appear in the table, but additional rows will be left as-is; future alignments will update the rows if the data in columns not in the primary key is changed
+Create Only Reference Data|[AbstractSchema::getCreateOnlyReferenceDataHashImpl()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a6a764d0d7b080606d53609da2519e2d4)|Describes reference data that is written to the table only when the table is created; later alignments do not affect the table's contents
+Insert Only Reference Data|[AbstractSchema::getInsertOnlyReferenceDataHashImpl()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a22eb1622e5e9fcd3857f784d9f07b545)|Describes reference data that will be inserted if it does not exist; in future alignments the data will not be changed as long as the primary key values are present
