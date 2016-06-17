@@ -70,3 +70,87 @@ Strict Reference Data|[getStrictReferenceDataHashImpl()](https://docs.qore.org/c
 Reference Data|[getReferenceDataHashImpl()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#ac8d64c5e0a62875c834ffdb341137346)|Describes reference data that must appear in the table, but additional rows will be left as-is; future alignments will update the rows if the data in columns not in the primary key is changed
 Create Only Reference Data|[getCreateOnlyReferenceDataHashImpl()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a6a764d0d7b080606d53609da2519e2d4)|Describes reference data that is written to the table only when the table is created; later alignments do not affect the table's contents
 Insert Only Reference Data|[getInsertOnlyReferenceDataHashImpl()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a22eb1622e5e9fcd3857f784d9f07b545)|Describes reference data that will be inserted if it does not exist; in future alignments the data will not be changed as long as the primary key values are present
+
+Example of a versioned schema class using a reference data table:
+```Perl
+%new-style
+%strict-args
+%require-types
+%enable-all-warnings
+
+%requires Schema
+
+class ExampleSchema inherits AbstractVersionedSchema {
+    public {
+        # the schema version
+        const Version = "0.1";
+
+        # table containing schema info including the schema version
+        const T_SchemaProperties = (
+            "columns": (
+                "keyname": c_varchar(100, True, "the schema property key name; PK"),
+                "value": c_varchar(200, "the schema property value"),
+            ),
+            "primary_key": ("name": "pk_schema_properties", "columns": "keyname"),
+            "indexes": (
+                # Oracle also needs an index to match the PK constraint
+                "driver": (
+                    "oracle": (
+                        "pk_schema_properties": ("columns": ("keyname"), "unique": True),
+                    ),
+                ),
+            ),
+            );
+
+        # hash of all tables in the schema
+        const Tables = (
+            "schema_properties": T_SchemaProperties,
+            );
+
+        # reference data for the schema_properties table
+        const SRD_SchemaProperties = (
+            ("keyname", "value"),
+            ("version", Version),
+            );
+
+        # hash of strict reference data, describing the only data that can appear in the given tables
+        const StrictReferenceData = (
+            "schema_properties": SRD_SchemaProperties,
+            );
+    }
+
+    # creates the object
+    constructor(AbstractDatasource ds, *string dts, *string its, *hash opts) : AbstractVersionedSchema(ds, dts, its, opts) {
+    }
+
+    # returns the name of the schema
+    string getNameImpl() {
+        return "ExampleSchema";
+    }
+
+    # returns the version of the schema
+    string getVersionImpl() {
+        return Version;
+    }
+
+    # returns the name of the table holding the schema version string
+    string getVersionTableImpl() {
+        return "schema_properties";
+    }
+
+    # returns the name of the column holding the schema version string
+    string getVersionColumnImpl() {
+        return "value";
+    }
+
+    # returns the where clause hash defining the row where the schema version string is located
+    hash getVersionWhereImpl() {
+        return ("keyname": "version");
+    }
+
+     # returns the table descriptions for our schema
+    private *hash getTablesImpl() {
+        return Tables;
+    }
+}
+```
