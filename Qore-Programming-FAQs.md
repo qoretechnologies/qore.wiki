@@ -1,5 +1,7 @@
 **FAQs**
 
+> **Note**: Code examples here assume the [recommended parse options](https://github.com/qorelanguage/qore/wiki/DevelopmentGuidelines#parse-options).
+
 # General Qore Programming FAQs
 
 ## How do I generate a relative date/time value (duration) from an expression at runtime?
