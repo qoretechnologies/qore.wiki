@@ -1,8 +1,10 @@
 **HowTo: Implement Automatic Schema Management**
 
-> **Note**: *WIP*
+*WIP*
 
 If you need to store data in a database for your application or script, you can use the [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module for creating and managing that schema for your application or script.
+
+> **Note**: for a complete code example, see the [schema](https://github.com/qorelanguage/qore/blob/develop/examples/schema) example program
 
 # Schema Alignment
 
@@ -156,3 +158,12 @@ class ExampleSchema inherits AbstractVersionedSchema {
     }
 }
 ```
+
+## Other Objects
+
+The [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module can handle more than just [tables](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a6f6bf8101c88072650a938db8b47cfc6), depending on the database, it can handle:
+* [functions](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#ac3666eba75283f57b8da7b74eb9e3725)
+* [materialized views](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#aba3250a45d8c9bb141d621dcfb7bc3f8)
+* [packages](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a9d7bc7daa3ddfbb2c88e65f12e599b49)
+* [stored procedures](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#ae8d8fb779f1f44c5ccc340f1c1854b23)
+* [types](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a2499455c335c521bb701eb344f93d50c)
