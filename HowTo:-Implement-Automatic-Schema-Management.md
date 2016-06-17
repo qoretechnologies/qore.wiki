@@ -1,5 +1,7 @@
 **HowTo: Implement Automatic Schema Management**
 
+> **Note**: *WIP*
+
 If you need to store data in a database for your application or script, you can use the [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module for creating and managing that schema for your application or script.
 
 # Schema Alignment
@@ -21,5 +23,15 @@ The main difference between [AbstractVersionedSchema](https://docs.qore.org/curr
 In this HowTo, the [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) class will be covered, since it is a straightforward but useful extension to the [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html) class.
 
 # Schema Descriptions
+
+Schema descriptions are made as data structures returned from methods in the [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html) subclass.
+
+## Table Descriptions
+
+Tables are defined as [table description hashes](https://docs.qore.org/current/modules/SqlUtil/html/schema_management.html#table_desc_hash) as returned by [AbstractSchema::getTablesImpl()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a6f6bf8101c88072650a938db8b47cfc6)
+
+The [table description hashes](https://docs.qore.org/current/modules/SqlUtil/html/schema_management.html#table_desc_hash) describe various attributes of the table in various keys as follows:
+* `columns`: a hash of column descriptions
+* `primary_key`: a description of the primary key
 
 
