@@ -4,6 +4,35 @@
 
 # General Qore Programming FAQs
 
+## How can I quickly evaluate some Qore code from the command-line?
+
+Use the `-X` option (or `-nX` for `%new-style`) to evaluate and expression and then display the output as follows:
+```Shell
+prompt$ qore -nX '2016-07-01T15:32:22.357Z'
+2016-07-01 15:32:22.357000 Fri Z (UTC)
+prompt$ qore -lUtil -nX 'get_random_string()'
+"STU6q5mjxnSYnIz"
+prompt$ qore -lUtil -nX 'get_random_string(50, 4)'
+"OeMd{cT,iaxi4!r-Y2a-X0viAv<<18&+ORZy8c6C;|H<H0s(#T"
+```
+
+Or a more complicated expression:
+```Shell
+prompt$ qore -lSqlUtil -nX 'map $1.name, (new Table("pgsql:omquser/omquser@omquser", "vine_object")).describe().iterator()'
+list: (5 elements)
+  [0]="id"
+  [1]="name"
+  [2]="typeid"
+  [3]="created"
+  [4]="modified"
+```
+
+To evaluate a statement or series of statement on the command-line, use `-e` (or `-ne` for `%new-style`) as in the following example: 
+```Shell
+prompt$ qore -l SqlUtil -ne 'Table t("pgsql:omquser/omquser@omquser", "vine_object"); printf("%y\n", t.selectRow(("columns": cop_count())));'
+{count: 45}
+```
+
 ## How do I generate a relative date/time value (duration) from an expression at runtime?
 
 Use one of the following functions:
