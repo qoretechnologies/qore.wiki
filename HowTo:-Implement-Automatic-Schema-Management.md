@@ -2,7 +2,7 @@
 
 *WIP*
 
-If you need to store data in a database for your application or script, you can use the [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module for creating and managing that schema for your application or script.
+If you need to store data in a database for your application or script, you can use the [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module for managing the schema, which can automate schema creation, schema upgrades, and even schema downgrades.
 
 > **Note**: for a complete code example, see the [schema](https://github.com/qorelanguage/qore/blob/develop/examples/schema) example program
 
