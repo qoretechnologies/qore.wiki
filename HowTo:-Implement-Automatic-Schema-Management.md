@@ -22,8 +22,6 @@ The [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) modul
 
 The main difference between [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) and [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html) is that [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) will verify the schema version before running the schema alignment process on the schema; the schema alignment process is skipped by default if the schema is already at the required version level (but alignment can be forced even in this case).  This is performed by storing the schema version string somewhere in the schema itself as reference data.  This is a very useful feature for large, complex schemas where the alignment check can take a noticeable amount of time to run.
 
-In this HowTo, the [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) class will be covered, since it is a straightforward but useful extension to the [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html) class.
-
 # Schema Descriptions
 
 Schema descriptions are made as data structures returned from methods in the [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html) subclass.
@@ -168,4 +166,32 @@ The [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) modul
 * [stored procedures](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#ae8d8fb779f1f44c5ccc340f1c1854b23)
 * [types](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a2499455c335c521bb701eb344f93d50c)
 
-See the [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) mdoule docs and the [SqlUtil Schema Management](https://docs.qore.org/current/modules/SqlUtil/html/schema_management.html) docs for more information.
+See the [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module docs and the [SqlUtil Schema Management](https://docs.qore.org/current/modules/SqlUtil/html/schema_management.html) docs for more information.
+
+# Aligning the Database with the Schema
+
+Once you have the schema class defined, your schema object must be instantiated.  The [AbstractSchema::constructor()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a23122260b30312aa1a9b29884625e751) method requires a database connection in the form of an [AbstractDatasource](https://docs.qore.org/current/lang/html/class_qore_1_1_s_q_l_1_1_abstract_datasource.html) object.
+
+The database driver used by the [AbstractDatasource](https://docs.qore.org/current/lang/html/class_qore_1_1_s_q_l_1_1_abstract_datasource.html) object will determine the [SqlUtil](https://docs.qore.org/current/modules/SqlUtil/html/index.html)-based DB-specific implementation that will provide the underlying schema management functionality driven by the configuration in your schema class using the high-level API implemented by [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html).
+
+If your database (and the [SqlUtil](https://docs.qore.org/current/modules/SqlUtil/html/index.html)-based DB-specific implementation) supports tablespaces, then you can also specify the data and index tablespace in the [AbstractSchema::constructor()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a23122260b30312aa1a9b29884625e751).
+
+Once your schema object has been created, then aligning the database with your schema description is straightforward; simply call [AbstractSchema::align()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a928250743f47bb99edc22949685799b1).
+
+If the database is empty (i.e. has none of your objects in it), then all objects will be created.
+
+Otherwise, the alignment behavior depends on the base class for your schema object.
+
+## Aligning with [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html)
+
+[AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html) is a "dumb" class, in the sense that it does not know how to work with schema versions, and therefore cannot determine on its own if a schema is being upgraded or downgraded.
+
+Therefore all alignments are treated the same; [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html) will attempt to align existing DB objects with the schema definitions.
+
+## Aligning with [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html)
+
+[AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) uses the schema version in the DB and the schema version in the schema definition to determine if an upgrade or a downgrade is being performed.
+
+When calling [AbstractSchema::align()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a928250743f47bb99edc22949685799b1) with [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) and [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) determines that a schema upgrade is being performed, then the schema upgrade proceeds automatically.
+
+In case [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) determines that a downgrade is attempted, then the schema alignment will fail unless the *force* flag is set to `True` in the [AbstractSchema::align()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a928250743f47bb99edc22949685799b1) call.
