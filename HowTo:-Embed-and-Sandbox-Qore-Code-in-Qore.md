@@ -14,6 +14,10 @@ For example, to allow code to be embedded with the basic Qore language API but w
 Program p(PO_LOCKDOWN);
 ```
 
+> **Note**:
+> - See [Parse Options](https://docs.qore.org/current/lang/html/group__parse__options.html) for a full list of sandboxing restrictions
+> - if [PO_NO_CHILD_PO_RESTRICTIONS](https://docs.qore.org/current/lang/html/group__parse__options.html#gaa567ec1170360b9ca111402c5179109f) in a [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) container, then embedded code in that [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) container can escape the sandbox; this option is not set by default and must be set explicitly because it allows child [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects to have fewer restrictions than the parent.  By default (without this option), child [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects are restricted to the [Parse Options](https://docs.qore.org/current/lang/html/group__parse__options.html) set in the parent.
+
 ## Define the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html)'s API
 
 To restrict the user and system API symbols available to the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) container, use the [PO_NO_API](https://docs.qore.org/current/lang/html/group__parse__options.html#ga922d0591649ab5fcfa6d6ca3df24a48a), [PO_NO_SYSTEM_API](https://docs.qore.org/current/lang/html/group__parse__options.html#ga0b4be620288f71a4b591608c931082d0), or the [PO_NO_USER_API](https://docs.qore.org/current/lang/html/group__parse__options.html#ga58354296ab988435714ebba1fffd59ae) parse options.  These parse options control the API that's imported into the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) container; by default all system symbols are imported and all user symbols declared `public` are imported; using the preceding parse options can override this behavior.
