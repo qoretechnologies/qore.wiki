@@ -1,6 +1,10 @@
 **Why should you use Qore?  What makes Qore special?**
 
-Qore is one of many programming languages to choose from.  The following is a high-level overview of Qore:
+There are two features that make Qore unique:
+* it is an interpreted scripting language that has fundamental support for multithreading and thread-safe programming; all aspects of the language are thread-safe
+* it supports C++-like destructors for resource-management and exception-safe programming (i.e. the [RAII idiom](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)) and also automatic memory management (in a context where cyclic directed graphs of objects are possible; see [Prompt Collection](https://github.com/qorelanguage/qore/wiki/Prompt-Collection) for more information)
+
+The following is a more detailed list of high-level features of Qore:
 * Qore is an interpreted scripting language (like [Perl](https://www.perl.org/), [Python](https://www.python.org/), [Ruby](https://www.ruby-lang.org/), etc)
 * Qore features automatic memory management; programmers don't need to perform manual memory management (like most scripting languages and enterprise languages like [Java](https://www.java.com) and [C#](https://en.wikipedia.org/wiki/C_Sharp_(programming_language))/[.NET](https://en.wikipedia.org/wiki/.NET_Framework)/[CLR](https://en.wikipedia.org/wiki/Common_Language_Runtime))
 * Qore supports logic embedding and sandboxing (like [Lua](https://www.lua.org/))
