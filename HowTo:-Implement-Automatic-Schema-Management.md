@@ -8,9 +8,14 @@ If you need to store data in a database for your application or script, you can 
 
 # Schema Alignment
 
-The [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module's approach is based on *schema alignment*.  Your Qore code will contain data structures and configuration that provide a description of the schema.  In your application/script, you will then call [AbstractSchema::align()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a928250743f47bb99edc22949685799b1) to execute the alignment logic, which compares the database with the description and aligns the database with the schema description.
+The [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module's approach is based on **_schema alignment_** and works as follows:
 
-Schema alignment provides for automatic creation, upgrades, and even downgrades of your application's DB schema.
+1. Implement a class that inherits [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html) providing a description of the schema (and optionally reference data) as Qore data
+1. Call [AbstractSchema::align()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a928250743f47bb99edc22949685799b1) to align the database with your description
+
+[AbstractSchema::align()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a928250743f47bb99edc22949685799b1) provides for automatic creation, upgrades, and even downgrades of schemas.
+
+> **Note**: because schemas are described as data; schema descriptions can be hardcoded in the class or generated with application logic
 
 # [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) Module Classes
 
