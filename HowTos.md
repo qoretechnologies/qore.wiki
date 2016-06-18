@@ -1,4 +1,4 @@
 # HowTos
 
-* [[HowTo: Embed and Sandbox Qore Code in Qore]]
+* [[HowTo: Embed, Sandbox, and Safely Execute User-Defined Code]]
 * [[HowTo: Implement Automatic Schema Management]]
