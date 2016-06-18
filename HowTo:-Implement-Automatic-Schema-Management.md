@@ -205,6 +205,12 @@ When calling [AbstractSchema::align()](https://docs.qore.org/current/modules/Sch
 
 In case [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) determines that a downgrade is attempted, then the schema alignment will fail unless the *force* flag is set to `True` in the [AbstractSchema::align()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a928250743f47bb99edc22949685799b1) call.
 
+## Dropping a Schema
+
+To drop a schema, call [AbstractSchema::drop()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#af9a91689d71c2188d2bef4a1565c7960).
+
+If the schema class inherits [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html), then the *force* flag must be set to `True` in the [AbstractSchema::drop()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#af9a91689d71c2188d2bef4a1565c7960) call if the schema version cannot be determined or is not the expected version as given in the schema definition (as described by [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html#details)).
+
 ## Example 
 
 ```Perl
