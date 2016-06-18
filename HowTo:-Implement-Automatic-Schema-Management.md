@@ -80,6 +80,8 @@ Insert Only Reference Data|[getInsertOnlyReferenceDataHashImpl()](https://docs.q
 
 The reference data hashes are given as keys giving the table names, each value then gives the row data for the given reference table.  The row data is given as a list of hashes where the first list value is a hash giving the column names, and the subsequent list values are hashes giving the row values for the given columns.
 
+## Versioned Schema Example Class
+
 Example of a versioned schema class using a reference data table:
 ```Perl
 %new-style
