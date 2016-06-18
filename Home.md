@@ -4,7 +4,7 @@ Welcome to the Qore wiki!
 
 # News
 * **2016-06-04**  
-[Qore 0.8.12](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12) released with major new features including [[Prompt Collection]]; see the [Release Notes](https://qore.org/manual/qore-0.8.12/lang/html/release_notes.html) for details
+[Qore 0.8.12](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12) released with major new features including [[Prompt Collection]]; see the [Release Notes](https://docs.qore.org/qore-0.8.12/lang/html/release_notes.html) for details
 * [[All News]]
 
 # Info
