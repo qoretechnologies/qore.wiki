@@ -22,10 +22,10 @@ The [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) modul
 Qore's [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module provides a high-level API on top of [SqlUtil](https://docs.qore.org/current/modules/SqlUtil/html/index.html) for automatic schema management.
 
 The [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module provides two main classes for schema management:
-* [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html): provides the majority of the schema-management functionality
+* [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html): the base class for schema management; all schema classes must inherit this class, which provides the majority of the schema-management functionality in the [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module
 * [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html): extends [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html) by adding version-aware logic to schema management actions
 
-The main difference between [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) and [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html) is that [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) will verify the schema version before running the schema alignment process on the schema; the schema alignment process is skipped by default if the schema is already at the required version level (but alignment can be forced even in this case).  This is performed by storing the schema version string somewhere in the schema itself as reference data.  This is a very useful feature for large, complex schemas where the alignment check can take a noticeable amount of time to run.
+The main difference between [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) and [AbstractSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html) is that [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) will verify the schema version before running the schema alignment process on the schema; the schema alignment process is skipped by default if the schema is already at the required version level (but alignment can be forced even in this case).  This is performed by storing the schema version string somewhere in the schema itself as reference data.  This is a very useful feature for more complex schemas where the alignment check can take a noticeable amount of time to run.
 
 # Schema Descriptions
 
@@ -62,6 +62,8 @@ const T_CustomerType = (
     ),
 );
 ```
+
+> **Note**: the `driver` key is supported everywhere in schema description object hashes; the value of this key is a hash like above keyed by driver name, hashes underneath the driver name will override definitions above the `driver` key for that particular driver.  In the example above, the `pk_customer_type` index is only created on Oracle (where unique constraints do not automatically cause unique indexes to be created)
 
 ## Reference Data
 
