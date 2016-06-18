@@ -1,4 +1,4 @@
-**HowTo: Embed and Sandbox Qore Code in Qore**
+**HowTo: Embed and Sandbox User-Defined Code**
 
 *Allow your application or script to be extended / instrumented by safely embedding, sandboxing, and executing user-defined code*
 
