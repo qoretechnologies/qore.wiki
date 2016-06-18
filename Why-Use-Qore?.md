@@ -1,8 +1,10 @@
 **Why should you use Qore?  What makes Qore special?**
 
 There are two features that make Qore unique:
-* it is an interpreted scripting language that has fundamental support for multithreading and thread-safe programming; all aspects of the language are thread-safe
-* it supports C++-like destructors for resource-management and exception-safe programming (i.e. the [RAII idiom](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)) and also automatic memory management (in a context where cyclic directed graphs of objects are possible; see [Prompt Collection](https://github.com/qorelanguage/qore/wiki/Prompt-Collection) for more information)
+* it is an **interpreted scripting language** with fundamental support for **multithreading** and **thread-safe programming**; all aspects of the language are thread-safe
+* it supports **C++-like destructors** for resource-management and exception-safe programming (i.e. the [RAII idiom](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)) and also **automatic memory management** (in a context where cyclic directed graphs of objects are possible; see [Prompt Collection](https://github.com/qorelanguage/qore/wiki/Prompt-Collection) for more information on Qore's completely deterministic garbage collection implementation)
+
+These features are a bit technical, but if you've ever wanted to write multi-threaded code in a scripting language, or wondered why other languages with automatic memory management don't support C++-like destructors but have garbage collection approaches without user-controllable finalization / destruction, Qore may be for you.   Additionally, Qore supports logic embedding and sandboxing, optional string typing, features a well-defined testing infrastructure, etc, see below for a more detailed list of language features.
 
 The following is a more detailed list of high-level features of Qore:
 * Qore is an interpreted scripting language (like [Perl](https://www.perl.org/), [Python](https://www.python.org/), [Ruby](https://www.ruby-lang.org/), etc)
