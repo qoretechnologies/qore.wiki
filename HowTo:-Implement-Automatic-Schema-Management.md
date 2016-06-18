@@ -208,45 +208,6 @@ In case [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/h
 ## Example 
 
 ```Perl
-%new-style
-%enable-all-warnings
-%require-types
-%strict-args
-
-%requires Schema
-
-# run our script logic in the main() function
-main();
-
-# ... ExampleSchema code provided above in this wiki entry ...
-
-# GetOpt options
-const Opts = (
-    "drop": "D,drop",
-
-    "data_ts": "d,data-ts=s",
-    "index_ts": "i,index-ts=s",
-    "verbose": "v,verbose:i+",
-
-    "force": "f,force",
-    "help": "h,help",
-    );
-
-sub usage() {
-    printf("usage: %s [options] <datasource-spec>
-    example datasource-specs:
-       oracle:user/pass@db%example.com:1521
-       pgsql:user/pass@db%localhost
- -D,--drop              drop the schema
- -d,--data-ts=<arg>     set the data tablespace name
- -f,--force             force the alignment
- -i,--index-ts=<arg>    set the index tablespace name
- -v,--verbose           show more output
- -h,--help              this help text
-  ", get_script_name());
-    exit(1);
-}
-
 sub main() {
     GetOpt g(Opts);
     *hash o = g.parse3(\ARGV);
@@ -272,3 +233,6 @@ sub main() {
     schema.align(o.force, o.verbose);
 }
 ```
+
+> **Note**: for a complete code example, see the [schema](https://github.com/qorelanguage/qore/blob/develop/examples/schema) example program
+
