@@ -1,5 +1,7 @@
 **HowTo: Embed and Sandbox Qore Code in Qore**
 
+*Allow your application or script to be extended / instrumented by safely embedding, sandboxing, and executing user-defined code*
+
 # Create the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) Logic Container
 
 Embedding Qore is performed with the [Program class](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) which serves as the logic container for Qore code; sandboxing restrictions and control over the API present in the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object are specified with a binary or'ed combination of [parse options](https://docs.qore.org/current/lang/html/group__parse__options.html).
