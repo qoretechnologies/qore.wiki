@@ -204,3 +204,71 @@ Therefore all alignments are treated the same; [AbstractSchema](https://docs.qor
 When calling [AbstractSchema::align()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a928250743f47bb99edc22949685799b1) with [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) and [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) determines that a schema upgrade is being performed, then the schema upgrade proceeds automatically.
 
 In case [AbstractVersionedSchema](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_versioned_schema.html) determines that a downgrade is attempted, then the schema alignment will fail unless the *force* flag is set to `True` in the [AbstractSchema::align()](https://docs.qore.org/current/modules/Schema/html/class_schema_1_1_abstract_schema.html#a928250743f47bb99edc22949685799b1) call.
+
+## Example 
+
+```Perl
+%new-style
+%enable-all-warnings
+%require-types
+%strict-args
+
+%requires Schema
+
+# run our script logic in the main() function
+main();
+
+# ... ExampleSchema code provided above in this wiki entry ...
+
+# GetOpt options
+const Opts = (
+    "drop": "D,drop",
+
+    "data_ts": "d,data-ts=s",
+    "index_ts": "i,index-ts=s",
+    "verbose": "v,verbose:i+",
+
+    "force": "f,force",
+    "help": "h,help",
+    );
+
+sub usage() {
+    printf("usage: %s [options] <datasource-spec>
+    example datasource-specs:
+       oracle:user/pass@db%example.com:1521
+       pgsql:user/pass@db%localhost
+ -D,--drop              drop the schema
+ -d,--data-ts=<arg>     set the data tablespace name
+ -f,--force             force the alignment
+ -i,--index-ts=<arg>    set the index tablespace name
+ -v,--verbose           show more output
+ -h,--help              this help text
+  ", get_script_name());
+    exit(1);
+}
+
+sub main() {
+    GetOpt g(Opts);
+    *hash o = g.parse3(\ARGV);
+    if (o.help)
+        usage();
+
+    *string dsstr = shift ARGV;
+    if (!dsstr)
+        usage();
+
+    Datasource ds(dsstr);
+
+    ExampleSchema schema(ds, o.data_ts, o.index_ts);
+
+    on_success ds.commit();
+    on_error ds.rollback();
+
+    if (o.drop) {
+        schema.drop(o.force, o.verbose);
+        return;
+    }
+
+    schema.align(o.force, o.verbose);
+}
+```
