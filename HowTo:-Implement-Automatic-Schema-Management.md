@@ -2,7 +2,7 @@
 
 *Automate creation, upgrades, downgrades, and dropping database schemas*
 
-If you need to store data in a database for your application or script, you can use the [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module for managing the schema, which can automate schema creation, schema upgrades, schema downgrades and dropping the schema.
+If you need to store data in a database for your application or script, you can use the [Schema](https://docs.qore.org/current/modules/Schema/html/index.html) module for managing the schema, which can automate schema creation, schema upgrades, schema downgrades and dropping the schema for multiple database engines from a single schema description.
 
 > **Note**: for a complete code example, see the [schema](https://github.com/qorelanguage/qore/blob/develop/examples/schema) example program
 
@@ -63,7 +63,7 @@ const T_CustomerType = (
 );
 ```
 
-> **Note**: the `driver` key is supported everywhere in schema description object hashes; the value of this key is a hash like above keyed by driver name, hashes underneath the driver name will override definitions above the `driver` key for that particular driver.  In the example above, the `pk_customer_type` index is only created on Oracle (where unique constraints do not automatically cause unique indexes to be created)
+> **Note**: the `driver` key is supported everywhere in schema description object hashes; the value of this key is a hash like above keyed by driver name, hashes underneath the driver name will override definitions above the `driver` key for that particular driver.  In the example above, the `pk_customer_type` index is only created on Oracle (where unique constraints do not automatically cause unique indexes to be created).  This allows schema definitions to support multiple databases simultaneously.
 
 ## Reference Data
 
