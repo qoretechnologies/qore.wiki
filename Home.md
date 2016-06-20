@@ -8,6 +8,8 @@ Welcome to the Qore wiki!
 * [[All News]]
 
 # Info
+* [Qore Programming Language Reference Manual](https://docs.qore.org/current)
+* [All Documentation](https://docs.qore.org) (modules, older version, etc)
 * [[Modules]]
 * [[Status and Direction]]
 * [[Prompt Collection]]
