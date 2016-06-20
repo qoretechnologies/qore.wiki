@@ -7,9 +7,11 @@ Welcome to the Qore wiki!
 [Qore 0.8.12](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12) released with major new features including [[Prompt Collection]]; see the [Release Notes](https://docs.qore.org/qore-0.8.12/lang/html/release_notes.html) for details
 * [[All News]]
 
-# Info
+# Documentation
 * [Qore Programming Language Reference Manual](https://docs.qore.org/current)
 * [All Documentation](https://docs.qore.org) (modules, older version, etc)
+
+# Info
 * [[Modules]]
 * [[Status and Direction]]
 * [[Prompt Collection]]
