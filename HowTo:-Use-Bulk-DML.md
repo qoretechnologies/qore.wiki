@@ -2,7 +2,7 @@
 
 _**WIP**_
 
-*Bulk DML* is a feature of Qore where the data for multiple SQL commands is sent in a single round trip to the database server, which allows for much faster and more efficient processing of large amounts of SQL data.
+*Bulk DML* is a feature of Qore where the data for multiple SQL commands is sent in a single API command to the database server, which allows for much faster and more efficient processing of large amounts of SQL data.
 
 # Inserting, Upserting, and Updating
 
@@ -18,7 +18,7 @@ Before committing, it's necessary to call [AbstractBulkOperation::flush()](https
 
 > **Note**: there should be only one commit or rollback per transaction, but each [BulkSqlUtil](https://docs.qore.org/current/modules/BulkSqlUtil/html/index.html) operation object should be flush()ed or discard()ed separately before the transaction is committed or rolled back.
 
-## Inserting Data Using [BulkInsertOperation](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_insert_operation.html#details)
+## Inserting Data Using Bulk DML with [BulkInsertOperation](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_insert_operation.html#details)
 
 [BulkInsertOperation](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_insert_operation.html#details) provides a simple API for inserting large amounts of data using bulk DML; that is; the data for multiple rows will be sent in one round trip to the server for insertion.
 
@@ -47,3 +47,44 @@ on_error ds.rollback();
     map op2.queueData($1), data2.iterator();
 }
 ```
+
+You can also use [SqlUtil insert operator functions](https://docs.qore.org/current/modules/SqlUtil/html/group__sql__iop__funcs.html) with [BulkSqlUtil](https://docs.qore.org/current/modules/BulkSqlUtil/html/index.html), for example, to insert row data from a particular DB sequence.
+
+You can also retrieve the sequence values inserted; the insertion of the sequences and the retrieval also uses bulk DML, so everything happens in one server API command even with this more complex scenario.
+
+The `rowcode` option can be set to a callable value in the [BulkInsertOperation::constructor()](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_insert_operation.html#ab37e31e295044bd46a1134d523af027c); if set, this [closure](
+https://docs.qore.org/current/lang/html/expressions.html#closure) or [call reference](https://docs.qore.org/current/lang/html/expressions.html#call_reference) will be called with a hash argument representing each row inserted including output values.  If the `block_size` is `1000` (the default), and 1000 rows were inserted, then this callable value will be called 1000 times for each row inserted.
+
+Consider the following example:
+```Perl
+# single commit and rollback
+AbstractIterator i = get_iterator();
+
+# list of data inserted
+list l = ();
+
+on_error ds.rollback();
+on_success ds.commit();
+{
+    # prepare our callback to save the actual row data inserted including the "id" value
+    # which was populated from a sequence to the list "l"
+    code rowcode = sub (hash h) { l += h; };
+
+    BulkInsertOperation ins(table, ("rowcode": rowcode));
+    # in case of an exception, we need to flush the buffer before the object is destroyed
+    # to avoid extraneous exceptions
+    on_error ins.discard();
+    # before we commit, we have to ensure we flush the buffer, or we risk committing a 
+    # partial transaction and having the BulkInsertOperation's destructor() throw an
+    # exception due to unflushed data being left in the buffer
+    on_success ins.flush();
+
+    map ins.queueData($1 + ("id": iop_seq("message_id_s"))), i;
+}
+```
+
+## Upserting Data Using Bulk DML with [BulkUpsertOperation](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_upsert_operation.html)
+
+*Upserting* means performing an SQL merge operation on a target table, which is an atomic operation where either an insert or an update is performed depending on if the unique key values used for the upsert are already present in the table or not.
+
+## Updating Data Using Bulk DML with [BulkUpsertOperation]
