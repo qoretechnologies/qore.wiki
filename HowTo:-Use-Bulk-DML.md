@@ -87,4 +87,8 @@ on_success ds.commit();
 
 *Upserting* means performing an SQL merge operation on a target table, which is an atomic operation where either an insert or an update is performed depending on if the unique key values used for the upsert are already present in the table or not.
 
-## Updating Data Using Bulk DML with [BulkUpsertOperation]
+_**WIP**_
+
+## Updating Data Using Bulk DML with [BulkUpsertOperation](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_upsert_operation.html)
+
+_**WIP**_
