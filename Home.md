@@ -10,7 +10,7 @@ Welcome to the Qore wiki!
 
 # Documentation
 * [Qore Programming Language Reference Manual](https://docs.qore.org/current)
-* [All Documentation](https://docs.qore.org) (modules, older version, etc)
+* [All Documentation](https://docs.qore.org) (modules, older versions, etc)
 
 # Info
 * [[Modules]]
