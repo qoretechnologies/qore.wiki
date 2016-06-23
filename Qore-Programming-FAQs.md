@@ -27,7 +27,7 @@ list: (5 elements)
   [4]="modified"
 ```
 
-To evaluate a statement or series of statement on the command-line, use `-e` (or `-ne` for `%new-style`) as in the following example: 
+To evaluate a statement or series of statements on the command-line, use `-e` (or `-ne` for `%new-style`) as in the following example: 
 ```Shell
 prompt$ qore -l SqlUtil -ne 'Table t("pgsql:omquser/omquser@omquser", "vine_object"); printf("%y\n", t.selectRow(("columns": cop_count())));'
 {count: 45}
