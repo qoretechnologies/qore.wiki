@@ -151,5 +151,5 @@ on_success ds.commit();
 > 0. Upsert functionality in [SqlUtil](https://docs.qore.org/current/modules/SqlUtil/html/index.html) does not allow for the unique index to be specified or even chosen depending on the data to be upserted.  If there are multiple unique keys, and the key automatically chosen by the upsert logic does not support the upsert data given, then an exception will be raise (see [issue 1015](https://github.com/qorelanguage/qore/issues/1015))
 > 0. If the values in the unique key used for the upsert do not exist in the table, then no feedback is reported for the case when no data is upserted
 > 0. Currently only the [oracle driver](https://docs.qore.org/modules/oracle/current/oracle/html/index.html) supports bulk DML; for all other drivers, bulk DML functionality is emulated by issuing separate commands for each SQL statement; see:
-> ** [issue 1016](https://github.com/qorelanguage/qore/issues/1016)
-> ** [issue 1017](https://github.com/qorelanguage/qore/issues/1017)
+>   * [issue 1016](https://github.com/qorelanguage/qore/issues/1016)
+>   * [issue 1017](https://github.com/qorelanguage/qore/issues/1017)
