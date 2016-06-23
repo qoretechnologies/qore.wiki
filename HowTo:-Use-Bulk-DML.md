@@ -83,11 +83,39 @@ on_success ds.commit();
 }
 ```
 
-## Upserting Data Using Bulk DML with [BulkUpsertOperation](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_upsert_operation.html)
+## Upserting Data Using Bulk DML with [BulkUpsertOperation](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_upsert_operation.html#details)
 
-*Upserting* means performing an SQL merge operation on a target table, which is an atomic operation where either an insert or an update is performed depending on if the unique key values used for the upsert are already present in the table or not.
+*Upserting* means performing an [SQL merge operation](https://en.wikipedia.org/wiki/Merge_(SQL)) on a target table, which is an atomic operation performing either an insert or an update depending on if the unique key values used for the upsert are already present in the table or not.
 
-_**WIP**_
+By using bulk DML with upserting, you can perform efficient high-volume database synchronization for inserts and updates in foreign databases; note that by using the [BulkSqlUtil](https://docs.qore.org/current/modules/BulkSqlUtil/html/index.html), which is based on [SqlUtil](https://docs.qore.org/current/modules/SqlUtil/html/index.html) (which provides a DB-independent layer for SQL operations), you can synchronize table data between different database types (ex: Oracle -> MS SQL Server, PostgreSQL -> MySQL, etc).
+
+Use [BulkUpsertOperation](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_upsert_operation.html#details) to perform efficient upserts of large volumes of data with bulk DML.  This class is used like the BulkInsertOperation](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_insert_operation.html#details), in the sense that the [constructor](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_upsert_operation.html#a0bf15cb6083b6f3ff4ce2ae26ac3cc12) takes an [AbstractTable](https://docs.qore.org/current/modules/SqlUtil/html/class_sql_util_1_1_abstract_table.html) or [Table]( https://docs.qore.org/current/modules/SqlUtil/html/class_sql_util_1_1_table.html) argument specifying the target table for the SQL merge operation.
+
+Another important argument for [BulkUpsertOperation::constructor()](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_upsert_operation.html#a0bf15cb6083b6f3ff4ce2ae26ac3cc12) is the `upsert_strategy` option in the option hash argument.  Normally using [AbstractTable::UpsertAuto](https://docs.qore.org/current/modules/SqlUtil/html/group__upsert__options.html#ga9f94dfc99dd770aa52a6bf211afa2877) (the default value) is the best choice; different DB-specific implementations will use optimized code for this option, which will result in the best possible performance with bulk DML.  For example, [OracleSqlUtil](https://docs.qore.org/current/modules/OracleSqlUtil/html/index.html) and [FreetdsSqlUtil](https://docs.qore.org/current/modules/FreetdsSqlUtil/html/index.html) (for MS SQL Server) will generate SQL with a single optimized SQL `merge` statement with this option.
+
+Example code looks as follows:
+```Perl
+# single commit and rollback
+on_success ds.commit();
+on_error ds.rollback();
+{
+    BulkUpsertOperation op1(table1);
+    BulkUpsertOperation op2(table2);
+
+    # each operation needs to be flushed or discarded individually
+    on_success {
+        op1.flush();
+        op2.flush();
+    }
+    on_error {
+        op1.discard();
+        op2.discard();
+    }
+
+    # data is queued and flushed automatically when the buffer is full
+    map op1.queueData($1), data1.iterator();
+    map op2.queueData($1), data2.iterator();
+```
 
 ## Updating Data Using Bulk DML with [BulkUpsertOperation](https://docs.qore.org/current/modules/BulkSqlUtil/html/class_bulk_sql_util_1_1_bulk_upsert_operation.html)
 
