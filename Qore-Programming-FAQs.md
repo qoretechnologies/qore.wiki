@@ -69,7 +69,33 @@ prompt% qore -X '(new TimeZone("America/Chicago")).date(now()).midnight()'
 2016-06-16 00:00:00.000000 Thu -05:00 (CDT)
 ```
 
-# SqlUtil FAQs
+# SQL and Database FAQs
+
+## How can I dump a table's DDL on the command-line?
+
+The [sqlutil](https://github.com/qorelanguage/qore/blob/develop/examples/sqlutil) example program can be used to dump table DDL (as well as DDL for other objects).
+
+For example:
+```Shell
+prompt$ sqlutil pgsql:staging/staging@staging -t gsi_uom
+-- DDL of tables gsi_uom
+create table gsi_uom (
+  id numeric not null,
+  uom_code varchar(3) not null,
+...
+```
+
+To list tables, try:
+```Shell
+prompt$ sqlutil pgsql:staging/staging@staging -L
+gsi_brep_trans                 tables
+gsi_brep_trans2                tables
+gsi_business_processes         tables
+gsi_business_sub_processes     tables
+...
+```
+
+You can also synchronize table data structures and data from one database to another using [sqlutil](https://github.com/qorelanguage/qore/blob/develop/examples/sqlutil); type `sqlutil -h` for more information.
 
 ## How do I generate a query that returns immediately as soon as a single row is found using SqlUtil?
 
