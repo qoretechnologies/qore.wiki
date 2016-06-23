@@ -73,7 +73,7 @@ prompt% qore -X '(new TimeZone("America/Chicago")).date(now()).midnight()'
 
 ## How can I dump a table's DDL on the command-line?
 
-The [sqlutil](https://github.com/qorelanguage/qore/blob/develop/examples/sqlutil) example program can be used to dump table DDL (as well as DDL for other objects).
+The [sqlutil](https://github.com/qorelanguage/qore/blob/develop/examples/sqlutil) example program can be used to dump table DDL (as well as DDL for other objects).  This program uses the [SqlUtil](https://docs.qore.org/current/modules/SqlUtil/html/index.html) module for its functionality.
 
 For example:
 ```Shell
