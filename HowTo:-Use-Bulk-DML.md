@@ -1,6 +1,6 @@
 **HowTo: Use Bulk DML**
 
-*Bulk DML* is a feature of Qore where the data for multiple SQL commands is sent in a single API command to the database server, which allows for much faster and more efficient processing of large amounts of SQL data.
+*Bulk DML* is a feature of Qore where the data for multiple SQL commands is sent in a single API command to the database server, which allows for much faster and more efficient processing of large amounts of SQL data.  This is normally done in blocks of row data; the default block size is `1000`, meaning that 1000 rows of data are sent in each block in a single API operation.
 
 # Inserting, Upserting, and Updating
 
