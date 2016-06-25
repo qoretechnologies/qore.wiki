@@ -153,3 +153,42 @@ on_success ds.commit();
 > 0. Currently only the [oracle driver](https://docs.qore.org/modules/oracle/current/oracle/html/index.html) supports bulk DML; for all other drivers, bulk DML functionality is emulated by issuing separate commands for each SQL statement; see:
 >   * [issue 1016](https://github.com/qorelanguage/qore/issues/1016)
 >   * [issue 1017](https://github.com/qorelanguage/qore/issues/1017)
+
+# Selecting
+
+The most efficient way to use bulk DML with selecting is by using [SQLStatement::fetchRows()](https://docs.qore.org/current/lang/html/class_qore_1_1_s_q_l_1_1_s_q_l_statement.html#a204d8637dc5c072ad5e54d6063c25415).   This allows for selected rows to be fetched from the database server with the row block size given in the [SQLStatement::fetchRows()](https://docs.qore.org/current/lang/html/class_qore_1_1_s_q_l_1_1_s_q_l_statement.html#a204d8637dc5c072ad5e54d6063c25415) call in a single DB operation.  Additionally, the "hash of lists" format (hash keys are column names, values are lists of row values for that column) is the most efficient memory representation for SQL data.
+
+You can also use [SqlUtil](https://docs.qore.org/current/modules/SqlUtil/html/index.html) to acquire an [SQLStatement](https://docs.qore.org/current/lang/html/class_qore_1_1_s_q_l_1_1_s_q_l_statement.html) object as in the following example:
+```Perl
+# get a select iterator from the source table
+hash sh = (
+    "columns": ("id", "name", "amount"),
+    "where": ("type": current_type, "amount": op_ge(100)),
+);
+string sql;
+SQLStatement stmt = source_table.getRowIterator(sh, \sql);
+if (opt.verbose)
+    printf("SQL: %y\n", sql);
+
+# even though we only select from the SQLStatement, we have to release the transaction lock when we're done
+on_error source_table.rollback();
+on_success source_table.commit();
+
+# do a "bulk upsert" in the target table from the filtered source table
+BulkUpsertOperation upsert(target_table);
+
+on_error {
+    target_table.discard();
+    target_table.rollback();
+}
+on_success {
+    target_table.flush();
+    target_table.commit();
+}
+
+# use a block size of 1000 to select the source data
+while (*hash h = stmt.fetchColumns(1000)) {
+    map upsert.queueData($1), h.contextIterator();
+}
+```
+
