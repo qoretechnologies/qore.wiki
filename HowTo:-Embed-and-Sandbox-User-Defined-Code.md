@@ -29,10 +29,8 @@ Sandbox Option|Description
 [PO_NO_TERMINAL_IO](https://docs.qore.org/current/lang/html/group__parse__options.html#gaa92bf6eafb76a4ccf1a0d0df45b13363)|Disallows input or output to the terminal
 [PO_NO_THREAD_CONTROL](https://docs.qore.org/current/lang/html/group__parse__options.html#ga16d8c2b85171b6673b60b5f7d0eaf5eb)|Prohibits access to functionality related to starting or terminating threads, as well as thread-local data and managing [thread resources](https://docs.qore.org/current/lang/html/threading.html#thread_resources)
 
-For the full list, see [Parse Option Constants](https://docs.qore.org/current/lang/html/group__parse__options.html)
-
 > **Note**:
-> - See [Parse Options](https://docs.qore.org/current/lang/html/group__parse__options.html) for a full list of sandboxing restrictions
+> - For the full list, see [Parse Option Constants](https://docs.qore.org/current/lang/html/group__parse__options.html)
 > - if [PO_NO_CHILD_PO_RESTRICTIONS](https://docs.qore.org/current/lang/html/group__parse__options.html#gaa567ec1170360b9ca111402c5179109f) is set in a [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) container, then embedded code in that [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) container can escape the sandbox; this option is not set by default and must be set explicitly because it allows child [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects to have fewer restrictions than the parent.  By default (without this option), child [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects are restricted to the [Parse Options](https://docs.qore.org/current/lang/html/group__parse__options.html) set in the parent.
 
 ## Define the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html)'s API
