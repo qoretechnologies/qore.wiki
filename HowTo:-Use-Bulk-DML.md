@@ -6,7 +6,7 @@
 
 To write data to a database using bulk DML, the easiest way is to use the [BulkSqlUtil](https://docs.qore.org/current/modules/BulkSqlUtil/html/index.html) module.
 
-With [BulkSqlUtil](https://docs.qore.org/current/modules/BulkSqlUtil/html/index.html), the constructor of the object will be set up taking an [AbstractTable](https://docs.qore.org/current/modules/SqlUtil/html/class_sql_util_1_1_abstract_table.html) or [Table]( https://docs.qore.org/current/modules/SqlUtil/html/class_sql_util_1_1_table.html) argument for the target table for the SQL operation.
+With [BulkSqlUtil](https://docs.qore.org/current/modules/BulkSqlUtil/html/index.html), the constructor of the object takes an [AbstractTable](https://docs.qore.org/current/modules/SqlUtil/html/class_sql_util_1_1_abstract_table.html) or [Table]( https://docs.qore.org/current/modules/SqlUtil/html/class_sql_util_1_1_table.html) argument for the target table for the SQL operation.
 
 [BulkSqlUtil](https://docs.qore.org/current/modules/BulkSqlUtil/html/index.html) uses [SqlUtil](https://docs.qore.org/current/modules/SqlUtil/html/index.html) to generate its SQL; also for this reason [bind by value](https://docs.qore.org/current/lang/html/class_qore_1_1_s_q_l_1_1_datasource.html#sql_binding) is used in all cases when using [BulkSqlUtil](https://docs.qore.org/current/modules/BulkSqlUtil/html/index.html) operations.
 
@@ -154,7 +154,7 @@ on_success ds.commit();
 
 # Selecting
 
-The most efficient way to use bulk DML with selecting is by using [SQLStatement::fetchRows()](https://docs.qore.org/current/lang/html/class_qore_1_1_s_q_l_1_1_s_q_l_statement.html#a204d8637dc5c072ad5e54d6063c25415).   This allows for selected rows to be fetched from the database server with the row block size given in the [SQLStatement::fetchRows()](https://docs.qore.org/current/lang/html/class_qore_1_1_s_q_l_1_1_s_q_l_statement.html#a204d8637dc5c072ad5e54d6063c25415) call in a single DB operation.  Additionally, the "hash of lists" format (hash keys are column names, values are lists of row values for that column) is the most efficient memory representation for SQL data.
+The most efficient way to use bulk DML with selecting is by using [SQLStatement::fetchColumns()](https://docs.qore.org/current/lang/html/class_qore_1_1_s_q_l_1_1_s_q_l_statement.html#a204d8637dc5c072ad5e54d6063c25415).   This allows for selected rows to be fetched from the database server with the row block size given in the [SQLStatement::fetchColumns()](https://docs.qore.org/current/lang/html/class_qore_1_1_s_q_l_1_1_s_q_l_statement.html#a204d8637dc5c072ad5e54d6063c25415) call in a single DB operation.  Additionally, "column format" (a hash of lists where hash keys are column names, values are lists of row values for that column) is the most efficient memory representation for SQL data.
 
 You can also use [SqlUtil](https://docs.qore.org/current/modules/SqlUtil/html/index.html) to acquire an [SQLStatement](https://docs.qore.org/current/lang/html/class_qore_1_1_s_q_l_1_1_s_q_l_statement.html) object as in the following example:
 ```Perl
