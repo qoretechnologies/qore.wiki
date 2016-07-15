@@ -1,5 +1,6 @@
 # Goals for the Next Release
 *As of 2016-07-15*: Qore 0.8.13 is in progress:
+* [issue 1025](https://github.com/qorelanguage/qore/issues/1025): lazy evaluation of functional and list-processing operators - in progress ([feature/1025_lazy_functional_operators](https://github.com/qorelanguage/qore/tree/feature/1025_lazy_functional_operators))
 * [issue 869](https://github.com/qorelanguage/qore/issues/869): input and output stream APIs, providing a much better basis for the efficient piecewise processing of small or potentially very large amounts of data; the issue is still open but the basic functionality has now been merged and is functional
 * [issue 994](https://github.com/qorelanguage/qore/issues/994): Qore 0.8.13 will require a c++11 as a minimum (already merged to develop)
 * [issues: milestone 0.8.13](https://github.com/qorelanguage/qore/issues?q=is%3Aopen+is%3Aissue+milestone%3A0.8.13)
