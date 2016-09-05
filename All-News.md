@@ -1,7 +1,6 @@
----
 **2016-09-05**  
-[Qore 0.8.12.1](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.1) released with many bugfixes; see the [Release Notes](https://docs.qore.org/qore-0.8.12.1/lang/html/release_notes.html) for details
----
+[Qore 0.8.12.1](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.1) released with many bugfixes; see the [release notes](https://docs.qore.org/qore-0.8.12.1/lang/html/release_notes.html) for details  
+
 **2016-06-04**  
 [Qore 0.8.12](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12) is a major new release with many new features and hundreds of bug fixes and packaging fixes.  Highlights include:
 * Support for [Prompt Collection / Deterministic Garbage Collection]
