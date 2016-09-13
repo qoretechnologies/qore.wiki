@@ -185,7 +185,7 @@ on_success {
 }
 
 # use a block size of 1000 to select the source data
-while (*hash h = stmt.fetchColumns(1000)) {
+while ((hash h = stmt.fetchColumns(1000)).firstValue()) {
     map upsert.queueData($1), h.contextIterator();
 }
 ```
