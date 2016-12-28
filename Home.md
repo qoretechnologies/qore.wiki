@@ -4,10 +4,10 @@ Welcome to the Qore wiki!
 
 # News
 (for development news see [[Status and Direction]])
+* **2016-12-28**  
+[Qore 0.8.12.5](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.5) released with bug and stability fixes; see the [Release Notes](https://docs.qore.org/qore-0.8.12.5/lang/html/release_notes.html) for details
 * **2016-11-22**  
 [Qore 0.8.12.4](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.4) released with bug and stability fixes; see the [Release Notes](https://docs.qore.org/qore-0.8.12.4/lang/html/release_notes.html) for details
-* **2016-09-30**  
-[Qore 0.8.12.3](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.3) released with bug and stability fixes; see the [Release Notes](https://docs.qore.org/qore-0.8.12.3/lang/html/release_notes.html) for details
 * [[All News]]
 
 # Documentation
