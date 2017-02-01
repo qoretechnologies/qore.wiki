@@ -12,6 +12,13 @@ No tabs should be used - programmers must ensure that tab generation is turned o
 
 Curly brackets starting a new code block should appear on the same line as the code that starts the block.
 
+Example:
+```
+if (a == b) {
+    x++;
+}
+```
+
 # Commenting and Documentation
 
 ## Comments
