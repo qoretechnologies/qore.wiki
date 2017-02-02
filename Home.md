@@ -38,6 +38,7 @@ Welcome to the Qore wiki!
 * [[ProTips]]
 * [[Naming Conventions]]
 * [[Coding Standards]]
+* [[Qore Release Process]]
 
 # C++ Development
 * [[QA]]
