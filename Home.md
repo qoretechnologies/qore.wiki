@@ -1,6 +1,6 @@
 Welcome to the Qore wiki!
 
-**Latest Release**: [Qore 0.8.12.5](https://github.com/qorelanguage/qore/releases/latest)
+**Latest Release**: https://github.com/qorelanguage/qore/releases/latest
 
 # News
 (for development news see [[Status and Direction]])
