@@ -64,7 +64,7 @@ map check($1), hash.keys();
 
 It's better to create a large hash in one statement instead of in *n* statements since it executes much faster (ie requires less CPU time), as in the following examples:
 
-**faster:**:
+**faster**:
 ````
 hxml.ExpectedDelivery = (
     "XMLSchemaVersion"     : 1,
