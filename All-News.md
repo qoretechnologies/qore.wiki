@@ -1,3 +1,7 @@
+* **2017-02-21**  
+[Qore 0.8.12.7](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.7) released with bug and stability fixes; see the [Release Notes](https://docs.qore.org/qore-0.8.12.7/lang/html/release_notes.html) for details
+
+---
 **2017-02-02**  
 [Qore 0.8.12.6](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.6) released with bug and stability fixes; see the [Release Notes](https://docs.qore.org/qore-0.8.12.6/lang/html/release_notes.html) for details
 
