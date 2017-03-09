@@ -4,10 +4,10 @@ Welcome to the Qore wiki!
 
 # News
 (for development news see [[Status and Direction]])
+* **2017-03-09**  
+[Qore 0.8.12.8](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.8) released with bug and stability fixes; see the [Release Notes](https://docs.qore.org/qore-0.8.12.8/lang/html/release_notes.html) for details
 * **2017-02-21**  
 [Qore 0.8.12.7](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.7) released with significant performance improvements to [prompt collection](https://qore.org/manual/qore-0.8.12/lang/html/container_data_types.html#object_scope_and_gc) and additional bug and stability fixes; see the [Release Notes](https://docs.qore.org/qore-0.8.12.7/lang/html/release_notes.html) for details
-* **2017-02-02**  
-[Qore 0.8.12.6](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.6) released with bug and stability fixes; see the [Release Notes](https://docs.qore.org/qore-0.8.12.6/lang/html/release_notes.html) for details
 * [[All News]]
 
 # Documentation
