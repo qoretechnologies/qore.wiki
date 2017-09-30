@@ -4,10 +4,26 @@ Welcome to the Qore wiki!
 
 # News
 (for development news see [[Status and Direction]])
+* **2017-09-29**  
+[Qore 0.8.13](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13) released with major new features and bug fixes including:  
+  * [Input](https://docs.qore.org/qore-0.8.13/lang/html/class_qore_1_1_input_stream.html)/[Output](https://docs.qore.org/qore-0.8.13/lang/html/class_qore_1_1_output_stream.html) stream APIs
+  * Vastly improved [type system](https://docs.qore.org/qore-0.8.13/lang/html/data_type_declarations.html) with complex type support
+  * Improved operators; [list](https://docs.qore.org/qore-0.8.13/lang/html/container_data_types.html#list_slicing), [string](https://docs.qore.org/qore-0.8.13/lang/html/basic_data_types.html#string_slicing), [binary](https://docs.qore.org/qore-0.8.13/lang/html/basic_data_types.html#string_slicing) slice operators, the [".." range operator](https://docs.qore.org/qore-0.8.13/lang/html/operators.html#range_operator), improved [new](https://docs.qore.org/qore-0.8.13/lang/html/operators.html#new), [cast<>](https://docs.qore.org/qore-0.8.13/lang/html/operators.html#cast), and [instanceof](https://docs.qore.org/qore-0.8.13/lang/html/operators.html#instanceof) operators, lazy evaluation of functional and list operators, more
+  * Client/server [REST schema validation](https://docs.qore.org/current/modules/RestSchemaValidator/html/index.html) including [Swagger](https://docs.qore.org/current/modules/Swagger/html/index.html) support and client/server code and message generation from REST schemas
+  * Improved encryption support including AES encryption, encryption/decryption streams, support for AAD and MACs
+  * Improved HTTPS and SSL security support with addition X.509 certificate support including automatic certificate verification in client and server contexts
+  * Universal [connection API](https://docs.qore.org/qore-0.8.13/modules/ConnectionProvider/html/index.html) 
+  * Support for binding output placeholder buffers for [result sets](https://docs.qore.org/qore-0.8.13/lang/html/class_qore_1_1_s_q_l_1_1_datasource.html#resultset_output_binding) that return an [SQLStatement](https://docs.qore.org/qore-0.8.13/lang/html/class_qore_1_1_s_q_l_1_1_s_q_l_statement.html) object for more efficient piecewise processing of DB stored procedure/function calls that return very large result sets
+  * Strong encapsulation support (ex: `private:internal`)
+  * Deterministic garbage collection performance improvements with large cycles
+  * Debugging support and APIs including remote network debugging
+  * [Language Server Protocol](https://en.wikipedia.org/wiki/Language_Server_Protocol) support for Qore in the new `astparser` module for rich language support in IDEs such as the [Visual Studio Code Qore Extension](https://github.com/qorelanguage/qore-vscode)
+  * much more
+
+  see the [Release Notes](https://docs.qore.org/qore-0.8.12.11/lang/html/release_notes.html) for details
+[Qore 0.8.13]
 * **2017-07-27**  
 [Qore 0.8.12.11](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.11) released with bug fixes and stability improvements; see the [Release Notes](https://docs.qore.org/qore-0.8.12.11/lang/html/release_notes.html) for details
-* **2017-06-12**  
-[Qore 0.8.12.10](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.10) released with bug fixes and stability improvements; see the [Release Notes](https://docs.qore.org/qore-0.8.12.10/lang/html/release_notes.html) for details
 * [[All News]]
 
 # Documentation
