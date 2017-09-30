@@ -32,7 +32,7 @@ $item.description = regex_subst($item.description, '[^[:ascii:]]', ' ', Qore::RE
 
 Additionally the first variant above can be executed in-place, whereas the second variant requires the string to be copied, the regular expression to be applied to the copy, then for the original string to be destroyed and replaced with the copy (in addition to the run-time compilation of the regular expression every time it's executed).
 
-## Use keys &lt;hash&gt; to Iterate Hash Keys in &gt;= Qore 0.8.13
+## Use keys &lt;hash&gt; to Iterate Hash Keys
 
 > **Motivation**: Performance and Memory
 
@@ -65,31 +65,7 @@ foreach string key in (my_hash.keys())
 map check($1), my_hash.keys();
 ```
 
-## Use &lt;hash&gt;::keyIterator() to Iterate Hash Keys in Qore pre-0.8.13
-
-> **Motivation**: Performance and Memory
-
-By using [&lt;hash&gt;::keyIterator()](http://qore.org/manual/current/lang/html/class_qore_1_1zzz8hashzzz9.html#a4dde09aa84522bbd942d9339c0315ed5) instead of [&lt;hash&gt;::keys()](http://qore.org/manual/current/lang/html/class_qore_1_1zzz8hashzzz9.html#a4490151663b186b98f31cd99d45f5f8a) or [the keys operator](http://qore.org/manual/current/lang/html/operators.html#keys) to iterate hash keys, a single object that iterates the hash is created, rather than a dynamic list consisting of string values corresponding to each hash key. 
-
-**more efficient**:
-```
-# creates a single object that iterates through the hash's keys in place
-foreach string key in (hash.keyIterator())
-    check(key);
-```
-```
-map check($1), hash.keyIterator();
-```
-
-**less efficient**:
-```
-# dynamically creates a list of strings of the hash's keys at runtime and iterates the resulting list
-foreach string key in (hash.keys())
-    check(key);
-```
-```
-map check($1), hash.keys();
-```
+> **Note**: in Qore pre-0.8.13, [&lt;hash&gt;::keyIterator()](http://qore.org/manual/current/lang/html/class_qore_1_1zzz8hashzzz9.html#a4dde09aa84522bbd942d9339c0315ed5) is preferred over [the keys operator](http://qore.org/manual/current/lang/html/operators.html#keys) because lazy functional evaluation in [the keys operator](http://qore.org/manual/current/lang/html/operators.html#keys) was introduced in Qore 0.8.13
 
 ## Creating Large Hashes
 
