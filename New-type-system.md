@@ -1,3 +1,5 @@
+:bangbang: The qore-llvm project is currently dormant, but the complex type system documented here has been mostly implemented in [Qore 0.8.13](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13).   This page is not current and should not be used as a reference.
+
 This page describes the design of a future version of qore with emphasis on _static typing_. In statically-typed languages, the type of every variable and every expression is known at compile time. The main motivation for static typing is to discover more errors at compile type and also generation of efficient code.
 
 Some of the properties described here are in contrast with current design of qore. They will have to be dealt with in some way &ndash; for now, they are just marked with :bangbang:.
