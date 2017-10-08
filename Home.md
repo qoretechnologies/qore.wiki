@@ -64,5 +64,6 @@ Welcome to the Qore wiki!
 * currently dormant
 
 # Other Stuff
+* [Qore Wikipedia page](https://en.wikipedia.org/wiki/Qore_(programming_language))
 * [Qore Programming Language Blog](http://qoreprogramminglanguage.blogspot.com)
 * [[Qore Eclipse IDE Plugin]]
