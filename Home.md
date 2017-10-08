@@ -60,6 +60,9 @@ Welcome to the Qore wiki!
 * [[QA]]
 * [[Code style]]
 
+# Debugger
+* [[Debugger Implementation]]
+
 # qore-llvm design
 * currently dormant
 
