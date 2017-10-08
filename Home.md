@@ -61,7 +61,7 @@ Welcome to the Qore wiki!
 * [[Code style]]
 
 # qore-llvm design
-* [[New type system]]
+* currently dormant
 
 # Other Stuff
 * [Qore Programming Language Blog](http://qoreprogramminglanguage.blogspot.com)
