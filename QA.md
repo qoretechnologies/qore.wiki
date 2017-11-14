@@ -14,9 +14,8 @@
 * we are using [gitflow](http://nvie.com/posts/a-successful-git-branching-model/) with customized naming conventions
 * all development needs to go through review using pull requests - pushes to `master` and `develop` are forbidden
 * branch naming conventions
-  * `hotfix/issue-id_short-name` are branched off from a release branch (e.g. `0.8.11.1`)
-  * `feature/issue-id_feature-name` are branched off from `develop` (used for issues with the 'feature' label)
-  * `bugfix/issue-id_short-name` are branched off from `develop` (for issues with the 'bug' label)
+  * `feature/issue-id_feature-name` used for issues with the 'feature' label
+  * `bugfix/issue-id_short-name` for issues with the 'bug' label
 * exceptions:
   * sometimes more than one issue is addressed by a pull request - in that case the branch name can contain more than on issue number; issues must be interrelated to include in the same pull request; use separate pull requests where possible
   * in rare occasions, e.g. fixing typos, minor changes in a build script or release notes, changes to vim configuration etc., it is not worth creating an issue. In that case, the name of the branch does not contain the issue id.
@@ -37,7 +36,7 @@
 * check that the code follows our code style
 * check that the documentation/comments are in sync with the code
 * check that release notes have been updated, unless the issue is labeled 'invisible'
-* check that the change is covered by tests, especially on a bugfix/hotfix branch
+* check that the change is covered by tests, especially on a bugfixbranch
 * check that the destination branch is `develop`
 * check that the change has been verified by Jenkins
 * also, don't forget to review the actual code
