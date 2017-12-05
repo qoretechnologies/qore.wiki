@@ -52,7 +52,7 @@ It is command line application.
 Command examples:
 Code completition is implemented for the command line suffix only. To get info use _help cmd ..._.
 
-To get list of available programs use _pgm list_ command. The result shows pgmId, script file name, number of threads and info if program may be debugged and if it is debugged.
+To get list of available programs use _pgm list_ command. The result shows pgmId, script file name, number of threads and info if program may be debugged and if it is debugged. Note that programs are by default allowed to be debugged, if it is security concern use _%no-debugging_ directive.
 
     qdbg> pgm list
       1: qdbg                   thr:  2 dbg: 0/0
@@ -60,7 +60,7 @@ To get list of available programs use _pgm list_ command. The result shows pgmId
       3: DebugUtil.qm           thr:  0 dbg: 0/0
       4: Util.qm                thr:  0 dbg: 1/0
       5: DebugProgramControl.qm thr:  2 dbg: 0/0
-      6: test-debug-script.q    thr:  1 dbg: 1/1
+      6: test-debug-script.q    thr:  1 dbg: 1/0
 
 For future work with particular program we need know pgmId to setup context.
 
@@ -84,4 +84,53 @@ or
 
     qdbg> pgm get
     "6"
+
+We can inspect parsing directives:
+
+    qdbg> pgm options
+    list: (3 elements)
+    [0]="PO_ALLOW_BARE_REFS"
+    [1]="PO_ASSUME_LOCAL"
+    [2]="PO_NEW_STYLE"
+
+See _PO_NO_DEBUGGING_ directive for _gdbg_ program. It means debugger cannot get internals for it.
+
+    qdbg> pgm  set 1
+    remote program context set to "1"
+    qdbg> pgm options
+    list: (6 elements)
+    [0]="PO_NO_TOP_LEVEL_STATEMENTS"
+    [1]="PO_ALLOW_BARE_REFS"
+    [2]="PO_ASSUME_LOCAL"
+    [3]="PO_NEW_STYLE"
+    [4]="PO_NO_DEBUGGING"
+    [5]="PO_ALLOW_DEBUGGER"
+
+We can also get _%define_ values 
+
+    qdbg> pgm define
+    hash: (45 members)
+      HAVE_ATOMIC_OPERATIONS : True
+      HAVE_CLOSE_ALL_FD : True
+      HAVE_DETERMINISTIC_GC : True
+      HAVE_FILE_LOCKING : True
+      HAVE_FORK : True
+      HAVE_GETPPID : True
+      HAVE_IS_EXECUTABLE : True
+      ...
+
+Program context also provides info about global variables
+
+    qdbg> pgm global ARGV
+    hash: (2 members)
+      type : "list"
+      value : list: (2 elements)
+        [0]=hash: (2 members)
+          type : "string"
+          value : "arg1"
+        [1]=hash: (2 members)
+          type : "string"
+          value : "test2"
+
+
 
