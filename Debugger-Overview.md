@@ -48,3 +48,40 @@ The server intercept interpretter stuff at Qore statement level and passes
 ## Debug client
 
 It is command line application. 
+
+Command examples:
+Code completition is implemented for the command line suffix only. To get info use _help cmd ..._.
+
+To get list of available programs use _pgm list_ command. The result shows pgmId, script file name, number of threads and info if program may be debugged and if it is debugged.
+
+    qdbg> pgm list
+      1: qdbg                   thr:  2 dbg: 0/0
+      2: DebugCmdLine.qm        thr:  1 dbg: 0/0
+      3: DebugUtil.qm           thr:  0 dbg: 0/0
+      4: Util.qm                thr:  0 dbg: 1/0
+      5: DebugProgramControl.qm thr:  2 dbg: 0/0
+      6: test-debug-script.q    thr:  1 dbg: 1/1
+
+For future work with particular program we need know pgmId to setup context.
+
+    qdbg> pgm set 6
+    remote program context set to "6"
+
+To display current context program info use
+
+    qdbg> pgm
+    hash: (1 member)
+      6 : hash: (6 members)
+      scriptName : "test-debug-script.q"
+      scriptPath : "test/qore/debug/test-debug-script.q"
+      threads : list: (1 element)
+        [0]=2
+      debugging : True
+      debugged : True
+      interrupted : list: (1 element)
+        [0]=2
+or 
+
+    qdbg> pgm get
+    "6"
+
