@@ -21,7 +21,7 @@ The server intercept interpretter stuff at Qore statement level and passes event
 * **stepover**: execute next Qore statement and break again but skip any procedure calls
 * **untilreturn**: execute till program flow will leave Qore procedure
 
-# Flow control
+### Flow control
 
 When debuuging in a loop then might help control flow from debugger, e.g. to exit never-ending loop
 
@@ -30,18 +30,13 @@ When debuuging in a loop then might help control flow from debugger, e.g. to exi
 * **break**: program will break current loop
 * **continue**: program will continue next iteration
 
-There are two scenarios
-
-1  local debugging when client and server are running the same machine
-2  remote debugging when client and server are not running the same machine and communicating over network.
-
-## Local debugging
+### Local debugging
 
 It is satisfied using `qdbg` utility implementing both server and client which takes script being debugged as argument. All following arguments belong to that program. Client is running in separate thread.
 
-## Remote debugging
+### Remote debugging
 
-It is supported using `qdbg-server` and `qdbq-remote` utility pair. The former implements debug server where is program being debugged is executed, the latter is command line client. Communication is over _HTTP via Websocket_. The _Websocket_ protocol supports more websocket client to be connected to one server so more clients may control one program. The server specifies listen socket (ip:port) and path. The client connects to the URL _ip:port/path_. 
+It is supported using `qdbg-server` and `qdbq-remote` utility pair. The former implements debug server where is program being debugged is executed, the latter is command line client. Communication is over _HTTP via _Websocket_. The _Websocket_ protocol supports more websocket client to be connected to one server so more clients may control one program. The server specifies listen socket (ip:port) and path. The client connects to the URL _ip:port/path_. 
 
 ### Program context 
 
@@ -88,7 +83,7 @@ We can inspect parsing directives:
 
 See _PO_NO_DEBUGGING_ directive for _gdbg_ program. It means debugger cannot get internals for it.
 
-    qdbg> pgm  set 1
+    qdbg> pgm set 1
     remote program context set to "1"
     qdbg> pgm options
     list: (6 elements)
@@ -136,6 +131,29 @@ The global variable can be modified
       type : "string"
       value : "NEW"
 
+### Go and stop
+
+The _run_ command get program running again till next event is triggered, see _Run state_.
+
+    qdbg> go step
+    2017-12-05 22:11:54.553140: server event: pgm 6: tid 2: cmd "run": action null: run "step"
+    2017-12-05 22:11:54.553834: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:47 stmtid 9): cmd "interrupt": action "step": run "step"
+    qdbg> go step 
+    2017-12-05 22:11:56.469166: server event: pgm 6: tid 2: cmd "run": action null: run "step"
+    2017-12-05 22:11:56.472726: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:19 stmtid 1): cmd "interrupt": action "funcEnter": run "step"
+    qdbg> go untilreturn
+    2017-12-05 22:12:18.914171: server event: pgm 6: tid 2: cmd "run": action null: run "untilreturn"
+log() CDE
+    2017-12-05 22:12:18.914850: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:19 stmtid 1): cmd "interrupt": action "funcExit": run "untilreturn"
+
+When the program is running then can be interrupted manually.  
+
+    qdbg> program stop 
+    ok
+    qdbg> program stop 2
+    ok
+
+
 ### Thread context
 
 User must set thread which is to be controlled.
@@ -148,83 +166,84 @@ To get current context
     qdbg> thread
     TID context: 2
 
-In thread context the stack can be inspected
+In the thread context the stack can be inspected
 
-    qdbg> list: (5 elements)
-    [0]=hash: (8 members)
-        function : "DebugProgramControl::onStep"
-        line : 47
-        endline : 47
-        file : "test/qore/debug/test-debug-script.q"
-        source : <NOTHING>
-        offset : 0
-        typecode : 0
-        type : "user"
-    [1]=hash: (8 members)
-        function : "log"
-        line : 47
-        endline : 47
-        file : "test/qore/debug/test-debug-script.q"
-        source : <NOTHING>
-        offset : 0
-        typecode : 0
-        type : "user"
-    [2]=hash: (8 members)
-        function : "main"
-        line : 60
-        endline : 60
-        file : "test/qore/debug/test-debug-script.q"
-        source : <NOTHING>
-        offset : 0
-        typecode : 0
-        type : "user"
-    [3]=hash: (8 members)
-        function : "Program::run"
-        line : 129
-        endline : 129
-        file : "/usr/local/bin/qdbg"
-        source : <NOTHING>
-        offset : 0
-        typecode : 1
-        type : "builtin"
-    [4]=hash: (8 members)
-        function : "DebugWrapper::background operator"
-        line : 129
-        endline : 129
-        file : "/usr/local/bin/qdbg"
-        source : <NOTHING>
-        offset : 0
-        typecode : 2
-        type : "new-thread"
+    qdbg> stack
+    TID 2 call stack:
+     - 0: TestClass::log() (test/qore/debug/test-debug-script.q:46-46 user)
+     - 1: main() (test/qore/debug/test-debug-script.q:60-60 user)
+     - 2: Program::run() (bin/qdbg:126-126 builtin)
+     - 3: DebugWrapper::background operator() (bin/qdbg:126-126 new-thread)
 
 The debugger can set particular frame and get or set local variable value
 
     qdbg> frame
-    qdbg> 0
+    1
+    qdbg> thread local fmt
+    fmt: type "local"
+    value: {type: "string", value: "TestClass::log() %s
+    "}
     qdbg> frame 1
     frameId set to "1"
-    qdbg> list: (5 elements)
-    [0]="tc"
-    [1]="zero"
-    [2]="i"
-    [3]="localList"
-    [4]="argv"
-    qdbg> thread local i
-    there is no local var "i"; use "thread local" to list local vars in this frame
-    qdbg> hash: (3 members)
-    name : "i"
-    type : "local"
-    value : hash: (2 members)
-        type : "integer"
-        value : 0
+    qdbg> thread local i        
+    i: type "local"
+    value: {type: "integer", value: 0}
     qdbg> thread local i 99
     i: value set to: 99
     qdbg> thread local i
-    there is no local var "i"; use "thread local" to list local vars in this frame
-    qdbg> hash: (3 members)
-    name : "i"
-    type : "local"
-    value : hash: (2 members)
-        type : "integer"
-        value : 99
+    i: type "local"
+    value: {type: "integer", value: 99}
+
+There are special debug variables. The _event_ print-out current event info.
+
+    qdbg> thread debug event
+    hash: (11 members)
+      type : "event"
+      cmd : "interrupt"
+      pgmid : 6
+      tid : 2
+      stamp : 2017-12-05 21:50:33.377561 Tue +01:00 (CET)
+      func : "funcEnter"
+      runstate : "step"
+      frame : 0
+      statementid : 29
+      file : "test/qore/debug/test-debug-script.q"
+      line : 14
+
+The _flow_ variable can change flow for loops and function in block/step event. It is get/set variable. See _Flow control_ paragraph.
+
+    qdbg> thread debug flow
+    none
+    qdbg> thread debug flow break
+    qdbg> thread debug flow
+    break
+    qdbg> go run
+
+The _dismiss_ variable is available in exception event. When true then flow will go on as the event would have not happened.
+
+    2017-12-05 22:27:17.300077: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:53 stmtid 16): cmd "interrupt": action "exception": run "run"
+    qdbg> go step
+    2017-12-05 22:28:19.637586: server event: pgm 6: tid 2: cmd "run": action null: run "step"
+    2017-12-05 22:28:19.640177: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:55 stmtid 17): cmd "interrupt": action "block": run "step"
+    qdbg> thread local ex
+    ex: type "local"
+    value: {type: "hash", value: {type: {type: "string", value: "System"}, file: {type: "string", value: "test/qore/debug/test-debug-script.q"}, line: {type: "integer", value: 53}, endline: {type: "integer", value: 53}, source: {type: "string", value: ""}, offset: {type: "integer", value: 0}, callstack: {type: "list", value: []}, err: {type: "string", value: "DIVISION-BY-ZERO"}, desc: {type: "string", value: "division by zero found in integer expression"}}}
+
+And with setting _dismiss_ to true skips exception block. There is limitation that at this time is exception info not available.
+
+    2017-12-05 22:31:14.733864: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:53 stmtid 16): cmd "interrupt": action "exception": run "run"
+    qdbg> thread debug dismiss true
+    qdbg> thread debug dismiss     
+    true
+    qdbg> go step
+    2017-12-05 22:31:40.521728: server event: pgm 6: tid 2: cmd "run": action null: run "step"
+    2017-12-05 22:31:40.522376: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:57 stmtid 19): cmd "interrupt": action "step": run "step"
+
+
+The _result_ provides get/set access for value to be returned from user function. It is available in _funcEvent_ only.
+
+    2017-12-05 22:24:18.921484: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:28 stmtid 20): cmd "interrupt": action "funcExit": run "step"
+    qdbg> thread debug result
+    F-0
+
 
