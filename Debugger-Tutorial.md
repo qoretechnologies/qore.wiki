@@ -1,7 +1,7 @@
 # Introduction
 Qore language is a script language parsed when script is loaded into _Program_ container. Debugging means ability to control and inspect running Qore script in _Program_, i.e. stepping through code, set breakpoint, run code, trigger when an exception is raised, inspect call stack, read and modify variables. Qore host may run more independent _Program_ instances, each instance may run in one or more threads, threads may be shared between programs. To enable blocking and non-blocking control of script the Qore host must implement a debug server in separate thread. The other client front end connects to debug server. 
 
-The server intercept interpretter stuff at Qore statement level and passes events to the debeg client. The condition is that the a _Program_ instance is added to list of programs being debugged. When is added then the client is notified before next Qore statement is executed in any thread. The program is interrupted, client is notified with _attach_ event and the server is waiting for response is called _runstate_ and controls how the server will continue.
+The server intercept engine at Qore statement level and passes events to the debug client. The condition is that the a _Program_ instance is added to list of programs being debugged. When is added then the client is notified before next Qore statement is executed in any thread. The program is interrupted, client is notified with _attach_ event and the server is waiting for response is called _runstate_ and controls how the server will continue.
 
 ### Events
 
@@ -23,7 +23,7 @@ The server intercept interpretter stuff at Qore statement level and passes event
 
 ### Flow control
 
-When debuuging in a loop then might help control flow from debugger, e.g. to exit never-ending loop
+When debugging in a loop then might help control flow from debugger, e.g. to exit never-ending loop
 
 * **none**: program will continue next regular statement
 * **return**: program will exit current procedure
@@ -34,9 +34,18 @@ When debuuging in a loop then might help control flow from debugger, e.g. to exi
 
 It is satisfied using `qdbg` utility implementing both server and client which takes script being debugged as argument. All following arguments belong to that program. Client is running in separate thread.
 
+    qdbg -pno-database test/qore/debug/test-debug-script.q arg1 test2
+
 ### Remote debugging
 
-It is supported using `qdbg-server` and `qdbq-remote` utility pair. The former implements debug server where is program being debugged is executed, the latter is command line client. Communication is over _HTTP via _Websocket_. The _Websocket_ protocol supports more websocket client to be connected to one server so more clients may control one program. The server specifies listen socket (ip:port) and path. The client connects to the URL _ip:port/path_. 
+It is supported using `qdbg-server` and `qdbq-remote` utility pair. The former implements debug server where is program being debugged is executed, the latter is command line client. Communication is over _HTTP via _Websocket_. The _Websocket_ protocol supports more websocket client to be connected to one server so more clients may control one program. The server specifies listen socket (ip:port) and path. The client connects to the URL _ip:port/path_.
+ 
+    qore bin/qdbg-server -l 127.0.0.1:40000 test/qore/debug/test-debug-script.q arg1 test2
+    qdbg-remote 127.0.0.1:40000
+
+## Debugger shell
+
+The simple shell supports auto complete via TAB key (just for suffix), history, help etc.
 
 ### Program context 
 
@@ -143,7 +152,6 @@ The _run_ command get program running again till next event is triggered, see _R
     2017-12-05 22:11:56.472726: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:19 stmtid 1): cmd "interrupt": action "funcEnter": run "step"
     qdbg> go untilreturn
     2017-12-05 22:12:18.914171: server event: pgm 6: tid 2: cmd "run": action null: run "untilreturn"
-log() CDE
     2017-12-05 22:12:18.914850: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:19 stmtid 1): cmd "interrupt": action "funcExit": run "untilreturn"
 
 When the program is running then can be interrupted manually.  
@@ -250,9 +258,9 @@ The _result_ provides get/set access for value to be returned from user function
 
 More advanced technique is setting breakpoints, run program and wait till program flow reaches breakpoint, program is interrupted and an event is triggered. Breakpoint itself consists from list of statements. The statement is location in Qore source code, i.e. reference is file name and line number. File name can be omitted when there is only one file. Breakpoint also has properties to control his behaviour.
 
-*  *id*: unique generated identifier
-*  **enable**: enable or diable breakpoint
-*  **policy**: when a program is multithreaded then policy works with thread list to select which threads the breakpoint belongs to. 
+*  **id**: unique generated identifier
+*  **enable**: enable or disable breakpoint
+*  **policy**: when a program is multi-threaded then policy works with thread list to select which threads the breakpoint belongs to. 
 * * _none_: does not provide any thread selection, i.e. breakpoint is assigned to all threads, 
 * * _accept_: the threads enumerated in list are assigned to breakpoint 
 * * _reject_: the threads not enumerated in list are assigned to breakpoint
@@ -346,3 +354,28 @@ To remove statement from breakpoint
         [0]=2
         policy : "accept"
 
+### Extras
+
+Help command support also code completion and provided more info. It also displays command aliases.
+
+    qdbg> help
+    Command root list: break, bt (backtrace, stack), cmd, frame, go, help, history, pgm (program), quit, session, stmt (statement), thread, version
+    qdbg> help break
+    break: breakpoint related commands
+
+    Subcommand list: create, delete, disable, enable, list, policy, statement, thread
+
+To test connection with server use **version** command. When connection is broken then there is no _host_.
+
+    qdbg> version
+    hash: (2 members)
+      client : hash: (1 member)
+        class : "DebugCommandLineRemote"
+      host : hash: (1 member)
+        class : "WebSocketDebugProgramControlHost"
+
+**session** command provides overview about current session and also enable save to external file and restore it later. Note that matching is using pgmId, breakpointId, filename, line number etc. So when it changes then session may not be retrieved to the same state.
+
+    qdbg> session 
+    + "test-debug-script.q" (program 6, 1 blocked 1 thread, 1 breakpoint (enabled: 0))
+      - blocked 1 TID: 2
