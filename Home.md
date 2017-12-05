@@ -61,6 +61,7 @@ Welcome to the Qore wiki!
 * [[Code style]]
 
 # Debugger
+* [[Debugger Tutorial]]
 * [[Debugger Implementation]]
 
 # qore-llvm design
