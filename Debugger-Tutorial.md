@@ -246,4 +246,103 @@ The _result_ provides get/set access for value to be returned from user function
     qdbg> thread debug result
     F-0
 
+### Breakpoints
+
+More advanced technique is setting breakpoints, run program and wait till program flow reaches breakpoint, program is interrupted and an event is triggered. Breakpoint itself consists from list of statements. The statement is location in Qore source code, i.e. reference is file name and line number. File name can be omitted when there is only one file. Breakpoint also has properties to control his behaviour.
+
+*  *id*: unique generated identifier
+*  **enable**: enable or diable breakpoint
+*  **policy**: when a program is multithreaded then policy works with thread list to select which threads the breakpoint belongs to. 
+* * _none_: does not provide any thread selection, i.e. breakpoint is assigned to all threads, 
+* * _accept_: the threads enumerated in list are assigned to breakpoint 
+* * _reject_: the threads not enumerated in list are assigned to breakpoint
+*  **thread**: list of threads
+
+To create breakpoint for line 35 and run program:
+ 
+    qdbg> break create
+    1
+    qdbg> break list
+    list: (1 element)
+    [0]=hash: (3 members)
+        id : 1
+        enabled : "true"
+        policy : "none"
+    qdbg> statement assign 1 35
+    ok
+    qdbg> break list
+    list: (1 element)
+    [0]=hash: (4 members)
+        id : 1
+        enabled : "true"
+        policy : "none"
+        statements : list: (1 element)
+        [0]=hash: (6 members)
+            id : 28
+            file : "test/qore/debug/test-debug-script.q"
+            source : ""
+            offset : 0
+            start_line : 35
+            end_line : 35
+    qdbg> go run
+    2017-12-05 22:58:11.538881: server event: pgm 6: tid 2: cmd "run": action null: run "run"
+
+    2017-12-05 22:58:11.542634: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:35 stmtid 28): cmd "interrupt": action "step": run "run"
+
+To activate breakpoint only for thread 2
+
+    qdbg> break policy 1 accept
+    ok
+    qdbg> break thread 1 2
+    ok
+    qdbg> break list
+    list: (1 element)
+    [0]=hash: (5 members)
+        id : 1
+        enabled : "true"
+        threads : list: (1 element)
+        [0]=2
+        policy : "accept"
+        statements : list: (1 element)
+        [0]=hash: (6 members)
+            id : 28
+            file : "test/qore/debug/test-debug-script.q"
+            source : ""
+            offset : 0
+            start_line : 35
+            end_line : 35
+
+To disable breakpoint
+
+    qdbg> break disable 1
+    ok
+    qdbg> break list
+    list: (1 element)
+    [0]=hash: (5 members)
+        id : 1
+        enabled : "false"
+        threads : list: (1 element)
+        [0]=2
+        policy : "accept"
+        statements : list: (1 element)
+        [0]=hash: (6 members)
+            id : 28
+            file : "test/qore/debug/test-debug-script.q"
+            source : ""
+            offset : 0
+            start_line : 35
+            end_line : 35
+
+To remove statement from breakpoint
+
+    qdbg> statement unassign 1 35
+    ok
+    qdbg> break list
+    list: (1 element)
+    [0]=hash: (4 members)
+        id : 1
+        enabled : "false"
+        threads : list: (1 element)
+        [0]=2
+        policy : "accept"
 
