@@ -52,12 +52,12 @@ The simple shell supports auto complete via TAB key (just for suffix), history, 
 To get list of available programs use _pgm list_ command. The result shows pgmId, script file name, number of threads and info if program may be debugged and if it is debugged. Note that programs are by default allowed to be debugged, if it is security concern use _%no-debugging_ directive.
 
     qdbg> pgm list
-      1: qdbg                   thr:  2 dbg: 0/0
-      2: DebugCmdLine.qm        thr:  1 dbg: 0/0
-      3: DebugUtil.qm           thr:  0 dbg: 0/0
-      4: Util.qm                thr:  0 dbg: 1/0
-      5: DebugProgramControl.qm thr:  2 dbg: 0/0
-      6: test-debug-script.q    thr:  1 dbg: 1/0
+      1 : qdbg                   thr:  2 dbg: 0/0
+      2 : DebugCmdLine.qm        thr:  1 dbg: 0/0
+      3 : DebugUtil.qm           thr:  0 dbg: 0/0
+      4 : Util.qm                thr:  0 dbg: 1/0
+      5 : DebugProgramControl.qm thr:  2 dbg: 0/0
+      6*: test-debug-script.q    thr:  1 dbg: 1/0
 
 For future work with particular program we need know pgmId to setup context.
 
@@ -67,16 +67,13 @@ For future work with particular program we need know pgmId to setup context.
 To display current context program info use
 
     qdbg> pgm
-    hash: (1 member)
-      6 : hash: (6 members)
-      scriptName : "test-debug-script.q"
-      scriptPath : "test/qore/debug/test-debug-script.q"
-      threads : list: (1 element)
-        [0]=2
-      debugging : True
-      debugged : True
-      interrupted : list: (1 element)
-        [0]=2
+      6 :
+        scriptName : "test-debug-script.q"
+        scriptPath : "test/qore/debug/test-debug-script.q"
+        threads : [2]
+        debugging : True
+        debugged : True
+        interrupted : [2]
 or 
 
     qdbg> pgm get
@@ -85,28 +82,25 @@ or
 We can inspect parsing directives:
 
     qdbg> pgm options
-    list: (3 elements)
-    [0]="PO_ALLOW_BARE_REFS"
-    [1]="PO_ASSUME_LOCAL"
-    [2]="PO_NEW_STYLE"
+      PO_ALLOW_BARE_REFS
+      PO_ASSUME_LOCAL
+      PO_NEW_STYLE
 
 See _PO_NO_DEBUGGING_ directive for _gdbg_ program. It means debugger cannot get internals for it.
 
     qdbg> pgm set 1
     remote program context set to "1"
     qdbg> pgm options
-    list: (6 elements)
-    [0]="PO_NO_TOP_LEVEL_STATEMENTS"
-    [1]="PO_ALLOW_BARE_REFS"
-    [2]="PO_ASSUME_LOCAL"
-    [3]="PO_NEW_STYLE"
-    [4]="PO_NO_DEBUGGING"
-    [5]="PO_ALLOW_DEBUGGER"
+      PO_NO_TOP_LEVEL_STATEMENTS
+      PO_ALLOW_BARE_REFS
+      PO_ASSUME_LOCAL
+      PO_NEW_STYLE
+      PO_NO_DEBUGGING
+      PO_ALLOW_DEBUGGER
 
 We can also get _%define_ values 
 
-    qdbg> pgm define
-    hash: (45 members)
+    qdbg> pgm defines)
       HAVE_ATOMIC_OPERATIONS : True
       HAVE_CLOSE_ALL_FD : True
       HAVE_DETERMINISTIC_GC : True
@@ -205,14 +199,13 @@ The debugger can set particular frame and get or set local variable value
 There are special debug variables. The _event_ print-out current event info.
 
     qdbg> thread debug event
-    hash: (11 members)
-      type : "event"
-      cmd : "interrupt"
+      type : event
+      cmd : interrupt
       pgmid : 6
       tid : 2
       stamp : 2017-12-05 21:50:33.377561 Tue +01:00 (CET)
-      func : "funcEnter"
-      runstate : "step"
+      func : funcEnter
+      runstate : step
       frame : 0
       statementid : 29
       file : "test/qore/debug/test-debug-script.q"
@@ -221,10 +214,10 @@ There are special debug variables. The _event_ print-out current event info.
 The _flow_ variable can change flow for loops and function in block/step event. It is get/set variable. See _Flow control_ paragraph.
 
     qdbg> thread debug flow
-    none
+      none
     qdbg> thread debug flow break
     qdbg> thread debug flow
-    break
+      break
     qdbg> go run
 
 The _dismiss_ variable is available in exception event. When true then flow will go on as the event would have not happened.
@@ -242,7 +235,7 @@ And with setting _dismiss_ to true skips exception block. There is limitation th
     2017-12-05 22:31:14.733864: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:53 stmtid 16): cmd "interrupt": action "exception": run "run"
     qdbg> thread debug dismiss true
     qdbg> thread debug dismiss     
-    true
+      true
     qdbg> go step
     2017-12-05 22:31:40.521728: server event: pgm 6: tid 2: cmd "run": action null: run "step"
     2017-12-05 22:31:40.522376: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:57 stmtid 19): cmd "interrupt": action "step": run "step"
@@ -269,23 +262,18 @@ More advanced technique is setting breakpoints, run program and wait till progra
 To create breakpoint for line 35 and run program:
  
     qdbg> break create
-    1
+      1
     qdbg> break list
-    list: (1 element)
-    [0]=hash: (3 members)
         id : 1
-        enabled : "true"
-        policy : "none"
+        enabled : true
+        policy : none
     qdbg> statement assign 1 35
     ok
     qdbg> break list
-    list: (1 element)
-    [0]=hash: (4 members)
         id : 1
-        enabled : "true"
-        policy : "none"
-        statements : list: (1 element)
-        [0]=hash: (6 members)
+        enabled : true
+        policy : none
+        statements :
             id : 28
             file : "test/qore/debug/test-debug-script.q"
             source : ""
@@ -304,15 +292,11 @@ To activate breakpoint only for thread 2
     qdbg> break thread 1 2
     ok
     qdbg> break list
-    list: (1 element)
-    [0]=hash: (5 members)
         id : 1
-        enabled : "true"
-        threads : list: (1 element)
-        [0]=2
-        policy : "accept"
-        statements : list: (1 element)
-        [0]=hash: (6 members)
+        enabled : true
+        threads : [2]
+        policy : accept
+        statements :
             id : 28
             file : "test/qore/debug/test-debug-script.q"
             source : ""
@@ -325,15 +309,11 @@ To disable breakpoint
     qdbg> break disable 1
     ok
     qdbg> break list
-    list: (1 element)
-    [0]=hash: (5 members)
         id : 1
-        enabled : "false"
-        threads : list: (1 element)
-        [0]=2
-        policy : "accept"
-        statements : list: (1 element)
-        [0]=hash: (6 members)
+        enabled : false
+        threads : [2]
+        policy : accept
+        statements :
             id : 28
             file : "test/qore/debug/test-debug-script.q"
             source : ""
@@ -346,13 +326,10 @@ To remove statement from breakpoint
     qdbg> statement unassign 1 35
     ok
     qdbg> break list
-    list: (1 element)
-    [0]=hash: (4 members)
         id : 1
-        enabled : "false"
-        threads : list: (1 element)
-        [0]=2
-        policy : "accept"
+        enabled : false
+        threads : [2]
+        policy : accept
 
 ### Extras
 
@@ -368,11 +345,10 @@ Help command support also code completion and provided more info. It also displa
 To test connection with server use **version** command. When connection is broken then there is no _host_.
 
     qdbg> version
-    hash: (2 members)
-      client : hash: (1 member)
-        class : "DebugCommandLineRemote"
-      host : hash: (1 member)
-        class : "WebSocketDebugProgramControlHost"
+      client :
+        class : DebugCommandLineRemote
+      host :
+        class : WebSocketDebugProgramControlHost
 
 **session** command provides overview about current session and also enable save to external file and restore it later. Note that matching is using pgmId, breakpointId, filename, line number etc. So when it changes then session may not be retrieved to the same state.
 
