@@ -139,14 +139,14 @@ The global variable can be modified
 The _run_ command get program running again till next event is triggered, see _Run state_.
 
     qdbg> go step
-    2017-12-05 22:11:54.553140: run/step, pgm: 6, tid:  2
+    2017-12-05 22:11:54.553140: run/step, pgm: 6, tid: 2
     2017-12-05 22:11:54.553834: interrupt/step, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:47, stmtid: 9)
     qdbg> go step 
     2017-12-05 22:11:56.469166: run/step, pgm: 6, tid: 2
     2017-12-05 22:11:56.472726: interrupt/funcEnter, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:19, stmtid: 1)
     qdbg> go untilreturn
     2017-12-05 22:12:18.914171: run/untilreturn, pgm: 6, tid: 2: cmd "run": action null: run "untilreturn"
-    2017-12-05 22:12:18.914850: interrupt/funcExit, pgm: 6, tid: 2 (test/qore/debug/test-debug-script.q:19, stmtid: 1)
+    2017-12-05 22:12:18.914850: interrupt/funcExit, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:19, stmtid: 1)
 
 When the program is running then can be interrupted manually.  
 
@@ -225,7 +225,7 @@ The _dismiss_ variable is available in exception event. When true then flow will
     2017-12-05 22:27:17.300077: interrupt/exception, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:53, stmtid: 16)
     qdbg> go step
     2017-12-05 22:28:19.637586: run/step, pgm: 6, tid: 2
-    2017-12-05 22:28:19.640177: run/step, pgm: 6, tid 2, (test/qore/debug/test-debug-script.q:55, stmtid: 17)
+    2017-12-05 22:28:19.640177: run/step, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:55, stmtid: 17)
     qdbg> thread local ex
     ex: type "local"
     value: {type: "hash", value: {type: {type: "string", value: "System"}, file: {type: "string", value: "test/qore/debug/test-debug-script.q"}, line: {type: "integer", value: 53}, endline: {type: "integer", value: 53}, source: {type: "string", value: ""}, offset: {type: "integer", value: 0}, callstack: {type: "list", value: []}, err: {type: "string", value: "DIVISION-BY-ZERO"}, desc: {type: "string", value: "division by zero found in integer expression"}}}
