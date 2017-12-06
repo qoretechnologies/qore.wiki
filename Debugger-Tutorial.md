@@ -113,26 +113,15 @@ We can also get _%define_ values
 Program context also provides info about global variables
 
     qdbg> pgm global ARGV
-    hash: (2 members)
-      type : "list"
-      value : list: (2 elements)
-        [0]=hash: (2 members)
-          type : "string"
-          value : "arg1"
-        [1]=hash: (2 members)
-          type : "string"
-          value : "test2"
+    list ARGV = [{type: "string", value: "arg1"}, {type: "string", value: "test2"}]
 
 The global variable can be modified
     qdbg> pgm global globalString
-    hash: (1 member)
-      type : "nothing"
+    nothing globalString = null
     qdbg> pgm global globalString NEW
-    ok
+      ok
     qdbg> pgm global globalString
-    hash: (2 members)
-      type : "string"
-      value : "NEW"
+    string globalString = "NEW"
 
 ### Go and stop
 
@@ -182,19 +171,16 @@ The debugger can set particular frame and get or set local variable value
     qdbg> frame
     1
     qdbg> thread local fmt
-    fmt: type "local"
-    value: {type: "string", value: "TestClass::log() %s
-    "}
+    string fmt = "TestClass::log() %s
+    "
     qdbg> frame 1
     frameId set to "1"
     qdbg> thread local i        
-    i: type "local"
-    value: {type: "integer", value: 0}
+    integer i = 0
     qdbg> thread local i 99
     i: value set to: 99
     qdbg> thread local i
-    i: type "local"
-    value: {type: "integer", value: 99}
+    integer i = 99
 
 There are special debug variables. The _event_ print-out current event info.
 
@@ -227,8 +213,7 @@ The _dismiss_ variable is available in exception event. When true then flow will
     2017-12-05 22:28:19.637586: run/step, pgm: 6, tid: 2
     2017-12-05 22:28:19.640177: run/step, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:55, stmtid: 17)
     qdbg> thread local ex
-    ex: type "local"
-    value: {type: "hash", value: {type: {type: "string", value: "System"}, file: {type: "string", value: "test/qore/debug/test-debug-script.q"}, line: {type: "integer", value: 53}, endline: {type: "integer", value: 53}, source: {type: "string", value: ""}, offset: {type: "integer", value: 0}, callstack: {type: "list", value: []}, err: {type: "string", value: "DIVISION-BY-ZERO"}, desc: {type: "string", value: "division by zero found in integer expression"}}}
+    hash ex = {type: {type: "string", value: "System"}, file: {type: "string", value: "test/qore/debug/test-debug-script.q"}, line: {type: "integer", value: 53}, endline: {type: "integer", value: 53}, source: {type: "string", value: ""}, offset: {type: "integer", value: 0}, callstack: {type: "list", value: []}, err: {type: "string", value: "DIVISION-BY-ZERO"}, desc: {type: "string", value: "division by zero found in integer expression"}
 
 And with setting _dismiss_ to true skips exception block. There is limitation that at this time is exception info not available.
 
@@ -245,7 +230,11 @@ The _result_ provides get/set access for value to be returned from user function
 
     2017-12-05 22:24:18.921484: interrupt/funcExit, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:28, stmtid: 20)
     qdbg> thread debug result
-    F-0
+    string result = "F-0"
+    qdbg> thread debug result F-1
+      ok
+    qdbg> thread debug result
+    string result = "F-1"
 
 ### Breakpoints
 
