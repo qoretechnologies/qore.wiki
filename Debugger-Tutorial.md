@@ -115,7 +115,8 @@ Program context also provides info about global variables
     qdbg> pgm global ARGV
     list ARGV = [{type: "string", value: "arg1"}, {type: "string", value: "test2"}]
 
-The global variable can be modified
+The global variable can be modified. [parse_to_qore_value](https://qoretechnologies.com/manual/qorus/latest/qore/modules/Util/html/namespace_util.html#a89e8791492287386ece443123163cc7c) is used to pass non trivial values.
+
     qdbg> pgm global globalString
     nothing globalString = null
     qdbg> pgm global globalString NEW
