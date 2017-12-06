@@ -77,7 +77,7 @@ To display current context program info use
 or 
 
     qdbg> pgm get
-    "6"
+      6
 
 We can inspect parsing directives:
 
@@ -100,7 +100,7 @@ See _PO_NO_DEBUGGING_ directive for _gdbg_ program. It means debugger cannot get
 
 We can also get _%define_ values 
 
-    qdbg> pgm defines)
+    qdbg> pgm defines
       HAVE_ATOMIC_OPERATIONS : True
       HAVE_CLOSE_ALL_FD : True
       HAVE_DETERMINISTIC_GC : True
@@ -139,14 +139,14 @@ The global variable can be modified
 The _run_ command get program running again till next event is triggered, see _Run state_.
 
     qdbg> go step
-    2017-12-05 22:11:54.553140: server event: pgm 6: tid 2: cmd "run": action null: run "step"
-    2017-12-05 22:11:54.553834: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:47 stmtid 9): cmd "interrupt": action "step": run "step"
+    2017-12-05 22:11:54.553140: run/step, pgm: 6, tid:  2
+    2017-12-05 22:11:54.553834: interrupt/step, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:47, stmtid: 9)
     qdbg> go step 
-    2017-12-05 22:11:56.469166: server event: pgm 6: tid 2: cmd "run": action null: run "step"
-    2017-12-05 22:11:56.472726: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:19 stmtid 1): cmd "interrupt": action "funcEnter": run "step"
+    2017-12-05 22:11:56.469166: run/step, pgm: 6, tid: 2
+    2017-12-05 22:11:56.472726: interrupt/funcEnter, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:19, stmtid: 1)
     qdbg> go untilreturn
-    2017-12-05 22:12:18.914171: server event: pgm 6: tid 2: cmd "run": action null: run "untilreturn"
-    2017-12-05 22:12:18.914850: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:19 stmtid 1): cmd "interrupt": action "funcExit": run "untilreturn"
+    2017-12-05 22:12:18.914171: run/untilreturn, pgm: 6, tid: 2: cmd "run": action null: run "untilreturn"
+    2017-12-05 22:12:18.914850: interrupt/funcExit, pgm: 6, tid: 2 (test/qore/debug/test-debug-script.q:19, stmtid: 1)
 
 When the program is running then can be interrupted manually.  
 
@@ -222,28 +222,28 @@ The _flow_ variable can change flow for loops and function in block/step event. 
 
 The _dismiss_ variable is available in exception event. When true then flow will go on as the event would have not happened.
 
-    2017-12-05 22:27:17.300077: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:53 stmtid 16): cmd "interrupt": action "exception": run "run"
+    2017-12-05 22:27:17.300077: interrupt/exception, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:53, stmtid: 16)
     qdbg> go step
-    2017-12-05 22:28:19.637586: server event: pgm 6: tid 2: cmd "run": action null: run "step"
-    2017-12-05 22:28:19.640177: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:55 stmtid 17): cmd "interrupt": action "block": run "step"
+    2017-12-05 22:28:19.637586: run/step, pgm: 6, tid: 2
+    2017-12-05 22:28:19.640177: run/step, pgm: 6, tid 2, (test/qore/debug/test-debug-script.q:55, stmtid: 17)
     qdbg> thread local ex
     ex: type "local"
     value: {type: "hash", value: {type: {type: "string", value: "System"}, file: {type: "string", value: "test/qore/debug/test-debug-script.q"}, line: {type: "integer", value: 53}, endline: {type: "integer", value: 53}, source: {type: "string", value: ""}, offset: {type: "integer", value: 0}, callstack: {type: "list", value: []}, err: {type: "string", value: "DIVISION-BY-ZERO"}, desc: {type: "string", value: "division by zero found in integer expression"}}}
 
 And with setting _dismiss_ to true skips exception block. There is limitation that at this time is exception info not available.
 
-    2017-12-05 22:31:14.733864: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:53 stmtid 16): cmd "interrupt": action "exception": run "run"
+    2017-12-05 22:31:14.733864: interrupt/exception, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:53, stmtid: 16)
     qdbg> thread debug dismiss true
     qdbg> thread debug dismiss     
       true
     qdbg> go step
-    2017-12-05 22:31:40.521728: server event: pgm 6: tid 2: cmd "run": action null: run "step"
-    2017-12-05 22:31:40.522376: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:57 stmtid 19): cmd "interrupt": action "step": run "step"
+    2017-12-05 22:31:40.521728: run/step, pgm: 6, tid: 2
+    2017-12-05 22:31:40.522376: interrupt/step, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:57, stmtid: 19)
 
 
 The _result_ provides get/set access for value to be returned from user function. It is available in _funcEvent_ only.
 
-    2017-12-05 22:24:18.921484: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:28 stmtid 20): cmd "interrupt": action "funcExit": run "step"
+    2017-12-05 22:24:18.921484: interrupt/funcExit, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:28, stmtid: 20)
     qdbg> thread debug result
     F-0
 
@@ -281,9 +281,9 @@ To create breakpoint for line 35 and run program:
             start_line : 35
             end_line : 35
     qdbg> go run
-    2017-12-05 22:58:11.538881: server event: pgm 6: tid 2: cmd "run": action null: run "run"
+    2017-12-05 22:58:11.538881: run/run, pgm: 6, tid: 2
 
-    2017-12-05 22:58:11.542634: server event: pgm 6: tid 2 (test/qore/debug/test-debug-script.q:35 stmtid 28): cmd "interrupt": action "step": run "run"
+    2017-12-05 22:58:11.542634: interrupt/step, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:35, stmtid: 28)
 
 To activate breakpoint only for thread 2
 
