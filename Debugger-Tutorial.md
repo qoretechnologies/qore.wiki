@@ -355,7 +355,7 @@ To test connection with server use **version** command. When connection is broke
     + "test-debug-script.q" (program 6, 1 blocked 1 thread, 1 breakpoint (enabled: 0))
       - blocked 1 TID: 2
 
-_cmd_ command sends raw command to server. The command has form of path. 
+_cmd_ command sends raw command to server. The command has form of path with included parameters.
 
     qdbg> cmd version
     Result: {class: "DebugProgramControlLocal"}
