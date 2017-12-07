@@ -381,3 +381,7 @@ Similar situation is when setting variable value
         interrupted : [2]
     qdbg> cmd program/7/global/globalAny/set "(value=1)"
     Result: "ok"
+    qdbg> cmd program/7/global/globalAny/get            
+    Result: {type: "integer", value: 1}
+    qdbg> pgm global globalAny
+    integer globalAny = 1
