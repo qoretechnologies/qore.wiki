@@ -49,7 +49,7 @@ The simple shell supports auto complete via TAB key (just for suffix), history, 
 
 ### Program context 
 
-To get list of available programs use _pgm list_ command. The result shows pgmId, script file name, number of threads and info if program may be debugged and if it is debugged. Note that programs are by default allowed to be debugged, if it is security concern use _%no-debugging_ directive.
+To get list of available programs use `pgm list` command. The result shows pgmId, script file name, number of threads and info if program may be debugged and if it is debugged. Note that programs are by default allowed to be debugged, if it is security concern use `%no-debugging` directive.
 
     qdbg> pgm list
       1 : qdbg                   thr:  2 dbg: 0/0
