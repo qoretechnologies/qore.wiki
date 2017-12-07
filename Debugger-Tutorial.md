@@ -131,6 +131,8 @@ The global variable can be modified.
     qdbg> pgm global globalAny                      
     hash globalAny = {a: {b: [{c: "x"}, 2, 3]}}
 
+Currently is impossible to get/set particular values from hash or list. 
+
 ### Go and stop
 
 The _run_ command get program running again till next event is triggered, see _Run state_.
