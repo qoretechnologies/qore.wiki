@@ -354,3 +354,30 @@ To test connection with server use **version** command. When connection is broke
     qdbg> session 
     + "test-debug-script.q" (program 6, 1 blocked 1 thread, 1 breakpoint (enabled: 0))
       - blocked 1 TID: 2
+
+_cmd_ command sends raw command to server. The command has form of path. 
+
+    qdbg> cmd version
+    Result: {class: "DebugProgramControlLocal"}
+    qdbg> cmd program//list
+    Result: {1: {scriptName: "qdbg", scriptPath: "bin/qdbg", threads: [1, 2], debugging: False}, 2: {scriptName: "DebugCmdLine.qm", scriptPath: "/home/tma/work/qore/qore/qlib/DebugCmdLine.qm", threads: [1], debugging: False}, 3: {scriptName: "DebugUtil.qm", scriptPath: "/home/tma/work/qore/qore/qlib/DebugUtil.qm", threads: [], debugging: False}, 4: {scriptName: "Util.qm", scriptPath: "/usr/local/share/qore-modules/0.8.13/Util.qm", threads: [], debugging: True}, 5: {scriptName: "DebugProgramControl.qm", scriptPath: "/home/tma/work/qore/qore/qlib/DebugProgramControl.qm", threads: [1, 2], debugging: False}, 7: {scriptName: "test-debug-script.q", scriptPath: "test/qore/debug/test-debug-script.q", threads: [2], debugging: True, debugged: True, interrupted: [2]}}
+
+Thread related commands require a parameters not passed via command path.
+ 
+    qdbg> cmd thread/stack     
+    Result: {err: "DEBUG-HANDLER-ERROR", desc: "cannot process command \"thread/stack\""}
+    qdbg> cmd thread/stack "(tid=2)"
+    Result: [{function: "interrupt: attach", line: 128, endline: 128, file: "bin/qdbg", source: null, offset: 0, typecode: 0, type: "user", current: True}, {function: "Program::run", line: 128, endline: 128, file: "bin/qdbg", source: null, offset: 0, typecode: 1, type: "builtin"}, {function: "DebugWrapper::background operator", line: 128, endline: 128, file: "bin/qdbg", source: null, offset: 0, typecode: 2, type: "new-thread"}]
+
+Similar situation is when setting variable value
+
+    qdbg> pgm
+      7 :
+        scriptName : "test-debug-script.q"
+        scriptPath : "test/qore/debug/test-debug-script.q"
+        threads : [2]
+        debugging : True
+        debugged : True
+        interrupted : [2]
+    qdbg> cmd program/7/global/globalAny/set "(value=1)"
+    Result: "ok"
