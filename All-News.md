@@ -1,3 +1,7 @@
+**2017-1218**  
+[Qore 0.8.13.1](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.1) released with major bugfixes over Qore 0.8.13; see the [Release Notes](https://docs.qore.org/qore-0.8.13.1/lang/html/release_notes.html) for details.
+
+--
 **2017-09-29**  
 [Qore 0.8.13](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13) released with major new features and bug fixes including:  
   * [Input](https://docs.qore.org/qore-0.8.13/lang/html/class_qore_1_1_input_stream.html)/[Output](https://docs.qore.org/qore-0.8.13/lang/html/class_qore_1_1_output_stream.html) stream APIs
