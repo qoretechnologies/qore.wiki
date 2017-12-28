@@ -65,6 +65,8 @@ To get list of available [Program](https://docs.qore.org/current/lang/html/class
       5 : DebugProgramControl.qm thr:  2 dbg: 0/0
       6*: test-debug-script.q    thr:  1 dbg: 1/0
 
+> NOTE: As you can see from the above output, each [user module](https://docs.qore.org/current/lang/html/qore_modules.html#user_modules) has its own [Program container](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html), as does the local debugger (`qdbg`) and the program being debugged (`test-debug-script.q`).
+
 For future work with a particular [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object, we need know the *pgmId* to set up the correct [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) context.
 
     qdbg> pgm set 6
