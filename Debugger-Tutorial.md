@@ -53,7 +53,7 @@ Start the local debugging session (`qdbg`) or connect to the remote server (`qdb
 
 ### Program context 
 
-To get list of available [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects use `pgm list` command. The result shows *pgmId*, the script file name, number of threads and info if the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) may be debugged, and if it is currently being debugged. Note that [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects are by default allowed to be debugged; to disable this (for security reasons for example), use the `%no-debugging` directive.
+To get list of available [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects use `pgm list` command. The result shows *pgmId*, the script file name, number of threads and info if the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) may be debugged, and if it is currently being debugged. Note that [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects are by default allowed to be debugged; to disable this (for security reasons for example), use the [%no-debugging](https://docs.qore.org/current/lang/html/parse_directives.html#no-debugging) parse directive (equivalent to [PO_NO_DEBUGGING](https://docs.qore.org/current/lang/html/group__parse__options.html#ga36ecb26e0659608fc8d35bf9c9a3b5b2)).
 
     qdbg> pgm list
       1 : qdbg                   thr:  2 dbg: 0/0
@@ -83,7 +83,7 @@ or
     qdbg> pgm get
       6
 
-We can inspect parse directives:
+We can inspect [parse directives](https://docs.qore.org/current/lang/html/parse_directives.html):
 
     qdbg> pgm options
       PO_ALLOW_BARE_REFS
@@ -259,13 +259,13 @@ Breakpoints can be used to run a [Program](https://docs.qore.org/current/lang/ht
 The breakpoint itself consists of a list of statements. The statement is the location in the Qore source code, i.e. the reference is the file name and the source line number.  The file name can be omitted when there is only one file.  
 
 Breakpoints also have properties to control their behavior as follows:
-*  **id**: unique generated identifier
-*  **enable**: enable or disable breakpoint
-*  **policy**: when a [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) is multi-threaded, then the policy is applied with the thread list to select which threads the breakpoint belongs to
-* * _none_: does not provide any thread selection, i.e. the breakpoint is assigned to all threads
-* * _accept_: the threads enumerated in the list are assigned to the breakpoint 
-* * _reject_: the threads not enumerated in the list are assigned to the breakpoint
-*  **thread**: list of threads
+* **id**: unique generated identifier
+* **enable**: enable or disable the breakpoint
+* **policy**: for multithreaded [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects: the policy is applied with the thread list to select which threads the breakpoint belongs to:
+  * _none_: does not provide any thread selection, i.e. the breakpoint is assigned to all threads
+  * _accept_: the threads enumerated in the list are assigned to the breakpoint 
+  * _reject_: the threads not enumerated in the list are assigned to the breakpoint
+* **thread**: list of threads
 
 To create a breakpoint for line 35 and run the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html):
  
