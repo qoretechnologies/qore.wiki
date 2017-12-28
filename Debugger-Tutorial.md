@@ -1,7 +1,9 @@
 # Introduction
-Qore is a multithreaded scripting language designed for logic embedding in the [Program class](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) with [sandboxing controls](https://docs.qore.org/current/lang/html/group__parse__options.html).  The Qore debugger supports the *n:m* relationship between threads and [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) containers, and allows programmers to control and inspect data in the container by stepping through code, setting breakpoints, running code, handling exceptions, inspecting the call stack, and reading and modifying variables among other things.  Additionally, the Qore debugger solution also includes a client-server architecture, which allows the debugging of Qore programs over the network.
+Qore is a multithreaded scripting language designed for logic embedding in the [Program class](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) with [sandboxing controls](https://docs.qore.org/current/lang/html/group__parse__options.html).  The Qore debugger supports the *n:m* relationship between threads and [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) containers, and allows programmers to control and inspect data in the container by stepping through code, setting breakpoints, running code, handling exceptions, inspecting the call stack, and reading and modifying variables among other things.  
 
-Because the debugging solution uses the same command-line client implementation in the [DebugCmdLine module](https://docs.qore.org/current/modules/DebugCmdLine/html/index.html), debugging commands are identical whether performing local or remote debugging.
+The Qore debugger solution has a client-server architecture, which allows the debugging of Qore programs over the network as well as debugging programs run locally.
+
+Because all Qore debugging programs use a consistent command-line client implementation in the [DebugCmdLine module](https://docs.qore.org/current/modules/DebugCmdLine/html/index.html), debugging commands are identical whether performing local or remote debugging.
 
 ## Local debugging
 
