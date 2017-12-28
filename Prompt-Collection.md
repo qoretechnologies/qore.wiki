@@ -91,8 +91,8 @@ For example, the Qore equivalent needs no exception handling, because the destru
 ```python
 # To run this code, substitute a valid path from your local machine
 string path = "c:\\users\\public\\test.txt";
-ReadOnlyFile file(path);
-*string buffer = file.read(10);
+StreamReader file(new FileInputStream(path));
+*string buffer = file.readString(10);
 ```
 
 Advantages of prompt collection / deterministic garbage collection:
