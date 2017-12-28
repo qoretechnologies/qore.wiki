@@ -161,17 +161,17 @@ If the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.
 
 ### Thread context
 
-User must set thread which is to be controlled.
+The user must set the thread to be controlled manually as in the following example:
 
     qdbg> thread set 2
     remote thread context set to TID 2
 
-To get current context
+To get the current thread context:
 
     qdbg> thread
     TID context: 2
 
-In the thread context the stack can be inspected
+The stack for the current thread context can be inspected as follows:
 
     qdbg> stack
     TID 2 call stack:
@@ -196,7 +196,7 @@ The debugger can set a particular stack frame and get or set local variable valu
     qdbg> thread local i
     integer i = 99
 
-There are special debug variables. The _event_ print-out current event info.
+There are special debug variables. The `thread debug event` command prints out current event info:
 
     qdbg> thread debug event
       type : event
@@ -211,7 +211,7 @@ There are special debug variables. The _event_ print-out current event info.
       file : "test/qore/debug/test-debug-script.q"
       line : 14
 
-The _flow_ variable can change the flow for loops and functions in block/step events; this variable can be examined or set; see [Flow control](flow-control) for more information.
+The _flow_ variable can change the flow for loops and functions in block/step events; this variable can be examined or set; see [Flow control](flow-control) for more information:
 
     qdbg> thread debug flow
       none
@@ -220,7 +220,7 @@ The _flow_ variable can change the flow for loops and functions in block/step ev
       break
     qdbg> go run
 
-The _dismiss_ variable is available in exception events.  If true, then the flow will go on as if the event did not happened.
+The _dismiss_ variable is available in exception events.  If true, then the flow will go on as if the event did not happened:
 
     2017-12-05 22:27:17.300077: interrupt/exception, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:53, stmtid: 16)
     qdbg> go step
@@ -241,8 +241,7 @@ Setting _dismiss_ to true skips the exception block.
     2017-12-05 22:31:40.521728: run/step, pgm: 6, tid: 2
     2017-12-05 22:31:40.522376: interrupt/step, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:57, stmtid: 19)
 
-
-The _result_ provides get/set access for the value to be returned from the user function or method.  It is available in _funcEvent_ only.
+The `thread debug result` command provides get/set access for the value to be returned from the user function or method.  It is available in _funcEvent_ only.
 
     2017-12-05 22:24:18.921484: interrupt/funcExit, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:28, stmtid: 20)
     qdbg> thread debug result
