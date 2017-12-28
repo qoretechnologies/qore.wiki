@@ -75,4 +75,4 @@ Qore is an interpreted scripting language designed for the rapid development of 
 # Other Stuff
 * [Qore Wikipedia page](https://en.wikipedia.org/wiki/Qore_(programming_language))
 * [Qore Programming Language Blog](http://qoreprogramminglanguage.blogspot.com)
-* [[Qore Eclipse IDE Plugin]]
+* [Qore Visual Studio Code Language Extension](https://marketplace.visualstudio.com/items?itemName=qoretechnologies.qore-vscode)
