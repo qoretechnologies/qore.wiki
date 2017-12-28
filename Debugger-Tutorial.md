@@ -44,8 +44,8 @@ Start the local debugging session (`qdbg`) or connect to the remote server (`qdb
 |`pgm add`|set current [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) as a debug target|
 |`pgm stop`|tells the debug server to transfer control to the debug client when the current [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) executes|
 |`bt`|show thread backtrace for a stopped [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html)|
-|`frame` *id*|set new frame location in the backtrace|
-|`thread local`|show local variables in frame|
+|`frame` *id*|set a new stack frame location in the backtrace|
+|`thread local`|show local variables in the current stack frame|
 |`thread local` *var*|show value of given local variable|
 |`thread local` *var* *value*|set new value for local variable|
 |`go`|release control back to program|
@@ -180,7 +180,7 @@ In the thread context the stack can be inspected
      - 2: Program::run() (bin/qdbg:126-126 builtin)
      - 3: DebugWrapper::background operator() (bin/qdbg:126-126 new-thread)
 
-The debugger can set particular frame and get or set local variable value
+The debugger can set a particular stack frame and get or set local variable values:
 
     qdbg> frame
     1
