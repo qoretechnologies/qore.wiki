@@ -59,14 +59,11 @@ Qore is an interpreted multithreaded scripting language designed for the rapid d
 * [[Naming Conventions]]
 * [[Coding Standards]]
 * [[Qore Release Process]]
+* [[Debugger Tutorial]]
+* [[Debugger Implementation]]
 
 # C++ Development
 * [[QA]]
-* [[Code style]]
-
-# Debugger
-* [[Debugger Tutorial]]
-* [[Debugger Implementation]]
 
 # qore-llvm design
 * currently dormant
