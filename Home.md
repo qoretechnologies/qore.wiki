@@ -49,8 +49,8 @@ Qore is an interpreted scripting language designed for the rapid development of 
  * [[MacPorts]]
  * [[FreeBSD]]
  * [[openSUSE Build Service]] (RPMs for Linux, RHEL, CentOS, Fedora, etc)
- * [[Arch Linux]]
  * [[pkgsrc]]
+ * [[Arch Linux]]
 
 # Qore Development
 * [[Development Guidelines|DevelopmentGuidelines]]
