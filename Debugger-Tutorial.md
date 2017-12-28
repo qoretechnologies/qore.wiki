@@ -1,51 +1,55 @@
 # Introduction
-Qore language is a script language parsed when script is loaded into _Program_ container. Debugging means ability to control and inspect running Qore script in _Program_, i.e. stepping through code, set breakpoint, run code, trigger when an exception is raised, inspect call stack, read and modify variables. Qore host may run more independent _Program_ instances, each instance may run in one or more threads, threads may be shared between programs. To enable blocking and non-blocking control of script the Qore host must implement a debug server in separate thread. The other client front end connects to debug server. 
+Qore is a multithreaded scripting language designed for logic embedding in the [Program class](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) with [sandboxing controls](https://docs.qore.org/current/lang/html/group__parse__options.html).  The Qore debugger supports the n:m relationship between threads and [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) containers, and allows programmers to control and inspect data in the container by stepping through code, setting breakpoints, running code, handling exceptions, inspecting the call stack, and reading and modifying variables among other things.  Additionally, the Qore debugger solution also includes a client-server architecture, which allows the debugging of Qore programs over the network.
 
-The server intercept engine at Qore statement level and passes events to the debug client. The condition is that the a _Program_ instance is added to list of programs being debugged. When is added then the client is notified before next Qore statement is executed in any thread. The program is interrupted, client is notified with _attach_ event and the server is waiting for response is called _runstate_ and controls how the server will continue.
+Because the debugging solution uses the same command-line client implementation in the [DebugCmdLine module](https://docs.qore.org/current/modules/DebugCmdLine/html/index.html), debugging commands are identical whether performing local or remote debugging.
 
-### Events
+## Local debugging
 
-* **onAttach**: executed once for every thread on the first Qore statement after the program is registered for debugging
-* **onBlock**: executed when Qore block is entered. For each bloack statement is executed **onStep** event
-* **onStep**: executed before a statement is executed
-* **onFunctionEnter**: executed when entered to a user function
-* **onFunctionExit**: executed when entered to a user function. If the function returns value then the client may inspect/change **result** value
-* **onException**: executed when an exception is raised. **ExceptionInfo** is available and the client may **dismiss** exception, i.e. the program will continue as the exception would not been raised.
-* **onDetach**: executed when server is detached from program
-
-### Runstate
-
-* **detach**: debugger detaches from program, i.e. the program is left running and is no more debugged
-* **run**: the program is left running, but it can be interrupted manually, on breakpoint or when an exception is raised
-* **step**: execute next Qore statement and break again
-* **stepover**: execute next Qore statement and break again but skip any procedure calls
-* **untilreturn**: execute till program flow will leave Qore procedure
-
-### Flow control
-
-When debugging in a loop then might help control flow from debugger, e.g. to exit never-ending loop
-
-* **none**: program will continue next regular statement
-* **return**: program will exit current procedure
-* **break**: program will break current loop
-* **continue**: program will continue next iteration
-
-### Local debugging
-
-It is satisfied using `qdbg` utility implementing both server and client which takes script being debugged as argument. All following arguments belong to that program. Client is running in separate thread.
+Use the `qdbg` program which provides both the debug client and server and takes the script to be debugged as an argument. All following arguments belong to that program.  The debug command-line client runs in a separate thread.
 
     qdbg -pno-database test/qore/debug/test-debug-script.q arg1 test2
 
-### Remote debugging
+## Remote debugging
 
-It is supported using `qdbg-server` and `qdbq-remote` utility pair. The former implements debug server where is program being debugged is executed, the latter is command line client. Communication is over _HTTP via _Websocket_. The _Websocket_ protocol supports more websocket client to be connected to one server so more clients may control one program. The server specifies listen socket (ip:port) and path. The client connects to the URL _ip:port/path_.
+Remote debugging is supported using the `qdbg-server` and `qdbq-remote` programs. 
+
+* `qdbg-server` provides the debug server
+* `qdbg-remote` is the command line client to the debug server
+
+Communication is over HTTP using the _WebSocket_ protocol. The _WebSocket_ protocol supports multiple clients connected to the same server, so multiple debug clients can be connected to the same debug server at any one time.
+
+The server requires the listener socket address (ip:port) and path to the script to be run and debugged as arguments.
+
+The client connects to the URL _ip:port/path_.
  
-    qore bin/qdbg-server -l 127.0.0.1:40000 test/qore/debug/test-debug-script.q arg1 test2
+    qdbg-server -l 127.0.0.1:40000 test/qore/debug/test-debug-script.q arg1 test2
     qdbg-remote 127.0.0.1:40000
 
 ## Debugger shell
 
 The simple shell supports auto complete via TAB key (just for suffix), history, help etc.
+
+Abbreviations can be used for any command as long as the abbreviation is unique.
+
+Type `help` to get a list of valid commands, `session` to get information about the current debugging session.
+
+### Quick Start
+
+Start the local debugging session (`qdbg`) or connect to the remote server (`qdbg-remote`); the following table contains a subset of common commands:
+
+|Command|Description|
+|-|-|
+|`pgm list`|list [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) containers|
+|`pgm` *id*|set [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) context|
+|`pgm add`|set current [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) as a debug target|
+|`pgm stop`|tells the debug server to transfer control to the debug client when the current [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) executes|
+|`bt`|show thread backtrace for a stopped [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html)|
+|`frame` *id*|set new frame location in the backtrace|
+|`thread local`|show local variables in frame|
+|`thread local` *var*|show value of given local variable|
+|`thread local` *var* *value*|set new value for local variable|
+|`go`|release control back to program|
+|`help`|show help text| 
 
 ### Program context 
 
@@ -385,3 +389,34 @@ Similar situation is when setting variable value
     Result: {type: "integer", value: 1}
     qdbg> pgm global globalAny
     integer globalAny = 1
+
+# Internal Implementation
+
+The server intercept engine at Qore statement level and passes events to the debug client. The condition is that the a _Program_ instance is added to list of programs being debugged. When is added then the client is notified before next Qore statement is executed in any thread. The program is interrupted, client is notified with _attach_ event and the server is waiting for response is called _runstate_ and controls how the server will continue.
+
+## Events
+
+* **onAttach**: executed once for every thread on the first Qore statement after the program is registered for debugging
+* **onBlock**: executed when Qore block is entered. For each bloack statement is executed **onStep** event
+* **onStep**: executed before a statement is executed
+* **onFunctionEnter**: executed when entered to a user function
+* **onFunctionExit**: executed when entered to a user function. If the function returns value then the client may inspect/change **result** value
+* **onException**: executed when an exception is raised. **ExceptionInfo** is available and the client may **dismiss** exception, i.e. the program will continue as the exception would not been raised.
+* **onDetach**: executed when server is detached from program
+
+## Runstate
+
+* **detach**: debugger detaches from program, i.e. the program is left running and is no more debugged
+* **run**: the program is left running, but it can be interrupted manually, on breakpoint or when an exception is raised
+* **step**: execute next Qore statement and break again
+* **stepover**: execute next Qore statement and break again but skip any procedure calls
+* **untilreturn**: execute till program flow will leave Qore procedure
+
+## Flow control
+
+When debugging in a loop then might help control flow from debugger, e.g. to exit never-ending loop
+
+* **none**: program will continue next regular statement
+* **return**: program will exit current procedure
+* **break**: program will break current loop
+* **continue**: program will continue next iteration
