@@ -1,5 +1,5 @@
 # Introduction
-Qore is a multithreaded scripting language designed for logic embedding in the [Program class](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) with [sandboxing controls](https://docs.qore.org/current/lang/html/group__parse__options.html).  The Qore debugger supports the n:m relationship between threads and [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) containers, and allows programmers to control and inspect data in the container by stepping through code, setting breakpoints, running code, handling exceptions, inspecting the call stack, and reading and modifying variables among other things.  Additionally, the Qore debugger solution also includes a client-server architecture, which allows the debugging of Qore programs over the network.
+Qore is a multithreaded scripting language designed for logic embedding in the [Program class](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) with [sandboxing controls](https://docs.qore.org/current/lang/html/group__parse__options.html).  The Qore debugger supports the *n:m* relationship between threads and [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) containers, and allows programmers to control and inspect data in the container by stepping through code, setting breakpoints, running code, handling exceptions, inspecting the call stack, and reading and modifying variables among other things.  Additionally, the Qore debugger solution also includes a client-server architecture, which allows the debugging of Qore programs over the network.
 
 Because the debugging solution uses the same command-line client implementation in the [DebugCmdLine module](https://docs.qore.org/current/modules/DebugCmdLine/html/index.html), debugging commands are identical whether performing local or remote debugging.
 
@@ -53,7 +53,7 @@ Start the local debugging session (`qdbg`) or connect to the remote server (`qdb
 
 ### Program context 
 
-To get list of available programs use `pgm list` command. The result shows pgmId, script file name, number of threads and info if program may be debugged and if it is debugged. Note that programs are by default allowed to be debugged, if it is security concern use `%no-debugging` directive.
+To get list of available [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects use `pgm list` command. The result shows *pgmId*, the script file name, number of threads and info if the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) may be debugged, and if it is currently being debugged. Note that [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects are by default allowed to be debugged; to disable this (for security reasons for example), use the `%no-debugging` directive.
 
     qdbg> pgm list
       1 : qdbg                   thr:  2 dbg: 0/0
@@ -63,12 +63,12 @@ To get list of available programs use `pgm list` command. The result shows pgmId
       5 : DebugProgramControl.qm thr:  2 dbg: 0/0
       6*: test-debug-script.q    thr:  1 dbg: 1/0
 
-For future work with particular program we need know pgmId to setup context.
+For future work with a particular [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object, we need know the *pgmId* to set up the correct [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) context.
 
     qdbg> pgm set 6
     remote program context set to "6"
 
-To display current context program info use
+To display current [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) context, use
 
     qdbg> pgm
       6 :
@@ -83,14 +83,14 @@ or
     qdbg> pgm get
       6
 
-We can inspect parsing directives:
+We can inspect parse directives:
 
     qdbg> pgm options
       PO_ALLOW_BARE_REFS
       PO_ASSUME_LOCAL
       PO_NEW_STYLE
 
-See _PO_NO_DEBUGGING_ directive for _gdbg_ program. It means debugger cannot get internals for it.
+> NOTE: if [PO_NO_DEBUGGING](https://docs.qore.org/current/lang/html/group__parse__options.html#ga36ecb26e0659608fc8d35bf9c9a3b5b2) is set, then the debugger cannot attach to the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) container for debugging.
 
     qdbg> pgm set 1
     remote program context set to "1"
@@ -114,12 +114,12 @@ We can also get _%define_ values
       HAVE_IS_EXECUTABLE : True
       ...
 
-Program context also provides info about global variables
+The [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) context also provides info about global variables:
 
     qdbg> pgm global ARGV
     list ARGV = [{type: "string", value: "arg1"}, {type: "string", value: "test2"}]
 
-The global variable can be modified. 
+Global variables can be modified as in the following example:
 
     qdbg> pgm global globalString
     nothing globalString = null
@@ -128,18 +128,18 @@ The global variable can be modified.
     qdbg> pgm global globalString
     string globalString = "NEW"
 
-[parse_to_qore_value](https://qoretechnologies.com/manual/qorus/latest/qore/modules/Util/html/namespace_util.html#a89e8791492287386ece443123163cc7c) is used to pass non trivial values.
+[parse_to_qore_value()](https://qoretechnologies.com/manual/qorus/latest/qore/modules/Util/html/namespace_util.html#a89e8791492287386ece443123163cc7c) is used to parse non trivial values.
 
     qdbg> pgm global globalAny "(a=(b=(c=x, 2, 3)))"
       ok
     qdbg> pgm global globalAny                      
     hash globalAny = {a: {b: [{c: "x"}, 2, 3]}}
 
-Currently is impossible to get/set particular values from hash or list. 
+Currently it is impossible to get/set particular values from hash or list; the entire data structure must be set instead. 
 
 ### Go and stop
 
-The _run_ command get program running again till next event is triggered, see _Run state_.
+The _run_ command starts the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) running again until the next event is triggered, see [Runstate](runstate).
 
     qdbg> go step
     2017-12-05 22:11:54.553140: run/step, pgm: 6, tid: 2
@@ -151,7 +151,7 @@ The _run_ command get program running again till next event is triggered, see _R
     2017-12-05 22:12:18.914171: run/untilreturn, pgm: 6, tid: 2: cmd "run": action null: run "untilreturn"
     2017-12-05 22:12:18.914850: interrupt/funcExit, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:19, stmtid: 1)
 
-When the program is running then can be interrupted manually.  
+If the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) is running,  then it can be interrupted manually as follows:  
 
     qdbg> program stop 
     ok
@@ -211,7 +211,7 @@ There are special debug variables. The _event_ print-out current event info.
       file : "test/qore/debug/test-debug-script.q"
       line : 14
 
-The _flow_ variable can change flow for loops and function in block/step event. It is get/set variable. See _Flow control_ paragraph.
+The _flow_ variable can change the flow for loops and functions in block/step events; this variable can be examined or set; see [Flow control](flow-control) for more information.
 
     qdbg> thread debug flow
       none
@@ -220,7 +220,7 @@ The _flow_ variable can change flow for loops and function in block/step event. 
       break
     qdbg> go run
 
-The _dismiss_ variable is available in exception event. When true then flow will go on as the event would have not happened.
+The _dismiss_ variable is available in exception events.  If true, then the flow will go on as if the event did not happened.
 
     2017-12-05 22:27:17.300077: interrupt/exception, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:53, stmtid: 16)
     qdbg> go step
@@ -229,7 +229,9 @@ The _dismiss_ variable is available in exception event. When true then flow will
     qdbg> thread local ex
     hash ex = {type: {type: "string", value: "System"}, file: {type: "string", value: "test/qore/debug/test-debug-script.q"}, line: {type: "integer", value: 53}, endline: {type: "integer", value: 53}, source: {type: "string", value: ""}, offset: {type: "integer", value: 0}, callstack: {type: "list", value: []}, err: {type: "string", value: "DIVISION-BY-ZERO"}, desc: {type: "string", value: "division by zero found in integer expression"}
 
-And with setting _dismiss_ to true skips exception block. There is limitation that at this time is exception info not available.
+Setting _dismiss_ to true skips the exception block. 
+
+> NOTE: There is a limitation that at this time the exception info is not available
 
     2017-12-05 22:31:14.733864: interrupt/exception, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:53, stmtid: 16)
     qdbg> thread debug dismiss true
@@ -240,7 +242,7 @@ And with setting _dismiss_ to true skips exception block. There is limitation th
     2017-12-05 22:31:40.522376: interrupt/step, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:57, stmtid: 19)
 
 
-The _result_ provides get/set access for value to be returned from user function. It is available in _funcEvent_ only.
+The _result_ provides get/set access for the value to be returned from the user function or method.  It is available in _funcEvent_ only.
 
     2017-12-05 22:24:18.921484: interrupt/funcExit, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:28, stmtid: 20)
     qdbg> thread debug result
@@ -252,17 +254,20 @@ The _result_ provides get/set access for value to be returned from user function
 
 ### Breakpoints
 
-More advanced technique is setting breakpoints, run program and wait till program flow reaches breakpoint, program is interrupted and an event is triggered. Breakpoint itself consists from list of statements. The statement is location in Qore source code, i.e. reference is file name and line number. File name can be omitted when there is only one file. Breakpoint also has properties to control his behaviour.
+Breakpoints can be used to run a [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) and until the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) flow reaches a breakpoint.  In this case the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) is interrupted; an event is triggered, and control passes to the debugger.  
 
+The breakpoint itself consists of a list of statements. The statement is the location in the Qore source code, i.e. the reference is the file name and the source line number.  The file name can be omitted when there is only one file.  
+
+Breakpoints also have properties to control their behavior as follows:
 *  **id**: unique generated identifier
 *  **enable**: enable or disable breakpoint
-*  **policy**: when a program is multi-threaded then policy works with thread list to select which threads the breakpoint belongs to. 
-* * _none_: does not provide any thread selection, i.e. breakpoint is assigned to all threads, 
-* * _accept_: the threads enumerated in list are assigned to breakpoint 
-* * _reject_: the threads not enumerated in list are assigned to breakpoint
+*  **policy**: when a [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) is multi-threaded, then the policy is applied with the thread list to select which threads the breakpoint belongs to
+* * _none_: does not provide any thread selection, i.e. the breakpoint is assigned to all threads
+* * _accept_: the threads enumerated in the list are assigned to the breakpoint 
+* * _reject_: the threads not enumerated in the list are assigned to the breakpoint
 *  **thread**: list of threads
 
-To create breakpoint for line 35 and run program:
+To create a breakpoint for line 35 and run the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html):
  
     qdbg> break create
       1
@@ -288,7 +293,7 @@ To create breakpoint for line 35 and run program:
 
     2017-12-05 22:58:11.542634: interrupt/step, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:35, stmtid: 28)
 
-To activate breakpoint only for thread 2
+To activate the breakpoint only for thread 2:
 
     qdbg> break policy 1 accept
     ok
@@ -307,7 +312,7 @@ To activate breakpoint only for thread 2
             start_line : 35
             end_line : 35
 
-To disable breakpoint
+To disable the breakpoint:
 
     qdbg> break disable 1
     ok
@@ -324,7 +329,7 @@ To disable breakpoint
             start_line : 35
             end_line : 35
 
-To remove statement from breakpoint
+To remove a statement from the breakpoint:
 
     qdbg> statement unassign 1 35
     ok
@@ -336,7 +341,7 @@ To remove statement from breakpoint
 
 ### Extras
 
-Help command support also code completion and provided more info. It also displays command aliases.
+The `help` command also supports code completion and can provide additional information such as command aliases.
 
     qdbg> help
     Command root list: break, bt (backtrace, stack), cmd, frame, go, help, history, pgm (program), quit, session, stmt (statement), thread, version
@@ -345,7 +350,7 @@ Help command support also code completion and provided more info. It also displa
 
     Subcommand list: create, delete, disable, enable, list, policy, statement, thread
 
-To test connection with server use **version** command. When connection is broken then there is no _host_.
+To test a connection with a server use the **version** command.   If the connection has been broken, then there is no _host_ in the output.
 
     qdbg> version
       client :
@@ -353,27 +358,29 @@ To test connection with server use **version** command. When connection is broke
       host :
         class : WebSocketDebugProgramControlHost
 
-**session** command provides overview about current session and also enable save to external file and restore it later. Note that matching is using pgmId, breakpointId, filename, line number etc. So when it changes then session may not be retrieved to the same state.
+**session** command provides an overview about the current session and also offers the possibility of saving the session to an external file and restoring it later.  
+
+> NOTE: The session data saved includes the pgmId, breakpointId, filename, line number etc, which are only valid for a single process; if the session is restored in a new process, then these values will no longer be valid.
 
     qdbg> session 
     + "test-debug-script.q" (program 6, 1 blocked 1 thread, 1 breakpoint (enabled: 0))
       - blocked 1 TID: 2
 
-_cmd_ command sends raw command to server. The command has form of path with included parameters.
+_cmd_ command sends a raw debug API command to the server. The command argument has the form of a path with parameters included.
 
     qdbg> cmd version
     Result: {class: "DebugProgramControlLocal"}
     qdbg> cmd program//list
     Result: {1: {scriptName: "qdbg", scriptPath: "bin/qdbg", threads: [1, 2], debugging: False}, 2: {scriptName: "DebugCmdLine.qm", scriptPath: "/home/tma/work/qore/qore/qlib/DebugCmdLine.qm", threads: [1], debugging: False}, 3: {scriptName: "DebugUtil.qm", scriptPath: "/home/tma/work/qore/qore/qlib/DebugUtil.qm", threads: [], debugging: False}, 4: {scriptName: "Util.qm", scriptPath: "/usr/local/share/qore-modules/0.8.13/Util.qm", threads: [], debugging: True}, 5: {scriptName: "DebugProgramControl.qm", scriptPath: "/home/tma/work/qore/qore/qlib/DebugProgramControl.qm", threads: [1, 2], debugging: False}, 7: {scriptName: "test-debug-script.q", scriptPath: "test/qore/debug/test-debug-script.q", threads: [2], debugging: True, debugged: True, interrupted: [2]}}
 
-Thread related commands require a parameters not passed via command path.
+Thread-related commands require parameters not passed via command path.
  
     qdbg> cmd thread/stack     
     Result: {err: "DEBUG-HANDLER-ERROR", desc: "cannot process command \"thread/stack\""}
     qdbg> cmd thread/stack "(tid=2)"
     Result: [{function: "interrupt: attach", line: 128, endline: 128, file: "bin/qdbg", source: null, offset: 0, typecode: 0, type: "user", current: True}, {function: "Program::run", line: 128, endline: 128, file: "bin/qdbg", source: null, offset: 0, typecode: 1, type: "builtin"}, {function: "DebugWrapper::background operator", line: 128, endline: 128, file: "bin/qdbg", source: null, offset: 0, typecode: 2, type: "new-thread"}]
 
-Similar situation is when setting variable value
+The situation is similar when setting a variable value using raw API commands:
 
     qdbg> pgm
       7 :
@@ -392,31 +399,33 @@ Similar situation is when setting variable value
 
 # Internal Implementation
 
-The server intercept engine at Qore statement level and passes events to the debug client. The condition is that the a _Program_ instance is added to list of programs being debugged. When is added then the client is notified before next Qore statement is executed in any thread. The program is interrupted, client is notified with _attach_ event and the server is waiting for response is called _runstate_ and controls how the server will continue.
+The server intercepts events at the Qore statement level and passes these events to the debug client.  This will happen if a [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object has been explicitly added to list of [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects being debugged. 
+
+When [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) objects have been added as debugging targets and have been set to change control to the debugger, then, when they are executed, the client is notified before the next Qore statement is executed in any thread.  The [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) is interrupted; the client is notified with an _attach_ event, and the server waits for a response that determines the [Runstate](runstate) which controls how the server will continue further processing.
 
 ## Events
 
-* **onAttach**: executed once for every thread on the first Qore statement after the program is registered for debugging
-* **onBlock**: executed when Qore block is entered. For each bloack statement is executed **onStep** event
+* **onAttach**: executed once for every thread on the first Qore statement after the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) is registered for debugging
+* **onBlock**: executed when a Qore block is entered. An **onStep** event is executed for each block statement
 * **onStep**: executed before a statement is executed
-* **onFunctionEnter**: executed when entered to a user function
-* **onFunctionExit**: executed when entered to a user function. If the function returns value then the client may inspect/change **result** value
-* **onException**: executed when an exception is raised. **ExceptionInfo** is available and the client may **dismiss** exception, i.e. the program will continue as the exception would not been raised.
-* **onDetach**: executed when server is detached from program
+* **onFunctionEnter**: executed when a user function, method, or closure is entered
+* **onFunctionExit**: executed when a user function, method, or closure is exited.  If the function returns a value, then the client may inspect/change the **result** value
+* **onException**: executed when an exception is raised. **ExceptionInfo** is available and the client may **dismiss** the exception, i.e. the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) will continue as if the exception had not been raised.
+* **onDetach**: executed when the server is detached from the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html)
 
 ## Runstate
 
-* **detach**: debugger detaches from program, i.e. the program is left running and is no more debugged
-* **run**: the program is left running, but it can be interrupted manually, on breakpoint or when an exception is raised
-* **step**: execute next Qore statement and break again
-* **stepover**: execute next Qore statement and break again but skip any procedure calls
-* **untilreturn**: execute till program flow will leave Qore procedure
+* **detach**: debugger detaches from the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html), i.e. the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) is left running and is no longer debugged
+* **run**: the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) is left running but can be interrupted manually, at a breakpoint or when an exception is raised
+* **step**: execute the next Qore statement and break again
+* **stepover**: execute the next Qore statement and break again but skip any procedure calls
+* **untilreturn**: execute until the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) flow leaves the Qore procedure
 
 ## Flow control
 
-When debugging in a loop then might help control flow from debugger, e.g. to exit never-ending loop
+When debugging in a loop, changing the control flow from the debugger affects how the loop is executed (ex: can be used to break a never-ending loop).
 
-* **none**: program will continue next regular statement
-* **return**: program will exit current procedure
-* **break**: program will break current loop
-* **continue**: program will continue next iteration
+* **none**: the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) will continue with the next regular statement
+* **return**: the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) will exit the current procedure
+* **break**: the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) will break the current loop
+* **continue**: the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) will continue with the next iteration
