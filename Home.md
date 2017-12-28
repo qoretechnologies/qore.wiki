@@ -7,7 +7,7 @@ Qore is an interpreted multithreaded scripting language designed for the rapid d
 
 # News
 (for development news see [[Status and Direction]])
-* **2017-1218**  
+* **2017-12-18**  
 [Qore 0.8.13.1](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.1) released with major bugfixes over Qore 0.8.13; see the [Release Notes](https://docs.qore.org/qore-0.8.13.1/lang/html/release_notes.html) for details.
 * **2017-09-29**  
 [Qore 0.8.13](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13) released with major new features and bug fixes including:  
@@ -28,8 +28,6 @@ Qore is an interpreted multithreaded scripting language designed for the rapid d
 
   see the [Release Notes](https://docs.qore.org/qore-0.8.12.11/lang/html/release_notes.html) for details
 [Qore 0.8.13]
-* **2017-07-27**  
-[Qore 0.8.12.11](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12.11) released with bug fixes and stability improvements; see the [Release Notes](https://docs.qore.org/qore-0.8.12.11/lang/html/release_notes.html) for details
 * [[All News]]
 
 # Documentation
