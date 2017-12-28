@@ -3,7 +3,7 @@ Welcome to the Qore wiki!
 **Latest Release**: https://github.com/qorelanguage/qore/releases/latest
 
 **What is Qore?**  
-Qore is an interpreted scripting language designed for the rapid development of enterprise software solutions, [logic embedding](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) with [sandboxing controls](https://docs.qore.org/current/lang/html/group__parse__options.html), and features the [world's most advanced garbage collector](https://docs.qore.org/current/lang/html/container_data_types.html#object_scope_and_gc).
+Qore is an interpreted scripting language designed for the rapid development of enterprise software solutions, [logic embedding](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) with [sandboxing controls](https://docs.qore.org/current/lang/html/group__parse__options.html), and features the [world's most advanced garbage collector](https://docs.qore.org/current/lang/html/container_data_types.html#object_scope_and_gc) supporting C++-style destructors for resource management while supporting complete automatic memory management as well.
 
 # News
 (for development news see [[Status and Direction]])
