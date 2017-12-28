@@ -341,7 +341,7 @@ To remove a statement from the breakpoint:
 
 ### Extras
 
-The `help` command also supports code completion and can provide additional information such as command aliases.
+The **`help`** command also supports code completion and can provide additional information such as command aliases.
 
     qdbg> help
     Command root list: break, bt (backtrace, stack), cmd, frame, go, help, history, pgm (program), quit, session, stmt (statement), thread, version
@@ -358,7 +358,7 @@ To test a connection with a server use the **version** command.   If the connect
       host :
         class : WebSocketDebugProgramControlHost
 
-**session** command provides an overview about the current session and also offers the possibility of saving the session to an external file and restoring it later.  
+The **`session`** command provides an overview about the current session and also offers the possibility of saving the session to an external file and restoring it later.  
 
 > NOTE: The session data saved includes the pgmId, breakpointId, filename, line number etc, which are only valid for a single process; if the session is restored in a new process, then these values will no longer be valid.
 
@@ -366,7 +366,7 @@ To test a connection with a server use the **version** command.   If the connect
     + "test-debug-script.q" (program 6, 1 blocked 1 thread, 1 breakpoint (enabled: 0))
       - blocked 1 TID: 2
 
-_cmd_ command sends a raw debug API command to the server. The command argument has the form of a path with parameters included.
+The `**cmd**` command sends a raw debug API command to the server. The command argument has the form of a path with parameters included.
 
     qdbg> cmd version
     Result: {class: "DebugProgramControlLocal"}
