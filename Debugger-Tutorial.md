@@ -9,6 +9,12 @@ Because all Qore debugging programs use a consistent command-line client impleme
 
 Use the `qdbg` program which provides both the debug client and server and takes the script to be debugged as an argument. All following arguments belong to that program.  The debug command-line client runs in a separate thread.
 
+The syntax is:
+
+&nbsp;&nbsp;&nbsp;&nbsp;`qdbg` [_args_] _qore_script_ [_arg1_ _arg2_ ...]
+
+For example:
+
     qdbg -pno-database test/qore/debug/test-debug-script.q arg1 test2
 
 ## Remote debugging
@@ -18,18 +24,32 @@ Remote debugging is supported using the `qdbg-server` and `qdbq-remote` programs
 * `qdbg-server` provides the debug server
 * `qdbg-remote` is the command line client to the debug server
 
-Communication is over HTTP using the _WebSocket_ protocol. The _WebSocket_ protocol supports multiple clients connected to the same server, so multiple debug clients can be connected to the same debug server at any one time.
+Communication is over HTTP using the [WebSocket protocol](https://en.wikipedia.org/wiki/WebSocket). The [WebSocket protocol](https://en.wikipedia.org/wiki/WebSocket) supports multiple clients connected to the same server, so multiple debug clients can be connected to the same debug server at any one time.
 
-The server requires the listener socket address (ip:port) and path to the script to be run and debugged as arguments.
+The server (`qdbg-server`) requires the listener socket address (ip:port) and URI path plus the Qore source to be run as arguments.
 
-The client connects to the URL _ip:port/path_.
+The client (`qdbg-remote`) requires the listener socket address (ip:port) and URI path (or optionally a full URL using the `ws://` or `wss://` scheme) to the debug server as an argument.
+
+The syntax is:
+
+&nbsp;&nbsp;&nbsp;&nbsp;`qdbg-server` [_args_] _listener_ _script_ [_arg1_ _arg2_ ...]
+
+&nbsp;&nbsp;&nbsp;&nbsp;`qdbg-remote` [_args_] _url_
+
+For example:
  
     qdbg-server -l 127.0.0.1:40000 test/qore/debug/test-debug-script.q arg1 test2
     qdbg-remote 127.0.0.1:40000
 
+If an SSL-enabled debug server has been implemented in your own program, then the `wss://` scheme must be used in the URL as in the following example:
+
+    dbg-remote wss://127.0.0.1:40001
+
 ## Debugger shell
 
-The simple shell supports auto complete via TAB key (just for suffix), history, help etc.
+The simple shell supports autocomplete via the TAB key, command-line history, help etc.
+
+> NOTE: the Qore [linenoise module](https://github.com/qorelanguage/module-linenoise) is required for debugger command-line functionality
 
 Abbreviations can be used for any command as long as the abbreviation is unique.
 
@@ -66,6 +86,8 @@ To get list of available [Program](https://docs.qore.org/current/lang/html/class
       6*: test-debug-script.q    thr:  1 dbg: 1/0
 
 > NOTE: As you can see from the above output, each [user module](https://docs.qore.org/current/lang/html/qore_modules.html#user_modules) has its own [Program container](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html), as does the local debugger (`qdbg`) and the program being debugged (`test-debug-script.q`).
+
+You can also use `pgm search` to search for a particular [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html).
 
 For future work with a particular [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) object, we need know the *pgmId* to set up the correct [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) context.
 
