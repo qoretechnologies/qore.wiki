@@ -318,6 +318,34 @@ To create a breakpoint for line 35 and run the [Program](https://docs.qore.org/c
 
     2017-12-05 22:58:11.542634: interrupt/step, pgm: 6, tid: 2, (test/qore/debug/test-debug-script.q:35, stmtid: 28)
 
+To assign breakpoint for specific function or method add parenthesis with argument types to specify potentially overload function or method:
+
+    qdbg> statement assign 1 main()
+    ok
+    qdbg> break list
+    id : 1
+    enabled : true
+    policy : none
+    statements :
+        id : 3
+        file : "test/qore/debug/test-debug-script.q"
+        source : ""
+        offset : 0
+        start_line : 39
+        end_line : 57
+    qdbg> statement assign 1 main(string,int)
+    cmd "program/6/breakpoint/1/statement/assign" server-side error: RUNTIME-OVERLOAD-ERROR: no variant matching 'main(string, int)' can be found; the following variants are defined:
+    main()
+
+    qdbg> statement assign 1 TestClass::log()
+    cmd "program/6/breakpoint/1/statement/assign" server-side error: RUNTIME-OVERLOAD-ERROR: no variant matching 'TestClass::log())' can be found; the following variants are defined:
+    TestClass::log(string fmt)
+    qdbg> statement assign 1 TestClass::log(string)
+    ok
+
+
+
+
 To activate the breakpoint only for thread 2:
 
     qdbg> break policy 1 accept
