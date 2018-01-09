@@ -297,22 +297,13 @@ To create a breakpoint for line 35 and run the [Program](https://docs.qore.org/c
     qdbg> break create
       1
     qdbg> break list
-        id : 1
-        enabled : true
-        policy : none
+     id: 1     pgmId: 6    enabled: true  policy: none   threads: null
     qdbg> statement assign 1 35
     ok
     qdbg> break list
-        id : 1
-        enabled : true
-        policy : none
-        statements :
-            id : 28
-            file : "test/qore/debug/test-debug-script.q"
-            source : ""
-            offset : 0
-            start_line : 35
-            end_line : 35
+      id: 1     pgmId: 6    enabled: true  policy: none   threads: null
+        @ 28    test/qore/debug/test-debug-script.q:35-35
+
     qdbg> go run
     2017-12-05 22:58:11.538881: run/run, pgm: 6, tid: 2
 
@@ -323,16 +314,10 @@ To assign breakpoint for specific function or method add parenthesis with argume
     qdbg> statement assign 1 main()
     ok
     qdbg> break list
-    id : 1
-    enabled : true
-    policy : none
-    statements :
-        id : 3
-        file : "test/qore/debug/test-debug-script.q"
-        source : ""
-        offset : 0
-        start_line : 39
-        end_line : 57
+      id: 1     pgmId: 6    enabled: true  policy: none   threads: null
+        @ 28    test/qore/debug/test-debug-script.q:35-35
+        @ 3     test/qore/debug/test-debug-script.q:39-57
+
     qdbg> statement assign 1 main(string,int)
     cmd "program/6/breakpoint/1/statement/assign" server-side error: RUNTIME-OVERLOAD-ERROR: no variant matching 'main(string, int)' can be found; the following variants are defined:
     main()
@@ -342,7 +327,11 @@ To assign breakpoint for specific function or method add parenthesis with argume
     TestClass::log(string fmt)
     qdbg> statement assign 1 TestClass::log(string)
     ok
-
+    qdbg> break list
+      id: 1     pgmId: 6    enabled: true  policy: none   threads: null
+        @ 28    test/qore/debug/test-debug-script.q:35-35
+        @ 3     test/qore/debug/test-debug-script.q:39-57
+        @ 29    test/qore/debug/test-debug-script.q:14-14
 
 
 
@@ -353,44 +342,57 @@ To activate the breakpoint only for thread 2:
     qdbg> break thread 1 2
     ok
     qdbg> break list
-        id : 1
-        enabled : true
-        threads : [2]
-        policy : accept
-        statements :
-            id : 28
-            file : "test/qore/debug/test-debug-script.q"
-            source : ""
-            offset : 0
-            start_line : 35
-            end_line : 35
+      id: 1     pgmId: 6    enabled: true  policy: accept threads: [2]
+        @ 28    test/qore/debug/test-debug-script.q:35-35
+        @ 3     test/qore/debug/test-debug-script.q:39-57
+        @ 29    test/qore/debug/test-debug-script.q:14-14
+
 
 To disable the breakpoint:
 
     qdbg> break disable 1
     ok
     qdbg> break list
-        id : 1
-        enabled : false
-        threads : [2]
-        policy : accept
-        statements :
-            id : 28
-            file : "test/qore/debug/test-debug-script.q"
-            source : ""
-            offset : 0
-            start_line : 35
-            end_line : 35
+      id: 1     pgmId: 6    enabled: false policy: accept threads: [2]
+        @ 28    test/qore/debug/test-debug-script.q:35-35
+        @ 3     test/qore/debug/test-debug-script.q:39-57
+        @ 29    test/qore/debug/test-debug-script.q:14-14
 
-To remove a statement from the breakpoint:
+Create breakpoint for another module, i.e. program. The program must be allowed for debugging.
 
-    qdbg> statement unassign 1 35
+    qdbg> pgm 4
+    remote program context set to "4"
+    qdbg> break create
+    2
+    qdbg> break list
+    id: 2     pgmId: 4    enabled: true  policy: none   threads: null
+    qdbg> statement assign 2 Util::compare_version(string,string)
     ok
     qdbg> break list
-        id : 1
-        enabled : false
-        threads : [2]
-        policy : accept
+    id: 2     pgmId: 4    enabled: true  policy: none   threads: null
+    @ 209   /usr/local/share/qore-modules/0.8.13/Util.qm:165-197
+
+To list all breakpoints:
+
+    qdbg> break list all
+    id: 1     pgmId: 6    enabled: false policy: accept threads: [2]
+    @ 28    test/qore/debug/test-debug-script.q:35-35
+    @ 3     test/qore/debug/test-debug-script.q:39-57
+    @ 29    test/qore/debug/test-debug-script.q:14-14
+
+    id: 2     pgmId: 4    enabled: true  policy: none   threads: null
+    @ 209   /usr/local/share/qore-modules/0.8.13/Util.qm:165-197
+ 
+To remove a statement from the breakpoint (switching program context is not necessary as the breakpoint is assigned to program):
+
+    qdbg> break list all
+    id: 1     pgmId: 6    enabled: false policy: accept threads: [2]
+    @ 3     test/qore/debug/test-debug-script.q:39-57
+    @ 29    test/qore/debug/test-debug-script.q:14-14
+
+    id: 2     pgmId: 4    enabled: true  policy: none   threads: null
+    @ 209   /usr/local/share/qore-modules/0.8.13/Util.qm:165-197
+
 
 ### Extras
 
