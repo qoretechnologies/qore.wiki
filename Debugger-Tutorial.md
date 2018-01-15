@@ -294,11 +294,7 @@ Breakpoints also have properties to control their behavior as follows:
 
 To create a breakpoint for line 35 and run the [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html):
  
-    qdbg> break create
-      1
-    qdbg> break list
-     id: 1     pgmId: 6    enabled: true  policy: none   threads: null
-    qdbg> statement assign 1 35
+    qdbg> break create 35
     ok
     qdbg> break list
       id: 1     pgmId: 6    enabled: true  policy: none   threads: null
@@ -362,11 +358,7 @@ Create breakpoint for another module, i.e. program. The program must be allowed 
 
     qdbg> pgm 4
     remote program context set to "4"
-    qdbg> break create
-    2
-    qdbg> break list
-    id: 2     pgmId: 4    enabled: true  policy: none   threads: null
-    qdbg> statement assign 2 Util::compare_version(string,string)
+    qdbg> break create Util::compare_version(string,string)
     ok
     qdbg> break list
     id: 2     pgmId: 4    enabled: true  policy: none   threads: null
