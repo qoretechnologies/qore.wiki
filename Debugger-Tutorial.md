@@ -65,8 +65,10 @@ Start the local debugging session (`qdbg`) or connect to the remote server (`qdb
 |`pgm` *id*|set [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) context|
 |`pgm add`|set current [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) as a debug target|
 |`pgm stop`|tells the debug server to transfer control to the debug client when the current [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) executes|
-|`bt`|show thread backtrace for a stopped [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html)|
+|`bt`|show thread backtrace for the current [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) and thread|
+|`bt all`|show thread backtraces for all [Program](https://docs.qore.org/current/lang/html/class_qore_1_1_program.html) containers|
 |`frame` *id*|set a new stack frame location in the backtrace|
+|`thread list`|show all currently active threads|
 |`thread local`|show local variables in the current stack frame|
 |`thread local` *var*|show value of given local variable|
 |`thread local` *var* *value*|set new value for local variable|
