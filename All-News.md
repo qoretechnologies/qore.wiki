@@ -1,3 +1,7 @@
+**2018-04-03**  
+[Qore 0.8.13.3](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.3) released with important bugfixes over Qore 0.8.13.3 as well as debugging improvements; see the [Release Notes](https://docs.qore.org/qore-0.8.13.3/lang/html/release_notes.html) for details.
+
+---
 **2018-01-23**  
 [Qore 0.8.13.2](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.2) released with important bugfixes over Qore 0.8.13.1, including server-side WebSocket fixes and many debugging improvements; see the [Release Notes](https://docs.qore.org/qore-0.8.13.2/lang/html/release_notes.html) for details.
 
