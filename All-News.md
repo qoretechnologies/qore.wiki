@@ -1,5 +1,5 @@
 **2018-05-21**  
-[Qore 0.8.13.5](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.5) released with important bugfixes over Qore 0.8.13.4 as well as debugging improvements; see the [Release Notes](https://docs.qore.org/qore-0.8.13.5/lang/html/release_notes.html) for details.
+[Qore 0.8.13.5](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.5) released with important bugfixes over Qore 0.8.13.4; see the [Release Notes](https://docs.qore.org/qore-0.8.13.5/lang/html/release_notes.html) for details.
 
 ---
 **2018-04-22**  
