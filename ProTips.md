@@ -251,3 +251,52 @@ const Opts = (
 ```
 
 In the above example, the short options are not easily identifiable; with a large option hash, it would be more difficult to find the short options and to recognize duplicates.
+
+# Use of Complex Types
+
+> **Motivation**: Performance and Maintainability
+
+It is recommended to use complex types when possible to ensure maximum performance and maintainability.
+
+**recommended**:
+```
+# a common way to emulate a set is to assign True to a set of hash keys
+hash<string, bool> my_set = {
+    "value1": True,
+    "value2": True,
+};
+
+hash<auto> sub get_some_hash() {
+    return {
+    };
+}
+
+hash<auto> my_hash = get_some_hash();
+
+list<string> my_keys = keys my_set;
+```
+
+**not recommended**:
+```
+hash my_set = {
+    "value1": True,
+    "value2": True,
+};
+
+hash sub get_some_hash() {
+    return {
+    };
+}
+
+hash my_hash = get_some_hash();
+
+list my_keys = keys my_set;
+```
+
+Using complex types improves maintainability and makes APIs more useful as the types used are clear and unambiguous.
+
+Furthermore there is a performance improvement as declaring lvalues as `hash` or `list` strips any complex types from any value passed to it at runtime for backwards compatibility.  
+
+This type stripping was implemented as a compromise to allow Qore to introduce complex types ubiquitously.  If Qore would not strip the complex types from `hash` and `list` declarations, it would result in widespread breakage with existing code, which would have limited the usefulness of complex types.  By implementing type stripping for backwards compatibility, Qore was able to deploy complex types in many places in builtin and system APIs.
+
+Therefore due to type stripping, `hash<auto>` is preferred over `hash` and `list<auto>` and `softlist<auto>` are preferred over `list` and `softlist`.
