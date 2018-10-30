@@ -62,6 +62,7 @@ Qore is an interpreted multithreaded scripting language designed for the rapid d
  * [[openSUSE Build Service]] (RPMs for Linux, RHEL, CentOS, Fedora, etc)
  * [[pkgsrc]]
  * [[Arch Linux]]
+ * [[MS Windows]]
 
 # Qore Development
 * [[Development Guidelines|DevelopmentGuidelines]]
