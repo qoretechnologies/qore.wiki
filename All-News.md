@@ -96,8 +96,7 @@ see the [Release Notes](https://docs.qore.org/qore-0.8.12.11/lang/html/release_n
 ---
 **2016-06-04**  
 [Qore 0.8.12](https://github.com/qorelanguage/qore/releases/tag/release-0.8.12) is a major new release with many new features and hundreds of bug fixes and packaging fixes.  Highlights include:
-* Support for [Prompt Collection / Deterministic Garbage Collection]
-(https://qore.org/manual/qore-0.8.12/lang/html/container_data_types.html#object_scope_and_gc)
+* Support for [Prompt Collection / Deterministic Garbage Collection](https://qore.org/manual/qore-0.8.12/lang/html/container_data_types.html#object_scope_and_gc)
 * Support for Bulk DML (large volume SQL operations in one server round-trip) in the [Mapper](https://qore.org/manual/qore-0.8.12/modules/Mapper/html/index.html), [TableMapper](https://qore.org/manual/qore-0.8.12/modules/TableMapper/html/index.html), [SqlUtil](https://qore.org/manual/qore-0.8.12/modules/SqlUtil/html/index.html) and the new [BulkSqlUtil](https://qore.org/manual/qore-0.8.12/modules/BulkSqlUtil/html/index.html) modules
 * Standardized function naming convention, many significant design and implementation fixes and improvements
 * Numerous new functions, methods, constants, operators, and user modules
