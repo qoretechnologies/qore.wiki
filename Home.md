@@ -7,41 +7,20 @@ Qore is an interpreted multithreaded scripting language designed for the rapid d
 
 # News
 (for development news see [[Status and Direction]])
+* **2019-02-02**  
+[Qore 0.9](https://github.com/qorelanguage/qore/releases/tag/release-0.9.0) released with major new features and bug fixes including:  
+  * up to 70% reduction of memory usage for Qore programs
+  * faster runtime execution through the elimination of atomic-reference-counted and heap-allocated basic types (simple data is stored on the stack or in machine registers instead)
+  * [Reflection API](https://docs.qore.org/qore-0.9/modules/reflection/html/index.html)
+  * [data and object serialization support](https://docs.qore.org/qore-0.9/lang/html/class_qore_1_1_serializable.html)
+  * improved debugging support
+  * improved support for interfacing with other languages such as Java including seamless stack trace and exception support for other supported language platforms such as Java
+  * many new classes, modules, and other new capabilities in the language platform
+  * many bug fixes
+
+  See the [release notes](https://docs.qore.org/qore-0.9/lang/html/release_notes.html) for more info.
 * **2018-11-02**  
 [Qore 0.8.13.8](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.8) released with bugfixes over Qore 0.8.13.7; see the [Release Notes](https://docs.qore.org/qore-0.8.13.8/lang/html/release_notes.html) for details.
-* **2018-09-11**  
-[Qore 0.8.13.7](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.7) released with bugfixes over Qore 0.8.13.6; see the [Release Notes](https://docs.qore.org/qore-0.8.13.7/lang/html/release_notes.html) for details.
-* **2018-07-11**  
-[Qore 0.8.13.6](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.6) released with bugfixes over Qore 0.8.13.5; see the [Release Notes](https://docs.qore.org/qore-0.8.13.6/lang/html/release_notes.html) for details.
-* **2018-05-21**  
-[Qore 0.8.13.5](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.5) released with important bugfixes over Qore 0.8.13.4 as well as debugging improvements; see the [Release Notes](https://docs.qore.org/qore-0.8.13.5/lang/html/release_notes.html) for details.
-* **2018-04-22**  
-[Qore 0.8.13.4](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.4) released with important bugfixes over Qore 0.8.13.3 as well as debugging improvements; see the [Release Notes](https://docs.qore.org/qore-0.8.13.4/lang/html/release_notes.html) for details.
-* **2018-04-03**  
-[Qore 0.8.13.3](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.3) released with important bugfixes over Qore 0.8.13.2 as well as debugging improvements; see the [Release Notes](https://docs.qore.org/qore-0.8.13.3/lang/html/release_notes.html) for details.
-* **2018-01-23**  
-[Qore 0.8.13.2](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.2) released with important bugfixes over Qore 0.8.13.1, including server-side WebSocket fixes and many debugging improvements; see the [Release Notes](https://docs.qore.org/qore-0.8.13.2/lang/html/release_notes.html) for details.
-* **2017-12-18**  
-[Qore 0.8.13.1](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.1) released with major bugfixes over Qore 0.8.13; see the [Release Notes](https://docs.qore.org/qore-0.8.13.1/lang/html/release_notes.html) for details.
-* **2017-09-29**  
-[Qore 0.8.13](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13) released with major new features and bug fixes including:  
-  * [Input](https://docs.qore.org/qore-0.8.13/lang/html/class_qore_1_1_input_stream.html)/[Output](https://docs.qore.org/qore-0.8.13/lang/html/class_qore_1_1_output_stream.html) stream APIs
-  * Vastly improved [type system](https://docs.qore.org/qore-0.8.13/lang/html/data_type_declarations.html) with complex type support
-  * [Lazy evaluation](https://docs.qore.org/current/lang/html/operators.html#op_functional) for functional and list operators
-  * Improved operators; [list](https://docs.qore.org/qore-0.8.13/lang/html/container_data_types.html#list_slicing), [string](https://docs.qore.org/qore-0.8.13/lang/html/basic_data_types.html#string_slicing), [binary](https://docs.qore.org/qore-0.8.13/lang/html/basic_data_types.html#string_slicing) slice operators, the [".." range operator](https://docs.qore.org/qore-0.8.13/lang/html/operators.html#range_operator), improved [new](https://docs.qore.org/qore-0.8.13/lang/html/operators.html#new), [cast<>](https://docs.qore.org/qore-0.8.13/lang/html/operators.html#cast), and [instanceof](https://docs.qore.org/qore-0.8.13/lang/html/operators.html#instanceof) operators, lazy evaluation of functional and list operators, more
-  * Client/server [REST schema validation](https://docs.qore.org/current/modules/RestSchemaValidator/html/index.html) including [Swagger](https://docs.qore.org/current/modules/Swagger/html/index.html) support and client/server code and message generation from REST schemas
-  * Improved encryption support including AES encryption, encryption/decryption streams, support for AAD and MACs
-  * Improved HTTPS and SSL security support with addition X.509 certificate support including automatic certificate verification in client and server contexts
-  * Universal [connection API](https://docs.qore.org/qore-0.8.13/modules/ConnectionProvider/html/index.html) 
-  * Support for binding output placeholder buffers for [result sets](https://docs.qore.org/qore-0.8.13/lang/html/class_qore_1_1_s_q_l_1_1_datasource.html#resultset_output_binding) that return an [SQLStatement](https://docs.qore.org/qore-0.8.13/lang/html/class_qore_1_1_s_q_l_1_1_s_q_l_statement.html) object for more efficient piecewise processing of DB stored procedure/function calls that return very large result sets
-  * Strong encapsulation support (ex: `private:internal`)
-  * Deterministic garbage collection performance improvements with large cycles
-  * Debugging support and APIs including remote network debugging
-  * [Language Server Protocol](https://en.wikipedia.org/wiki/Language_Server_Protocol) support for Qore in the new `astparser` module for rich language support in IDEs such as the [Visual Studio Code Qore Extension](https://github.com/qorelanguage/qore-vscode)
-  * much more
-
-  see the [Release Notes](https://docs.qore.org/qore-0.8.12.11/lang/html/release_notes.html) for details
-[Qore 0.8.13]
 * [[All News]]
 
 # Documentation
