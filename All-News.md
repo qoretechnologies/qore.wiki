@@ -1,3 +1,14 @@
+**2019-03-08**  
+[Qore 0.9.1](https://github.com/qorelanguage/qore/releases/tag/release-0.9.1) released with bug fixes including:  
+  * fixed serialization to maintain complex types
+  * fixed a memory leak in copy constructor handling in complex class hierarchies
+  * improved Java integration
+  * added support for searches in binary data
+  * many other minor bugfixes in Qore and modules
+
+  See the [release notes](https://docs.qore.org/qore-0.9.1/lang/html/release_notes.html) for more info.
+
+--
 **2018-11-02**  
 [Qore 0.8.13.8](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.8) released with bugfixes over Qore 0.8.13.7; see the [Release Notes](https://docs.qore.org/qore-0.8.13.8/lang/html/release_notes.html) for details.
 
