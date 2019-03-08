@@ -8,7 +8,21 @@
 
   See the [release notes](https://docs.qore.org/qore-0.9.1/lang/html/release_notes.html) for more info.
 
---
+---
+**2019-02-02**  
+[Qore 0.9](https://github.com/qorelanguage/qore/releases/tag/release-0.9.0) released with major new features and bug fixes including:  
+  * up to 70% reduction of memory usage for Qore programs
+  * faster runtime execution through the elimination of atomic-reference-counted and heap-allocated basic types (simple data is stored on the stack or in machine registers instead)
+  * [Reflection API](https://docs.qore.org/qore-0.9/modules/reflection/html/index.html)
+  * [data and object serialization support](https://docs.qore.org/qore-0.9/lang/html/class_qore_1_1_serializable.html)
+  * improved debugging support
+  * improved support for interfacing with other languages such as Java including seamless stack trace and exception support for other supported language platforms such as Java
+  * many new classes, modules, and other new capabilities in the language platform
+  * many bug fixes
+
+  See the [release notes](https://docs.qore.org/qore-0.9/lang/html/release_notes.html) for more info.
+
+---
 **2018-11-02**  
 [Qore 0.8.13.8](https://github.com/qorelanguage/qore/releases/tag/release-0.8.13.8) released with bugfixes over Qore 0.8.13.7; see the [Release Notes](https://docs.qore.org/qore-0.8.13.8/lang/html/release_notes.html) for details.
 
