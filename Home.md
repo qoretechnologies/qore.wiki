@@ -7,6 +7,15 @@ Qore is an interpreted multithreaded scripting language designed for the rapid d
 
 # News
 (for development news see [[Status and Direction]])
+* **2019-03-08**  
+[Qore 0.9.1](https://github.com/qorelanguage/qore/releases/tag/release-0.9.1) released with bug fixes including:  
+  * fixed serialization to maintain complex types
+  * fixed a memory leak in copy constructor handling in complex class hierarchies
+  * improved Java integration
+  * added support for searches in binary data
+  * many other minor bugfixes in Qore and modules
+
+  See the [release notes](https://docs.qore.org/qore-0.9.1/lang/html/release_notes.html) for more info.
 * **2019-02-02**  
 [Qore 0.9](https://github.com/qorelanguage/qore/releases/tag/release-0.9.0) released with major new features and bug fixes including:  
   * up to 70% reduction of memory usage for Qore programs
