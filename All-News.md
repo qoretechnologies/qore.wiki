@@ -7,6 +7,8 @@
   * many new and updated modules
   * many bug fixes
 
+  See the [release notes](https://docs.qore.org/qore-0.9.4/lang/html/release_notes.html) for more info.
+
 ---  
 **2019-03-22**  
 [Qore 0.9.2](https://github.com/qorelanguage/qore/releases/tag/release-0.9.2) released with bug fixes including:  
