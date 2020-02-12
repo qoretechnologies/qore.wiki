@@ -7,6 +7,14 @@ Qore is an interpreted multithreaded scripting language designed for the rapid d
 
 # News
 (for development news see [[Status and Direction]])
+* **2020-02-12**  
+[Qore 0.9.4](https://github.com/qorelanguage/qore/releases/tag/release-0.9.4) released with major new features and bug fixes including:  
+  * [DataProvider API](https://docs.qore.org/qore-0.9.4/modules/DataProvider/html/index.html): allows for introspection and interfacing with request-response and record-based systems, technologies, and protocols without requiring any technical knowledge of the system
+  * improved support for Unicode character processing
+  * added support for low-level socket debugging to all network classes + high-level control in connection classes
+  * new language features
+  * many new and updated modules
+  * many bug fixes
 * **2019-03-22**  
 [Qore 0.9.2](https://github.com/qorelanguage/qore/releases/tag/release-0.9.2) released with bug fixes including:  
   * fixed a bug in object creation that could result in members of parent classes not being initialized
