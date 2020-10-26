@@ -7,14 +7,12 @@ Qore is an interpreted multithreaded scripting language designed for the rapid d
 
 # News
 (for development news see [[Status and Direction]])
-* **2020-02-12**  
-[Qore 0.9.4](https://github.com/qorelanguage/qore/releases/tag/release-0.9.4) released with major new features and bug fixes including:  
-  * [DataProvider API](https://docs.qore.org/qore-0.9.4/modules/DataProvider/html/index.html): allows for introspection and interfacing with request-response and record-based systems, technologies, and protocols without requiring any technical knowledge of the system
-  * improved support for Unicode character processing
-  * added support for low-level socket debugging to all network classes + high-level control in connection classes
-  * new language features
-  * many new and updated modules
-  * many bug fixes
+* **2020-10-26**  
+[Qore 0.9.5](https://github.com/qorelanguage/qore/releases/tag/release-0.9.5) released with new features and bug fixes including:  
+  * Support for bi-directional Python integration; Python can import Qore code and inherit Qore classes and Qore can inherit and extend Python classes through the new [python module](https://github.com/qorelanguage/module-python) for Qore (which also supplies the `qoreloader` module for Python in the same binary)
+  * [CdsRestClient](https://docs.qore.org/qore-0.9.5/modules/CdsRestClient/html/index.html) and [CdsDataProvider](https://docs.qore.org/qore-0.9.5/modules/CdsDataProvider/html/index.html) modules added for Microsoft Common Data Service API access and introspection / automatic interfacing (for Dynamics 365 and related application support)
+  * added full native support for ARM processors
+  * many improvements and fixes to existing functionality
 * [[All News]]
 
 # Documentation
