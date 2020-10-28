@@ -11,9 +11,9 @@ Qore also supports dynamically importing [Java](https://github.com/qorelanguage/
 (for development news see [[Status and Direction]])
 * **2020-10-28**  
 [Qore 0.9.6](https://github.com/qorelanguage/qore/releases/tag/release-0.9.6) released with bug fixes including:  
-  * several race conditions fixed that could cause stability problems with high-performance multithreaded code
-  * implemented `q_gettid()` as the standard C++ API to get the thread ID, as when `libqore` is initialized from Python or Java and another library provides the `gettid()` function, it resulted core dumps
-  * other fixes to modules and `libqore` functionality
+  * Fixed several race conditions that could cause stability problems with high-performance multithreaded code
+  * Implemented `q_gettid()` as the standard C++ API to get the thread ID, as when `libqore` is initialized from Python or Java and another library provides the `gettid()` function, it resulted core dumps
+  * Other fixes to modules and `libqore` functionality
 * **2020-10-26**  
 [Qore 0.9.5](https://github.com/qorelanguage/qore/releases/tag/release-0.9.5) released with new features and bug fixes including:  
   * Support for bi-directional Python integration; Python can import Qore code and inherit Qore classes and Qore can inherit and extend Python classes through the new [python module](https://github.com/qorelanguage/module-python) for Qore (which also supplies the `qoreloader` module for Python in the same binary)
