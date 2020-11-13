@@ -1,3 +1,9 @@
+**2020-11-13**  
+[Qore 0.9.7](https://github.com/qorelanguage/qore/releases/tag/release-0.9.7) released with bug fixes including:  
+  * fixed bugs handling REST client and server services with REST validators and a base path in the schema
+  * fixed type-handling bugs handling data provider options in the [DataProvider](https://docs.qore.org/qore-0.9.7/modules/DataProvider/html/index.html) module
+  * other fixes to modules
+---
 **2020-10-28**  
 [Qore 0.9.6](https://github.com/qorelanguage/qore/releases/tag/release-0.9.6) released with bug fixes including:  
   * Fixed several race conditions that could cause stability problems with high-performance multithreaded code
