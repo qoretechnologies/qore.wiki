@@ -33,6 +33,16 @@ prompt$ qore -l SqlUtil -ne 'Table t("pgsql:omquser/omquser@omquser", "vine_obje
 {count: 45}
 ```
 
+## How can I print out a complex data structure (hash / list / etc)?
+
+Use the `%y` (single-line) or `%N` (multi-line) [string format placeholders](https://docs.qore.org/current/lang/html/group__string__functions.html#string_formatting) with [printf()](https://docs.qore.org/current/lang/html/group__string__functions.html#ga32070517a9f8a70a32ef48f83a6f128e), [sprintf()](https://docs.qore.org/current/lang/html/group__string__functions.html#ga7a74be141f814ef286046c367b21091c), or related functions.
+
+For example:
+```
+prompt$ qore -nX 'sprintf("%y", {"a": 1, "b": ("two", "three")})'
+"{a: 1, b: [\"two\", \"three\"]}"
+```
+
 ## How do I generate a relative date/time value (duration) from an expression at runtime?
 
 Use one of the following functions:
@@ -103,10 +113,10 @@ Sometimes you just need to find if there is at least one row matching some given
 
 For example:
 ```Perl
-const SelectCond = (
+const SelectCond = {
     "message_type": "PO_INTERNAL_REQ",
     "status": 'N',
-);
+};
 
 Table table(ds, "h3g_it_req_trx");
 # set to True if there is at least one row matching the SelectCond criteria
@@ -115,13 +125,13 @@ bool has_data = exists table.findSingle(SelectCond);
 
 and:
 ```Perl
-const SelectHash = (
-    "where": (
+const SelectHash = {
+    "where": {
         "message_type": "PO_INTERNAL_REQ",
         "status": 'N',
-    ),
+    },
     "limit": 1,
-);
+};
 
 Table table(ds, "h3g_it_req_trx");
 # set to True if there is at least one row matching the SelectCond criteria
