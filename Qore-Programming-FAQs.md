@@ -33,9 +33,9 @@ prompt$ qore -l SqlUtil -ne 'Table t("pgsql:omquser/omquser@omquser", "vine_obje
 {count: 45}
 ```
 
-## How can I print out a complex data structure (hash / list / etc)?
+## How can I output / log a complex data structure (hash / list / etc)?
 
-Use the `%y` (single-line) or `%N` (multi-line) [string format placeholders](https://docs.qore.org/current/lang/html/group__string__functions.html#string_formatting) with [printf()](https://docs.qore.org/current/lang/html/group__string__functions.html#ga32070517a9f8a70a32ef48f83a6f128e), [sprintf()](https://docs.qore.org/current/lang/html/group__string__functions.html#ga7a74be141f814ef286046c367b21091c), or related functions.
+Use the `%y` (single-line YAML-like format) or `%N` (multi-line "node" format) [string format placeholders](https://docs.qore.org/current/lang/html/group__string__functions.html#string_formatting) with [printf()](https://docs.qore.org/current/lang/html/group__string__functions.html#ga32070517a9f8a70a32ef48f83a6f128e), [sprintf()](https://docs.qore.org/current/lang/html/group__string__functions.html#ga7a74be141f814ef286046c367b21091c), or related functions.
 
 For example:
 ```
