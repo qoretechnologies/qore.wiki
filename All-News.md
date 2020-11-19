@@ -1,3 +1,10 @@
+**2020-11-19**  
+[Qore 0.9.8](https://github.com/qorelanguage/qore/releases/tag/release-0.9.8) released with bug fixes including:  
+  * fixed parsing / streaming CSV file data when quoted fields also contain the record separator character
+  * various WebSocket (server and client) fixes 
+  * fixed type errors in the [map operator](https://qoretechnologies.com/manual/qorus/current/qore/lang/html/operators.html#map) when used as a functional operator
+  * fixed errors in the [Queue](https://qoretechnologies.com/manual/qorus/current/qore/lang/html/class_qore_1_1_thread_1_1_queue.html) class in methods when negative timeouts are used
+---
 **2020-11-13**  
 [Qore 0.9.7](https://github.com/qorelanguage/qore/releases/tag/release-0.9.7) released with bug fixes including:  
   * fixed bugs handling REST client and server services with REST validators and a base path in the schema
