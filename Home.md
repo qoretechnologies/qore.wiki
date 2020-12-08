@@ -10,7 +10,7 @@ Qore also supports dynamically importing [Java](https://github.com/qorelanguage/
 # News
 (for development news see [[Status and Direction]])
 * **2020-12-08**  
-[Qore 0.9.9](https://github.com/qorelanguage/qore/releases/tag/release-0.9.9) released with a single bug fixe:  
+[Qore 0.9.9](https://github.com/qorelanguage/qore/releases/tag/release-0.9.9) released with a single bug fix:  
   * additional fixes to REST path handling with schema validators with a base path
 * **2020-11-19**  
 [Qore 0.9.8](https://github.com/qorelanguage/qore/releases/tag/release-0.9.8) released with bug fixes including:  
