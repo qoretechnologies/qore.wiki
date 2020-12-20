@@ -11,7 +11,7 @@ Qore also supports dynamically importing [Java](https://github.com/qorelanguage/
 (for development news see [[Status and Direction]])
 * **2020-12-20**  
 [Qore 0.9.10](https://github.com/qorelanguage/qore/releases/tag/release-0.9.10) released with bug fixes:
-  * fixed bugs in the new [ServiceNowRestClient](https://docs.qore.org/qore-0.9.10//modules/ServiceNowRestClient/html/index.html) and [ServiceNowRestDataProvider](https://docs.qore.org/qore-0.9.10//modules/ServiceNowRestDataProvider/html/index.html) modules
+  * fixed bugs in the [ServiceNowRestClient](https://docs.qore.org/qore-0.9.10//modules/ServiceNowRestClient/html/index.html) and [ServiceNowRestDataProvider](https://docs.qore.org/qore-0.9.10//modules/ServiceNowRestDataProvider/html/index.html) modules
   * fixed bugs serving HTTP and supporting file content from the filesystem in the [WebUtil](https://docs.qore.org/qore-0.9.10//modules/WebUtil/html/index.html) module
 * **2020-12-08**  
 [Qore 0.9.9](https://github.com/qorelanguage/qore/releases/tag/release-0.9.9) released with a single bug fix:  
