@@ -1,3 +1,14 @@
+**2021-01-18**  
+[Qore 0.9.11](https://github.com/qorelanguage/qore/releases/tag/release-0.9.11) released with bug fixes:
+  * [CsvUtil module](https://docs.qore.org/qore-0.9.11/modules/CsvUtil/html/index.html) fixes
+  * [DataProvider module](https://docs.qore.org/qore-0.9.11/modules/DataProvider/html/index.html) fixes
+  * [FixedLengthUtil module](https://docs.qore.org/qore-0.9.11/modules/FixedLengthUtil/html/index.html) fixes
+  * [HttpServer module](https://docs.qore.org/qore-0.9.11/modules/HttpServer/html/index.html) fixes
+  * [HttpServerUtil module](https://docs.qore.org/qore-0.9.11/modules/HttpServerUtil/html/index.html) fixes
+  * [ServiceNowRestDataProvider module](https://docs.qore.org/qore-0.9.11/modules/ServiceNowRestDataProvider/html/index.html) fixes
+  * fixed support for ARM 64-bit CPUs (aarch64)
+  * other bug fixes to operators, types, and socket handling
+---
 **2020-12-20**  
 [Qore 0.9.10](https://github.com/qorelanguage/qore/releases/tag/release-0.9.10) released with bug fixes:
   * fixed bugs in the [ServiceNowRestClient](https://docs.qore.org/qore-0.9.10//modules/ServiceNowRestClient/html/index.html) and [ServiceNowRestDataProvider](https://docs.qore.org/qore-0.9.10//modules/ServiceNowRestDataProvider/html/index.html) modules
