@@ -85,7 +85,7 @@ finally {
 }
 ```
 
-Due to the lack of support for destructors in C#, the resource cleanup (closing the file) must be performed each time the resource is used in a `finally` block in exception-safe code (implementation effort: *O(n)*).  With a language that support destructors and [RAII](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization), resource cleanup can be implemented once in the destructor (in this case closing the file descriptor) instead of every time the resource is used (implementation effort: *O(1)*).
+Due to the lack of support for destructors in C#, the resource cleanup (closing the file) must be performed each time the resource is used in a `finally` block in exception-safe code (implementation effort: *O(n)*).  With a language that supports destructors and [RAII](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization), resource cleanup can be implemented once in the destructor (in this case closing the file descriptor) instead of every time the resource is used (implementation effort: *O(1)*).
 
 For example, the Qore equivalent needs no exception handling, because the destructor closes the file descriptor automatically:
 ```python
@@ -99,7 +99,7 @@ Advantages of prompt collection / deterministic garbage collection:
 * support for the [RAII idiom](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization): intuitive C++-style destructors for scope-based resource management and exception-safe programming
 * predictable and deterministic performance (no periodic delays for garbage collection activities)
 
-The disadvantage is mainly in implementation complexity, but the advantages of supporting the [RAII idiom](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) for programmers are enormous.
+The disadvantages are mainly in implementation complexity and in performance with very large graphs, but the advantages of supporting the [RAII idiom](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) for programmers are enormous.
 
 Here are a couple of blog posts for more information on the implementation and the relevance of this development:
 * [Deterministic Garbage Collection](http://qoreprogramminglanguage.blogspot.cz/2014/09/deterministic-garbage-collection.html)
