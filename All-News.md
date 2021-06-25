@@ -1,6 +1,6 @@
 **2021-06-24**  
 [Qore 1.0](https://docs.qore.org/qore-1.0.0/lang/html/release_notes.html) released with major new features and bug fixes:
-  * added support for Alpine linux and ARM processors
+  * added support for Alpine Linux
   * added the [thread_local](https://docs.qore.org/qore-1.0.0/lang/html/variables.html#thread_local) keyword for thread-local global variables
   * dynamic Java imports as well as dynamic imports of Qore and Python code into Java using bytecode generation for wrapper classes for seamless interoperability between Java, Python, and Qore
   * other minor features
