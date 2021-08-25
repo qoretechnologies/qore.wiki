@@ -9,6 +9,12 @@ Qore also supports interoperability between [Java](https://github.com/qorelangua
 
 # News
 (for development news see [[Status and Direction]])
+* Latest: **2021-08-23**  
+[Qore 1.0.3](https://docs.qore.org/qore-1.0.3/lang/html/release_notes.html) released with bug fixes:
+  * [OracleSqlUtil](https://docs.qore.org/qore-1.0.3/modules/OracleSqlUtil/html/index.html) fixed quoting keywords in merge / upsert statements
+  * [ServiceNowRestClient](https://docs.qore.org/qore-1.0.3/modules/ServiceNowRestClient/html/index.html) and [ServiceNowRestDataProvider](https://docs.qore.org/qore-1.0.3/modules/ServiceNowRestDataProvider/html/index.html) enabled support for connections with just a username and password
+  * added internal C++ APIs for language modules to better support injected APIs  
+* ...
 * **2021-06-24**  
 [Qore 1.0](https://docs.qore.org/qore-1.0.0/lang/html/release_notes.html) released with major new features and bug fixes:
   * added support for Alpine Linux
