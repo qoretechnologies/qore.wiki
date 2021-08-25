@@ -1,3 +1,20 @@
+**2021-08-23**  
+[Qore 1.0.3](https://docs.qore.org/qore-1.0.3/lang/html/release_notes.html) released with bug fixes:
+  * [OracleSqlUtil](https://docs.qore.org/qore-1.0.3/modules/OracleSqlUtil/html/index.html) fixed quoting keywords in merge / upsert statements
+  * [ServiceNowRestClient](https://docs.qore.org/qore-1.0.3/modules/ServiceNowRestClient/html/index.html) and [ServiceNowRestDataProvider](https://docs.qore.org/qore-1.0.3/modules/ServiceNowRestDataProvider/html/index.html) enabled support for connections with just a username and password
+  * added internal C++ APIs for language modules to better support injected APIs  
+---
+**2021-08-12**  
+[Qore 1.0.2](https://docs.qore.org/qore-1.0.2/lang/html/release_notes.html) released with bug fixes:
+  * [RestHandler](https://docs.qore.org/qore-1.0.2/modules/RestHandler/html/index.html) bug fixes
+---
+**2021-07-20**  
+[Qore 1.0.1](https://docs.qore.org/qore-1.0.1/lang/html/release_notes.html) released with bug fixes:
+  * [HttpServer](https://docs.qore.org/qore-1.0.1/modules/HttpServer/html/index.html) bug fixes
+  * Java integration fixes
+  * Fixes for importing from and exporting code to Python and Java
+  * other fixes
+---
 **2021-06-24**  
 [Qore 1.0](https://docs.qore.org/qore-1.0.0/lang/html/release_notes.html) released with major new features and bug fixes:
   * added support for Alpine Linux
