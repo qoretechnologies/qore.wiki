@@ -1,3 +1,7 @@
+**2021-09-13**  
+[Qore 1.0.4](https://docs.qore.org/qore-1.0.4/lang/html/release_notes.html) released with bug fixes:
+  * [DataProvider](https://docs.qore.org/qore-1.0.4/modules/DataProvider/html/index.html) updated with APIs allowing for much faster initialization; `qdp` updated to use the new APIs, providing much faster performance for command line queries
+---
 **2021-08-23**  
 [Qore 1.0.3](https://docs.qore.org/qore-1.0.3/lang/html/release_notes.html) released with bug fixes:
   * [OracleSqlUtil](https://docs.qore.org/qore-1.0.3/modules/OracleSqlUtil/html/index.html) fixed quoting keywords in merge / upsert statements
