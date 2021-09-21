@@ -1,3 +1,7 @@
+**2021-09-21**  
+[Qore 1.0.6](https://docs.qore.org/qore-1.0.6/lang/html/release_notes.html) released with bug fixes:
+  * [DataProvider](https://docs.qore.org/qore-1.0.6/modules/DataProvider/html/index.html) added the missing `base_type` info key to the input type info hash   
+---
 **2021-09-17**  
 [Qore 1.0.5](https://docs.qore.org/qore-1.0.5/lang/html/release_notes.html) released with bug fixes:
   * [DbDataProvider](https://docs.qore.org/qore-1.0.5/modules/DbDataProvider/html/index.html) fixed the create record API to throw a `DUPLICATE-RECORD` exception when inserting errors happen due to duplicate keys
