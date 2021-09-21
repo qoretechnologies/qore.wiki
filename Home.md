@@ -9,15 +9,9 @@ Qore also supports interoperability between [Java](https://github.com/qorelangua
 
 # News
 (for development news see [[Status and Direction]])
-* Latest: **2021-09-17**  
-[Qore 1.0.5](https://docs.qore.org/qore-1.0.5/lang/html/release_notes.html) released with bug fixes:
-  * [DbDataProvider](https://docs.qore.org/qore-1.0.5/modules/DbDataProvider/html/index.html) fixed the create record API to throw a `DUPLICATE-RECORD` exception when inserting errors happen due to duplicate keys
-  * [FreetdsSqlUtil](https://docs.qore.org/qore-1.0.5/modules/FreetdsSqlUtil/html/index.html) added APIs to allow detection of duplicate error exceptions
-  * [Mapper](https://docs.qore.org/qore-1.0.5/modules/Mapper/html/index.html) fixed handling of automatically-provided input records with field names with embedded dots; un-deprecated the `allow-dot` and `allow-output-dot` options
-  * [MysqlSqlUtil](https://docs.qore.org/qore-1.0.5/modules/MysqlSqlUtil/html/index.html) added APIs to allow detection of duplicate error exceptions
-  * [OracleSqlUtil](https://docs.qore.org/qore-1.0.5/modules/OracleSqlUtil/html/index.html) added APIs to allow detection of duplicate error exceptions
-  * [PgsqlSqlUtil](https://docs.qore.org/qore-1.0.5/modules/PgsqlSqlUtil/html/index.html) added APIs to allow detection of duplicate error exceptions
-  * [SqlUtil](https://docs.qore.org/qore-1.0.5/modules/SqlUtil/html/index.html) added APIs to allow detection of duplicate error exceptions
+* Latest: **2021-09-21**  
+[Qore 1.0.6](https://docs.qore.org/qore-1.0.6/lang/html/release_notes.html) released with bug fixes:
+  * [DataProvider](https://docs.qore.org/qore-1.0.6/modules/DataProvider/html/index.html) added the missing `base_type` info key to the input type info hash   
 * ...
 * **2021-06-24**  
 [Qore 1.0](https://docs.qore.org/qore-1.0.0/lang/html/release_notes.html) released with major new features and bug fixes:
