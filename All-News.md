@@ -1,3 +1,15 @@
+**2021-10-05**  
+[Qore 1.0.8](https://docs.qore.org/qore-1.0.8/lang/html/release_notes.html) released with bug fixes:
+  * fixed stack size reporting for the initial thread to reflect the actual stack size used for better support importing Python modules in Qore and Java
+---
+**2021-09-27**  
+[Qore 1.0.7](https://docs.qore.org/qore-1.0.7/lang/html/release_notes.html) released with bug fixes:
+  * [HttpServer](https://docs.qore.org/qore-1.0.7/modules/HttpServer/html/index.html) `HttpServer::addListeners()` has no mechanism for returning errors to the caller
+  * [Mapper](https://docs.qore.org/qore-1.0.7/modules/Mapper/html/index.html) fixed bugs handling escaped `.` characters in field names
+  * fixed a bug where the return type of map expressions would be reported incorrectly at parse time when the iterator expression was a constant value
+  * fixed a bug where the return type of map expressions would be stripped of complex type information at runtime when the iterator experssion was an `AbstractIterator` object
+  * added the `<string>::splitRegex()` pseudo-method to allow support for escaped `.` characters in field names
+---
 **2021-09-21**  
 [Qore 1.0.6](https://docs.qore.org/qore-1.0.6/lang/html/release_notes.html) released with bug fixes:
   * [DataProvider](https://docs.qore.org/qore-1.0.6/modules/DataProvider/html/index.html) added the missing `base_type` info key to the input type info hash   
