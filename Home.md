@@ -9,9 +9,9 @@ Qore also supports interoperability between [Java](https://github.com/qorelangua
 
 # News
 (for development news see [[Status and Direction]])
-* Latest: **2021-09-21**  
-[Qore 1.0.6](https://docs.qore.org/qore-1.0.6/lang/html/release_notes.html) released with bug fixes:
-  * [DataProvider](https://docs.qore.org/qore-1.0.6/modules/DataProvider/html/index.html) added the missing `base_type` info key to the input type info hash   
+* Latest: **2021-10-05**  
+[Qore 1.0.8](https://docs.qore.org/qore-1.0.8/lang/html/release_notes.html) released with bug fixes:
+  * fixed stack size reporting for the initial thread to reflect the actual stack size used for better support importing Python modules in Qore and Java
 * ...
 * **2021-06-24**  
 [Qore 1.0](https://docs.qore.org/qore-1.0.0/lang/html/release_notes.html) released with major new features and bug fixes:
