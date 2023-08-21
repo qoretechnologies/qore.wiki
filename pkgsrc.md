@@ -2,7 +2,6 @@
 
 The following packages are available in pkgsrc:
 * [qore](http://pkgsrc.se/lang/qore)
-* [qore-asn1-module](http://pkgsrc.se/security/qore-asn1-module)
 * [qore-freetds-module](http://pkgsrc.se/databases/qore-freetds-module)
 * [qore-json-module](http://pkgsrc.se/textproc/qore-json-module)
 * [qore-msgpack-module](http://pkgsrc.se/devel/qore-msgpack-module)
