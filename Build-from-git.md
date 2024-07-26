@@ -21,7 +21,7 @@ git clone https://github.com/qorelanguage/qore.git
 cd qore
 mkdir build
 cd build
-cmake .. -DSINGLE_COMPILATION_UNIT=1 -DCMAKE_BUILD_TYPE=release
+V8_INCLUDE_DIR=/usr/include/node cmake .. -DSINGLE_COMPILATION_UNIT=1 -DCMAKE_BUILD_TYPE=release
 make && sudo make install
 
 # test install
