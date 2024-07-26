@@ -32,6 +32,7 @@ Qore also supports interoperability between [Java](https://github.com/qorelangua
 * [[FAQs|Qore Programming FAQs]]
 * [[HowTos]]
 * [[Did You Know?]]
+* [[Build from git]]
 
 # Source and Downloads
 * [[General Source and Download Info]]
