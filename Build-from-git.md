@@ -46,3 +46,63 @@ make && sudo make install
 # test install
 ../test/v8.qtest -vv
 ```
+
+#### jni Module
+
+```
+# install dependencies
+sudo apt install -y \
+    openjdk-17-jdk
+
+# checkout Qore jni module sources, configure, and build
+git clone https://github.com/qorelanguage/module-jni.git
+cd qore
+mkdir build
+cd build
+cmake .. -DSINGLE_COMPILATION_UNIT=1 -DCMAKE_BUILD_TYPE=release
+make && sudo make install
+
+# test install (note that the test script will fail when run from the build directory)
+cd ..
+./test/jni.qtest -vv
+```
+
+#### python Module
+
+```
+# NOTE: Ubuntu 24.04 uses Python 3.12 which is not supported by the Qore python module; we need to install Python 3.11
+apt -y install --no-install-recommends \
+    netbase \
+    gnupg1 \
+    apt-transport-https \
+    gpg \
+    gpg-agent \
+    dirmngr
+
+# setup installation of Python 3.11
+# creates keyboxes
+gpg --list-keys
+# import key
+gpg --no-default-keyring --keyring /usr/share/keyrings/deadsnakes.gpg --keyserver keyserver.ubuntu.com --recv-keys F23C5A6CF475977595C89F51BA6932366A755776
+# setup PPA
+echo "deb [signed-by=/usr/share/keyrings/deadsnakes.gpg] https://ppa.launchpadcontent.net/deadsnakes/ppa/ubuntu noble main" | tee /etc/apt/sources.list.d/python.list
+apt update
+
+# install Python 3.11 dependencies
+sudo apt -y install python-is-python3 \
+    python3.11 \
+    libpython3.11 \
+    libpython3.11-stdlib \
+    libpython3.11-dev
+
+# checkout Qore python module sources, configure, and build
+git clone https://github.com/qorelanguage/module-python.git
+cd qore
+mkdir build
+cd build
+cmake .. -DSINGLE_COMPILATION_UNIT=1 -DCMAKE_BUILD_TYPE=release
+make && sudo make install
+
+# test install
+../test/python.qtest -vv
+```
