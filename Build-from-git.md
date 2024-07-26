@@ -13,7 +13,8 @@ sudo apt install -y \
     libpcre3-dev \
     libssl-dev \
     zlib1g-dev \
-    libbz2-dev
+    libbz2-dev \
+    doxygen
 
 # checkout Qore sources, configure, and build
 git clone https://github.com/qorelanguage/qore.git
