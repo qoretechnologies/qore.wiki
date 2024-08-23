@@ -40,4 +40,4 @@ hash: (2 members)
   status : "OK"
 ```
 
-Arguments are provided in the format parsed by [parse_to_qore_value()](https://qoretechnologies.com/manual/qorus/gitlab-docs/develop/qore/modules/Util/html/namespace_util.html#a89e8791492287386ece443123163cc7c)
+Arguments (`count=1,other=this`) are provided in the format parsed by [parse_to_qore_value()](https://qoretechnologies.com/manual/qorus/gitlab-docs/develop/qore/modules/Util/html/namespace_util.html#a89e8791492287386ece443123163cc7c)
