@@ -1,13 +1,11 @@
-## DataProvider HOWTO
-
-### Environment Variable
+## Environment Variable
 
 - `QORE_DATA_PROVIDERS`: determines the Qore-language modules that are automatically loaded to provide Data Providers
 - `QORE_TYPESCRIPT_ACTION_SCRIPTS`: determines JavsScript code that is loaded to provide DataProvider application actions (the source is assumed to be TypeScript)
 
-### How to use the `qdp` command-line interface
+## How to use the `qdp` command-line interface
 
-#### Ex: browse the data provider hierarchy
+### Ex: browse the data provider hierarchy
 
 ```
 $ QORE_TYPESCRIPT_ACTION_SCRIPTS=~/src/qore/git/module-v8/ts/dist/index.js qdp ts-actions{}
@@ -18,7 +16,7 @@ $ QORE_TYPESCRIPT_ACTION_SCRIPTS=~/src/qore/git/module-v8/ts/dist/index.js qdp t
 test-api has no children
 ```
 
-#### Ex: Get information about request and response types from a data provider factory
+### Ex: Get information about request and response types from a data provider factory
 
 ```
 $ QORE_TYPESCRIPT_ACTION_SCRIPTS=~/src/qore/git/module-v8/ts/dist/index.js qdp ts-actions{}/js-test/test-api request 
@@ -30,7 +28,7 @@ int result
 string status (one of: ["OK", "Error"])
 ```
 
-#### Ex: Make a request to a request-response (API-based) data provider
+### Ex: Make a request to a request-response (API-based) data provider
 
 ```
 $ QORE_TYPESCRIPT_ACTION_SCRIPTS=~/src/qore/git/module-v8/ts/dist/index.js qdp ts-actions{}/js-test/test-api dor count=1,other=this
