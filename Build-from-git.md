@@ -37,14 +37,21 @@ sudo apt install -y \
 
 # checkout Qore v8 module sources, configure, and build
 git clone https://github.com/qorelanguage/module-v8.git
-cd qore
+cd module-v8
 mkdir build
 cd build
 cmake .. -DSINGLE_COMPILATION_UNIT=1 -DCMAKE_BUILD_TYPE=release
 make && sudo make install
 
+# build the Javascript target
+cd ts
+nvm use v20
+rm -rf dist/* && yarn install && yarn build
+cd ..
+
 # test install
 ../test/v8.qtest -vv
+../test/interface.qtest -vv
 ```
 
 #### jni Module
@@ -56,7 +63,7 @@ sudo apt install -y \
 
 # checkout Qore jni module sources, configure, and build
 git clone https://github.com/qorelanguage/module-jni.git
-cd qore
+cd mpdule-jni
 mkdir build
 cd build
 cmake .. -DSINGLE_COMPILATION_UNIT=1 -DCMAKE_BUILD_TYPE=release
@@ -97,7 +104,7 @@ sudo apt -y install python-is-python3 \
 
 # checkout Qore python module sources, configure, and build
 git clone https://github.com/qorelanguage/module-python.git
-cd qore
+cd module-python
 mkdir build
 cd build
 cmake .. -DSINGLE_COMPILATION_UNIT=1 -DCMAKE_BUILD_TYPE=release
@@ -105,4 +112,22 @@ make && sudo make install
 
 # test install
 ../test/python.qtest -vv
+```
+
+#### yaml Module
+
+# install dependencies
+sudo apt install -y \
+    libyaml-dev
+
+# checkout Qore yaml module sources, configure, and build
+git clone https://github.com/qorelanguage/module-yaml.git
+cd module-yaml
+mkdir build
+cd build
+cmake .. -DSINGLE_COMPILATION_UNIT=1 -DCMAKE_BUILD_TYPE=release
+make && sudo make install
+
+# test install
+../test/yaml.qtest -vv
 ```
