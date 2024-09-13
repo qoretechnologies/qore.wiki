@@ -116,6 +116,7 @@ make && sudo make install
 
 #### yaml Module
 
+```
 # install dependencies
 sudo apt install -y \
     libyaml-dev
