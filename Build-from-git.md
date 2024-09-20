@@ -132,3 +132,18 @@ make && sudo make install
 # test install
 ../test/yaml.qtest -vv
 ```
+
+#### json Module
+
+```
+# checkout Qore json module sources, configure, and build
+git clone https://github.com/qorelanguage/module-json.git
+cd module-json
+mkdir build
+cd build
+cmake .. -DSINGLE_COMPILATION_UNIT=1 -DCMAKE_BUILD_TYPE=release
+make && sudo make install
+
+# test install
+../test/json.qtest -vv
+```
