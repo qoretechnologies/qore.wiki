@@ -147,3 +147,18 @@ make && sudo make install
 # test install
 ../test/json.qtest -vv
 ```
+
+#### process Module
+
+```
+# checkout Qore process module sources, configure, and build
+git clone https://github.com/qorelanguage/module-process.git
+cd module-process
+mkdir build
+cd build
+cmake .. -DSINGLE_COMPILATION_UNIT=1 -DCMAKE_BUILD_TYPE=release
+make && sudo make install
+
+# test install
+../test/process.qtest -vv
+```
