@@ -174,7 +174,7 @@ git clone https://github.com/qorelanguage/module-uuid.git
 cd module-uuid
 mkdir build
 cd build
-cmake .. -DSINGLE_COMPILATION_UNIT=1 -DCMAKE_BUILD_TYPE=release
+cmake .. -DCMAKE_BUILD_TYPE=release
 make && sudo make install
 
 # test install
