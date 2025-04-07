@@ -162,3 +162,21 @@ make && sudo make install
 # test install
 ../test/process.qtest -vv
 ```
+
+#### uuid Module
+
+```
+# install dependencies
+sudo apt install -y uuid-dev
+
+# checkout Qore uuid module sources, configure, and build
+git clone https://github.com/qorelanguage/module-uuid.git
+cd module-uuid
+mkdir build
+cd build
+cmake .. -DSINGLE_COMPILATION_UNIT=1 -DCMAKE_BUILD_TYPE=release
+make && sudo make install
+
+# test install
+../test/uuid-test.qtest -vv
+```
