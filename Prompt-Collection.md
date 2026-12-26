@@ -12,13 +12,9 @@ However, in case of a cycle (an object that references itself, either directly o
 
 Consider the following code:
 ```python
-%new-style
-%strict-args
-%require-types
-
 class Cycle {
     public {
-        Cycle c;
+        *Cycle c;
     }
 
     constructor() {
@@ -64,7 +60,7 @@ Support for prompt collection / deterministic garbage collection is important be
 
 The complexity involved in implementing prompt collection / deterministic garbage collection in languages that support automatic memory management and permit cycles of objects is the reason that C++-style destructors and [RAII](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) are not supported in popular languages like Java, C#/.NET, Python, Ruby, and more.  
 
-For example, Java and C# do not support destructors (and do not support the [RAII idiom](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)) but have the `finally` block for resource management because of the difficultly in solving this problem (see http://blogs.msdn.com/b/brada/archive/2005/02/11/371015.aspx for an interesting reference to this issue regarding .NET development).
+For example, Java and C# do not support destructors (and do not support the [RAII idiom](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)) but have the `finally` block for resource management because of the difficultly in solving this problem.
 
 Consider the following code in C#:
 ```C#

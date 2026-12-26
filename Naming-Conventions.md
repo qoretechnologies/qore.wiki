@@ -30,7 +30,7 @@ namespace MyNamespace {
     const MyPollInterval = 250ms;
     class MyClass {
         public {
-            MyClassConstant = 1;
+            const MyClassConstant = 1;
         }
     }
 }
